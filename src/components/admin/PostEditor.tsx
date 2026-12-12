@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
 import RichEditor from "./RichEditor";
-import { Field, SaveButton, Switch, TopBar } from "./ui";
+import { Field, Help, SaveButton, Switch, TopBar } from "./ui";
 import { deletePost, savePost, uploadImageAction } from "@/app/admin/actions";
 
 export type P = { _id?: string; slug: string; title: string; excerpt: string; coverUrl: string; topic: string; tags: string[]; html: string; status: "draft" | "published"; publishedAt?: string; featured: boolean; seoTitle: string; seoDescription: string; focusKeyword: string };
@@ -60,32 +60,32 @@ export default function PostEditor({ initial, topics, site }: { initial: P; topi
       <div className="flex flex-wrap items-start gap-[18px]">
         <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
           <div className="card flex flex-col gap-4 p-5">
-            <Field label="Title" id="p-title"><input id="p-title" value={p.title} onChange={(e) => set("title", e.target.value)} className="field font-display text-xl font-bold" placeholder="A clear, specific title" /></Field>
-            <Field label="Short summary" id="p-ex" hint="Shown on the blog list"><textarea id="p-ex" rows={2} value={p.excerpt} onChange={(e) => set("excerpt", e.target.value)} className="field" /></Field>
+            <Field label="Title" id="p-title" help="The big heading of the post. Make it clear and specific, and try to include your focus keyword."><input id="p-title" value={p.title} onChange={(e) => set("title", e.target.value)} className="field font-display text-xl font-bold" placeholder="A clear, specific title" /></Field>
+            <Field label="Short summary" id="p-ex" help="One or two sentences shown on the Blog page under the post title." hint="Shown on the blog list"><textarea id="p-ex" rows={2} value={p.excerpt} onChange={(e) => set("excerpt", e.target.value)} className="field" /></Field>
           </div>
           <RichEditor html={p.html} onChange={(h) => set("html", h)} />
         </section>
         <aside className="flex min-w-0 flex-[1_1_320px] flex-col gap-[18px]">
           <section className="card flex flex-col gap-3.5 p-5">
-            <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Publishing</h2>
-            <Field label="Status" id="p-status"><select id="p-status" value={p.status} onChange={(e) => set("status", e.target.value as P["status"])} className="field"><option value="draft">Draft (hidden)</option><option value="published">Published</option></select></Field>
-            <Field label="Publish date" id="p-date" hint="Pick a future date to schedule it"><input id="p-date" type="datetime-local" value={p.publishedAt || ""} onChange={(e) => set("publishedAt", e.target.value)} className="field" /></Field>
-            <Field label="Topic" id="p-topic"><select id="p-topic" value={p.topic} onChange={(e) => set("topic", e.target.value)} className="field">{topics.map((t) => <option key={t}>{t}</option>)}</select></Field>
-            <Field label="Tags" id="p-tags" hint="Separate with commas"><input id="p-tags" value={p.tags.join(", ")} onChange={(e) => set("tags", e.target.value.split(",").map((t) => t.trim()).filter(Boolean))} className="field" /></Field>
+            <h2 className="m-0 flex items-center gap-2 font-display font-extrabold text-lg tracking-[-0.02em]">Publishing <Help title="Publishing" side="left">Save draft keeps the post hidden. Publish puts it live. In the editor, use H2 for main headings, the Image button to add pictures and Link to add links.</Help></h2>
+            <Field label="Status" id="p-status" help="Draft is hidden from the site. Published is live (or goes live on the publish date)."><select id="p-status" value={p.status} onChange={(e) => set("status", e.target.value as P["status"])} className="field"><option value="draft">Draft (hidden)</option><option value="published">Published</option></select></Field>
+            <Field label="Publish date" id="p-date" help="Leave empty to publish now. Pick a future date and time to schedule the post." hint="Pick a future date to schedule it"><input id="p-date" type="datetime-local" value={p.publishedAt || ""} onChange={(e) => set("publishedAt", e.target.value)} className="field" /></Field>
+            <Field label="Topic" id="p-topic" help="The filter button this post appears under on the Blog page."><select id="p-topic" value={p.topic} onChange={(e) => set("topic", e.target.value)} className="field">{topics.map((t) => <option key={t}>{t}</option>)}</select></Field>
+            <Field label="Tags" id="p-tags" help="A few extra words about the post, separated by commas. Used for search and grouping." hint="Separate with commas"><input id="p-tags" value={p.tags.join(", ")} onChange={(e) => set("tags", e.target.value.split(",").map((t) => t.trim()).filter(Boolean))} className="field" /></Field>
             <div className="flex items-center justify-between"><span className="text-sm font-semibold">Feature at the top of the blog</span><Switch on={p.featured} onChange={(v) => set("featured", v)} label="Feature this post" /></div>
           </section>
           <section className="card flex flex-col gap-3 p-5">
-            <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Cover image</h2>
+            <h2 className="m-0 flex items-center gap-2 font-display font-extrabold text-lg tracking-[-0.02em]">Cover image <Help title="Cover image" side="left">The picture shown on the Blog page and when the post is shared. Use a wide JPG or PNG (16:10), under 8 MB.</Help></h2>
             <div className="aspect-video overflow-hidden rounded-xl bg-mist">{p.coverUrl && <img src={p.coverUrl} alt="" className="h-full w-full object-cover" />}</div>
             <input ref={coverRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); const r = await uploadImageAction(fd); if (r.url) set("coverUrl", r.url); else setErr(r.error || "Upload failed"); }} />
             <button type="button" onClick={() => coverRef.current?.click()} className="btn btn-soft min-h-11 text-sm"><Icon name="upload" size={16} />Upload cover</button>
           </section>
           <section className="card flex flex-col gap-3.5 p-5">
-            <div className="flex items-center justify-between"><h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">SEO</h2><span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${score >= 9 ? "bg-[#DCF8EA] text-[#065F46]" : score >= 6 ? "bg-[#FFF4DB] text-[#7C4A03]" : "bg-[#FFE1EF] text-pink-d"}`}>{score}/{list.length}</span></div>
-            <Field label="Focus keyword" id="p-kw" hint="The search phrase this post should rank for"><input id="p-kw" value={p.focusKeyword} onChange={(e) => set("focusKeyword", e.target.value)} className="field" /></Field>
-            <Field label="SEO title" id="p-st" hint="Leave empty to use the post title"><input id="p-st" value={p.seoTitle} onChange={(e) => set("seoTitle", e.target.value)} className="field" /></Field>
-            <Field label="SEO description" id="p-sd" hint="Leave empty to use the summary"><textarea id="p-sd" rows={3} value={p.seoDescription} onChange={(e) => set("seoDescription", e.target.value)} className="field" /></Field>
-            <Field label="Page address" id="p-slug"><input id="p-slug" value={p.slug} onChange={(e) => set("slug", e.target.value)} className="field" placeholder={slug} /></Field>
+            <div className="flex items-center justify-between"><h2 className="m-0 flex items-center gap-2 font-display font-extrabold text-lg tracking-[-0.02em]">SEO <Help title="SEO checklist" side="left">Helps the post show up on Google. Fill the focus keyword, then work down the list until most items are green. The preview shows how the post will look in Google.</Help></h2><span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${score >= 9 ? "bg-[#DCF8EA] text-[#065F46]" : score >= 6 ? "bg-[#FFF4DB] text-[#7C4A03]" : "bg-[#FFE1EF] text-pink-d"}`}>{score}/{list.length}</span></div>
+            <Field label="Focus keyword" id="p-kw" help="The phrase people type into Google that this post should rank for, e.g. video hooks. The checklist below tells you where to use it." hint="The search phrase this post should rank for"><input id="p-kw" value={p.focusKeyword} onChange={(e) => set("focusKeyword", e.target.value)} className="field" /></Field>
+            <Field label="SEO title" id="p-st" help="The blue title Google shows in search results. Aim for 50-60 characters." hint="Leave empty to use the post title"><input id="p-st" value={p.seoTitle} onChange={(e) => set("seoTitle", e.target.value)} className="field" /></Field>
+            <Field label="SEO description" id="p-sd" help="The grey text under the title in Google. Aim for 140-155 characters." hint="Leave empty to use the summary"><textarea id="p-sd" rows={3} value={p.seoDescription} onChange={(e) => set("seoDescription", e.target.value)} className="field" /></Field>
+            <Field label="Page address" id="p-slug" help="The end of the post web address, e.g. /blog/video-hooks. Small letters and dashes only. Don't change it after publishing."><input id="p-slug" value={p.slug} onChange={(e) => set("slug", e.target.value)} className="field" placeholder={slug} /></Field>
             <div className="rounded-xl border border-[#EFE9F8] bg-white p-3" aria-label="Google preview">
               <span className="block truncate text-xs text-[#4d5156]">{site.replace(/^https?:\/\//, "")} › blog › {slug}</span>
               <span className="block truncate text-[17px] text-[#1a0dab]">{p.seoTitle || p.title || "Post title"}</span>

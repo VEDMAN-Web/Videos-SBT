@@ -27,6 +27,10 @@ export const DEFAULT_SETTINGS = {
   seoDescription: "Hire a dedicated video editor from $6-8/hr. Reels, TikToks, YouTube, podcasts and AI UGC ads edited overnight in your US hours. First edit free.",
   gaId: "",
   pixelId: "",
+  categories: [
+    { id: "ads", label: "Video ads" }, { id: "ugc", label: "UGC & AI" }, { id: "reels", label: "Reels & TikToks" },
+    { id: "youtube", label: "YouTube & podcasts" }, { id: "saas", label: "SaaS demos" }, { id: "estate", label: "Real estate" },
+  ] as { id: string; label: string }[],
 };
 export type Settings = typeof DEFAULT_SETTINGS;
 
@@ -184,10 +188,7 @@ export type VideoSeed = {
   seoTitle?: string; seoDescription?: string;
 };
 
-export const VIDEO_CATEGORIES = [
-  { id: "ads", label: "Video ads" }, { id: "ugc", label: "UGC & AI" }, { id: "reels", label: "Reels & TikToks" },
-  { id: "youtube", label: "YouTube & podcasts" }, { id: "saas", label: "SaaS demos" }, { id: "estate", label: "Real estate" },
-];
+export const VIDEO_CATEGORIES = DEFAULT_SETTINGS.categories;
 
 export const DEFAULT_VIDEOS: VideoSeed[] = [
   { slug: "skincare-launch-ad", title: "Skincare launch ad", format: "vertical", categories: ["ads", "ugc"], platformTag: "Meta ad", duration: "0:28", caption: "okay, this serum is", highlight: "unreal", highlightColor: "#FDE047", metrics: ["1.2M views", "♥ 84K", "3.9% CTR"], thumbnailUrl: "/samples/ugc.jpg", onHome: true, order: 1 },

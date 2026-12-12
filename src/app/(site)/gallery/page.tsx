@@ -4,7 +4,6 @@ import Icon from "@/components/Icon";
 import GalleryGrid from "@/components/site/GalleryGrid";
 import { SectionHead } from "@/components/site/parts";
 import { getSettings, getVideos, waLink } from "@/lib/content";
-import { VIDEO_CATEGORIES } from "@/lib/defaults";
 import { JsonLd, crumbsJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -28,7 +27,7 @@ export default async function GalleryPage() {
         </div>
       </section>
       <section className="border-t border-line-3 bg-white px-6 pb-14 pt-7">
-        <div className="wrap"><GalleryGrid videos={videos} cats={VIDEO_CATEGORIES} /></div>
+        <div className="wrap"><GalleryGrid videos={videos} cats={s.categories} /></div>
       </section>
       <section className="bg-white px-6 pb-14">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[22px] border border-[#E5DCF7] p-7" style={{ background: "linear-gradient(120deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" }}>

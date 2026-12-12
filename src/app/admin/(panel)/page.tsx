@@ -35,7 +35,7 @@ export default async function Dashboard() {
   );
   return (
     <>
-      <TopBar title="Hello, team" crumb="Dashboard" sub="Here is what happened on videos.sparkbetatech.com this week.">
+      <TopBar title="Hello, team" crumb="Dashboard" sub="Here is what happened on videos.sparkbetatech.com this week." help={<>This is the summary page.<br /><b>New leads</b>: people who filled the form in the last 7 days.<br /><b>Calls booked</b>: leads you marked as Booked.<br /><b>Quick actions</b>: shortcuts to the jobs you do most.<br /><b>Lead alerts</b>: shows if email or WhatsApp alerts are switched on.<br />Use the menu on the left to move between pages.</>}>
         <a href="/" target="_blank" className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="ext" size={16} />View live site</a>
         <Link href="/admin/portfolio" className="btn btn-dark min-h-11 px-[18px] text-sm"><Icon name="upload" size={16} />Upload video</Link>
       </TopBar>

@@ -4,7 +4,7 @@
 # Updates: run this again; it pulls the branch, rebuilds and reloads.
 set -euo pipefail
 APP_DIR=/var/www/sparkbeta-videos
-BRANCH=${BRANCH:-feature/site-admin-v1}
+BRANCH=${BRANCH:-main}
 PORT=3020
 cd "$APP_DIR"
 git fetch --quiet origin "$BRANCH"

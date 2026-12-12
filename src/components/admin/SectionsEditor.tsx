@@ -2,6 +2,21 @@
 import { useState } from "react";
 import Icon from "@/components/Icon";
 import AutoForm from "./AutoForm";
+import Help from "./Help";
+
+const SECTION_HELP: Record<string, string> = {
+  hero: "The first thing visitors see. Each audience (Brands, Creators, Businesses) has its own headline: start text, the sticker word, middle text and the highlighted end. 'Sub' is the paragraph under the headline.",
+  proof: "The four stat cards under the hero and the row of platform names. Words in curly brackets like {projects} are filled from Settings.",
+  work: "The video carousels. The videos themselves are managed on the Portfolio page; here you only change the titles and text.",
+  beforeAfter: "The raw clip vs edited clip comparison. Change the picture, labels and the short notes under each image.",
+  services: "The grid of things you edit. Each item has an icon name, a title and a short description.",
+  comparison: "The price comparison table and the dark bar under it. Keep the prices in sync with the Pricing section.",
+  pricing: "The free edit banner and the three plans. Prices must always be ranges, e.g. $15-150.",
+  how: "The 4 steps and the time-zone strip under them.",
+  reviews: "Client quotes. Only use real words from real clients.",
+  faq: "Questions and answers. Use Add to create a new question, the arrows to reorder.",
+  cta: "The free edit form at the bottom. 'Needs' are the choices in the drop-down.",
+};
 import { Chip, SaveButton, Switch, TopBar } from "./ui";
 import { saveSections } from "@/app/admin/actions";
 
@@ -22,7 +37,7 @@ export default function SectionsEditor({ initial, labels }: { initial: Row[]; la
   }
   return (
     <>
-      <TopBar title="Home page sections" crumb="Page sections" sub="Move sections up or down, hide them, or edit their words. Nothing goes live until you save.">
+      <TopBar title="Home page sections" crumb="Page sections" sub="Move sections up or down, hide them, or edit their words. Nothing goes live until you save." help={<>The left list is the home page from top to bottom.<br /><b>Arrows</b>: move a section up or down.<br /><b>Green switch</b>: show or hide a section.<br /><b>Click a section name</b> to edit its words on the right.<br />Press <b>Save changes</b> at the top when you are done. Nothing changes on the site until you save.</>}>
         <a href="/" target="_blank" className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="eye" size={16} />Preview</a>
         <SaveButton state={state} onClick={save} />
       </TopBar>
@@ -47,7 +62,7 @@ export default function SectionsEditor({ initial, labels }: { initial: Row[]; la
         </section>
         {current && (
           <section className="card flex min-w-0 flex-[999_1_460px] flex-col gap-4 p-5">
-            <div className="flex items-start justify-between gap-3"><div><span className="eyebrow">Editing</span><h2 className="m-0 mt-0.5 font-display font-extrabold text-[22px] tracking-[-0.02em]">{labels[current.key]}</h2></div><Chip tone={current.visible ? "mint" : "grey"}>{current.visible ? "Showing" : "Hidden"}</Chip></div>
+            <div className="flex items-start justify-between gap-3"><div><span className="eyebrow">Editing</span><h2 className="m-0 mt-0.5 flex items-center gap-2 font-display font-extrabold text-[22px] tracking-[-0.02em]">{labels[current.key]}<Help title={labels[current.key]}>{SECTION_HELP[current.key] || "Edit the words for this section, then press Save changes at the top."}</Help></h2></div><Chip tone={current.visible ? "mint" : "grey"}>{current.visible ? "Showing" : "Hidden"}</Chip></div>
             <p className="m-0 rounded-xl bg-mist px-3 py-2.5 text-[13px] text-body">Tip: words in <strong>{"{projects}"}</strong>, <strong>{"{rating}"}</strong>, <strong>{"{turnaround}"}</strong> and <strong>{"{coverage}"}</strong> are filled from Settings.</p>
             <AutoForm key={current.key} value={current.content} path={current.key} onChange={(c) => update(rows.map((x) => (x.key === current.key ? { ...x, content: c } : x)))} />
           </section>

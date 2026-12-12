@@ -28,7 +28,7 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
 
   return (
     <>
-      <TopBar title="Leads" crumb="Leads" sub="Everyone who sent the free edit form or a message from the site.">
+      <TopBar title="Leads" crumb="Leads" sub="Everyone who sent the free edit form or a message from the site." help={<>Every free-edit form ends up here. Click a name to see the details.<br /><b>Status</b>: move the lead along: New, Contacted, Booked, then Won or Lost.<br /><b>Notes</b>: write what was said; it saves when you click outside the box.<br /><b>WhatsApp / Email</b> buttons open a chat with the lead.<br /><b>Export CSV</b> downloads every lead for Excel or Google Sheets.</>}>
         <a href="/admin/leads.csv" className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="download" size={16} />Export CSV</a>
       </TopBar>
       <div className="mb-4 flex flex-wrap items-center gap-2">

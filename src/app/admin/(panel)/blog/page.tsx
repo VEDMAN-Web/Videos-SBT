@@ -11,7 +11,7 @@ export default async function BlogAdmin() {
   const status = (p: any) => (p.status === "draft" ? ["Draft", "grey"] : p.publishedAt && +new Date(p.publishedAt) > now ? ["Scheduled", "amber"] : ["Published", "mint"]) as [string, "grey" | "amber" | "mint"];
   return (
     <>
-      <TopBar title="Blog posts" crumb="Blog" sub={`${posts.filter((p) => p.status === "published").length} published · ${posts.filter((p) => p.status === "draft").length} drafts`}>
+      <TopBar title="Blog posts" crumb="Blog" help={<>All blog posts. Click a post to edit it, or press <b>New post</b> to write one.<br /><b>Draft</b>: hidden from the site.<br /><b>Scheduled</b>: goes live on its publish date.<br /><b>Published</b>: live now.<br /><b>Featured</b>: shown big at the top of the Blog page.</>} sub={`${posts.filter((p) => p.status === "published").length} published · ${posts.filter((p) => p.status === "draft").length} drafts`}>
         <Link href="/admin/blog/new" className="btn btn-dark min-h-11 px-[18px] text-sm"><Icon name="plus" size={16} />New post</Link>
       </TopBar>
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">

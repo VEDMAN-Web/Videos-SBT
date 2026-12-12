@@ -1,11 +1,13 @@
 import Icon from "@/components/Icon";
+import Help from "./Help";
+export { Help };
 
-export function TopBar({ title, crumb, sub, children }: { title: string; crumb: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
+export function TopBar({ title, crumb, sub, help, children }: { title: string; crumb: React.ReactNode; sub?: React.ReactNode; help?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="mb-[22px] flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5">
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="text-[13px] text-muted">{crumb}</span>
-        <h1 className="m-0 font-display text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em]">{title}</h1>
+        <h1 className="m-0 flex items-center gap-2.5 font-display text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em]">{title}{help && <Help title={`How to use: ${title}`}>{help}</Help>}</h1>
         {sub && <span className="text-sm text-body">{sub}</span>}
       </div>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
@@ -36,6 +38,6 @@ export function SaveButton({ state, onClick, label = "Save changes" }: { state: 
   );
 }
 
-export function Field({ label, id, hint, children }: { label: string; id: string; hint?: string; children: React.ReactNode }) {
-  return <div className="flex min-w-0 flex-col gap-1.5"><label htmlFor={id} className="label">{label}</label>{children}{hint && <span className="text-xs text-muted">{hint}</span>}</div>;
+export function Field({ label, id, hint, help, children }: { label: string; id: string; hint?: string; help?: React.ReactNode; children: React.ReactNode }) {
+  return <div className="flex min-w-0 flex-col gap-1.5"><span className="flex items-center gap-1.5"><label htmlFor={id} className="label">{label}</label>{help && <Help title={label}>{help}</Help>}</span>{children}{hint && <span className="text-xs text-muted">{hint}</span>}</div>;
 }

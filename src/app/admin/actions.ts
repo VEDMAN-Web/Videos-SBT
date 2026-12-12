@@ -59,6 +59,52 @@ async function vimeoThumb(url: string) {
     return r.ok ? String(((await r.json()) as { thumbnail_url?: string }).thumbnail_url || "") : "";
   } catch { return ""; }
 }
+async function oembed(url: string, provider: string): Promise<{ title?: string; thumbnail_url?: string }> {
+  const api = provider === "youtube" ? "https://www.youtube.com/oembed?format=json&url=" : provider === "vimeo" ? "https://vimeo.com/api/oembed.json?width=1280&url=" : "";
+  if (!api) return {};
+  try { const r = await fetch(api + encodeURIComponent(url), { signal: AbortSignal.timeout(6000) }); return r.ok ? await r.json() : {}; } catch { return {}; }
+}
+
+/** Add many videos at once from pasted links (one per line). Titles and covers come from YouTube/Vimeo when possible. */
+export async function bulkAddVideos(text: string, opts: { format: "vertical" | "horizontal" | "auto"; categories: string[]; onHome: boolean }): Promise<{ added: any[]; failed: string[] }> {
+  await requireAdmin(); await db();
+  const lines = Array.from(new Set(text.split(/\s+/).map((l) => l.trim()).filter(Boolean))).slice(0, 50);
+  const added: any[] = [], failed: string[] = [];
+  let order = await Video.countDocuments();
+  for (const line of lines) {
+    const m = parseVideoLink(line);
+    if (!m) { failed.push(line); continue; }
+    const meta = await oembed(line, m.provider);
+    const title = String(meta.title || `New video ${order + 1}`).slice(0, 120);
+    let slug = slugify(title);
+    if (await Video.exists({ slug })) slug = `${slug}-${Date.now().toString(36)}`;
+    const format = opts.format === "auto" ? (/\/shorts\//.test(line) ? "vertical" : "horizontal") : opts.format;
+    const doc = await Video.create({ title, slug, format, videoUrl: line, thumbnailUrl: m.thumb || meta.thumbnail_url || "", categories: opts.categories, metrics: [], onHome: opts.onHome, published: true, order: ++order });
+    added.push(JSON.parse(JSON.stringify(doc)));
+  }
+  live();
+  return { added, failed };
+}
+
+/** Save the category list. Videos lose any category that was deleted. */
+export async function saveCategories(list: { id: string; label: string }[]) {
+  await requireAdmin(); await db();
+  const clean: { id: string; label: string }[] = [];
+  for (const c of list) {
+    const label = String(c.label || "").trim().slice(0, 40);
+    if (!label) continue;
+    let id = c.id || slugify(label).slice(0, 30);
+    while (clean.some((x) => x.id === id)) id = `${id}-2`;
+    clean.push({ id, label });
+  }
+  const before = (((await Setting.findOne({ key: "categories" }).lean()) as any)?.value as { id: string }[] | undefined) ?? DEFAULT_SETTINGS.categories;
+  const removed = before.map((c) => c.id).filter((id) => !clean.some((c) => c.id === id));
+  await Setting.updateOne({ key: "categories" }, { $set: { value: clean } }, { upsert: true });
+  if (removed.length) await Video.updateMany({}, { $pull: { categories: { $in: removed } } });
+  live();
+  return clean;
+}
+
 export async function saveVideo(id: string | null, data: Record<string, any>): Promise<{ video?: any; error?: string }> {
   await requireAdmin(); await db();
   const doc: Record<string, any> = { ...data, slug: slugify(data.slug || data.title), videoUrl: String(data.videoUrl || "").trim() };
