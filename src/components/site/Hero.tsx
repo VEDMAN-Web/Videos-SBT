@@ -17,12 +17,12 @@ export default function Hero({ c, wa, booking, rating, projects }: { c: Record<s
   const a = auds[i] || auds[0];
   const reel = parseVideoLink(c.showreelVideoUrl);
   const [playing, setPlaying] = useState(false);
-  const glass = "absolute flex items-center gap-2.5 rounded-[14px] border border-white bg-white/90 px-3.5 py-2.5 shadow-[0_12px_30px_rgba(76,52,140,0.16)] backdrop-blur-md";
+  const glass = "absolute flex items-center gap-2.5 rounded-[14px] border border-white bg-white/90 px-3.5 py-2.5 shadow-[0_12px_30px_rgba(76,52,140,0.16)]";
   return (
     <section id="top" className="relative overflow-hidden px-6 pb-8 pt-10" style={{ background: "radial-gradient(60% 70% at 88% 8%, #FFE3F1 0%, rgba(255,227,241,0) 60%), radial-gradient(50% 60% at 4% 0%, #EDE4FF 0%, rgba(237,228,255,0) 65%), #FFFBF7" }}>
-      <span aria-hidden className="blob left-[-120px] top-[-80px] h-[340px] w-[340px] bg-[#E4D7FF]" />
-      <span aria-hidden className="blob right-[-100px] top-[40px] h-[300px] w-[300px] bg-[#FFD1E6]" style={{ animationDelay: "-6s" }} />
-      <span aria-hidden className="blob bottom-[-140px] left-[40%] h-[280px] w-[280px] bg-[#FFDDC2]" style={{ animationDelay: "-12s" }} />
+      <span aria-hidden className="blob left-[-120px] top-[-80px] h-[340px] w-[340px]" style={{ ["--c" as string]: "#E4D7FF" }} />
+      <span aria-hidden className="blob right-[-100px] top-[40px] h-[300px] w-[300px]" style={{ ["--c" as string]: "#FFD1E6", animationDelay: "-6s" }} />
+      <span aria-hidden className="blob bottom-[-140px] left-[40%] h-[280px] w-[280px]" style={{ ["--c" as string]: "#FFDDC2", animationDelay: "-12s" }} />
       <div className="wrap relative flex flex-wrap items-center gap-x-14 gap-y-10">
         <div className="flex min-w-0 flex-[1_1_480px] flex-col items-start gap-5">
           <div className="anim-rise flex flex-wrap items-center gap-3">

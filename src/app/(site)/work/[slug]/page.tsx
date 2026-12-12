@@ -29,7 +29,7 @@ export default async function WorkPage({ params }: Props) {
       <JsonLd data={crumbsJsonLd([["Home", "/"], ["Gallery", "/gallery"], [v.title, `/work/${v.slug}`]])} />
       <section className="px-6 pb-14 pt-10">
         <div className="wrap">
-          <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted"><Link href="/gallery" className="text-violet-d no-underline">Gallery</Link> / {v.title}</nav>
+          <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted"><Link href="/gallery" className="text-violet-d no-underline">Gallery</Link>/{v.title}</nav>
           <div className="flex flex-wrap items-start gap-x-12 gap-y-8">
             <div className={`relative min-w-0 overflow-hidden rounded-[22px] bg-[#EDE6FF] shadow-[0_24px_60px_rgba(76,52,140,0.18)] ${vertical ? "aspect-[9/16] w-full max-w-[380px] flex-[0_1_380px]" : "aspect-video flex-[999_1_640px]"}`}>
               <Screen v={v} />

@@ -10,7 +10,7 @@ const HELP: Record<string, string> = {
   alertEmail: "New leads are emailed here (once email alerts are switched on).",
   sheetUrl: "Link to the Google Sheet where leads are copied. Only used as a shortcut for the team.",
   projects: "Shown in the hero and the stats row, e.g. 7,369+.",
-  rating: "Your average client rating, shown as 5.0 / 5 etc.",
+  rating: "Your average client rating, shown as 5.0/5 etc.",
   turnaround: "How fast short videos come back, e.g. 24-48 hrs.",
   coverage: "How many hours a day editors are online, e.g. 16 hrs a day.",
   carouselSeconds: "How many seconds each video carousel waits before sliding to the next video. 3 is a good choice.",

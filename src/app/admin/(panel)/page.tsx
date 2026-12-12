@@ -43,7 +43,7 @@ export default async function Dashboard() {
         {stat("New leads", week, delta, "inbox", "#FFE1EF", "#BE185D", "last 7 days")}
         {stat("Free edit requests", free, "", "pen", "#EDE4FF", "#6D28D9", "last 7 days")}
         {stat("Calls booked", booked, "", "cal", "#E0F2FE", "#0369A1", "status: Booked")}
-        {stat("Live content", `${videos} / ${posts}`, "", "film", "#DCF8EA", "#047857", "videos / blog posts")}
+        {stat("Live content", `${videos}/${posts}`, "", "film", "#DCF8EA", "#047857", "videos/blog posts")}
       </div>
       <div className="flex flex-wrap items-start gap-[18px]">
         <section className="card min-w-0 flex-[999_1_560px] p-[18px]">

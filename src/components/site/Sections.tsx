@@ -2,7 +2,6 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import Carousel from "./Carousel";
 import LeadForm from "./LeadForm";
-import CompareSlider from "./CompareSlider";
 import { Check, HorizontalCard, SectionHead, SubHead, VerticalCard } from "./parts";
 import { fill, type VideoData } from "@/lib/content";
 import type { Settings } from "@/lib/defaults";
@@ -71,7 +70,25 @@ export function BeforeAfter({ c }: { c: C }) {
     <section className="bg-mist px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div data-reveal><CompareSlider c={c} /></div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
+          <figure data-reveal className="m-0 flex flex-col gap-2.5">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#E9E6EF]">
+              <img src={c.image} alt="Unedited talking-head clip" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:grayscale(0.7)_contrast(0.85)_brightness(0.95)]" />
+              <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold">{c.beforeLabel}</span>
+            </div>
+            <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">{(c.beforeNotes as string[]).map((n, i) => <span key={i} className={i === 0 ? "[&>b]:text-[#E11D48]" : ""}>{n}</span>)}</figcaption>
+          </figure>
+          <figure data-reveal style={delay(2)} className="m-0 flex flex-col gap-2.5">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#EDE6FF] shadow-[0_20px_50px_rgba(76,52,140,0.18)]">
+              <img src={c.image} alt="Same clip, edited with captions and colour" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:saturate(1.15)_contrast(1.05)]" />
+              <span className="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[13px] font-bold text-white">{c.afterLabel}</span>
+              <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold"><Icon name="play" size={10} style={{ color: "#EC4899" }} />{c.afterViews}</span>
+              <span className="absolute inset-x-4 bottom-6 text-center text-[clamp(16px,2vw,22px)] font-extrabold leading-[1.2] text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">{c.caption} <span className="bg-[#FDE047] px-[5px] text-ink [text-shadow:none]">{c.captionHighlight}</span></span>
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/35"><span className="block h-full w-[38%] bg-[linear-gradient(90deg,#C4B5FD,#F9A8D4)]" /></span>
+            </div>
+            <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-body">{(c.afterNotes as string[]).map((n, i) => <span key={i}>{n}</span>)}</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
@@ -257,8 +274,8 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
 export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
   return (
     <section id="start" className="relative overflow-hidden px-6 py-12" style={{ background: "radial-gradient(50% 80% at 0% 100%, #FFE1EF 0%, rgba(255,225,239,0) 70%), radial-gradient(50% 80% at 100% 0%, #E9DFFF 0%, rgba(233,223,255,0) 70%), #FFFBF7" }}>
-      <span aria-hidden className="blob -left-24 bottom-[-60px] h-[300px] w-[300px] bg-[#FFD1E6]" />
-      <span aria-hidden className="blob right-[-80px] top-[-40px] h-[260px] w-[260px] bg-[#E4D7FF]" style={{ animationDelay: "-8s" }} />
+      <span aria-hidden className="blob -left-24 bottom-[-60px] h-[300px] w-[300px]" style={{ ["--c" as string]: "#FFD1E6" }} />
+      <span aria-hidden className="blob right-[-80px] top-[-40px] h-[260px] w-[260px]" style={{ ["--c" as string]: "#E4D7FF", animationDelay: "-8s" }} />
       <div className="wrap relative flex flex-wrap items-center gap-x-14 gap-y-7">
         <div data-reveal className="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-3.5">
           <span className="eyebrow eyebrow-line">{c.eyebrow}</span>

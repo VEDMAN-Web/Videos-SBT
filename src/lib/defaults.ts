@@ -6,7 +6,7 @@ export type SectionKey =
   | "pricing" | "how" | "reviews" | "faq" | "cta";
 
 export const SECTION_LABELS: Record<SectionKey, string> = {
-  hero: "Hero", proof: "Proof cards", work: "The work (carousels)", beforeAfter: "Before / after",
+  hero: "Hero", proof: "Proof cards", work: "The work (carousels)", beforeAfter: "Before/after",
   services: "Services", comparison: "Comparison table", pricing: "Pricing", how: "How it works",
   reviews: "Client reviews", faq: "FAQ", cta: "Free edit form",
 };
@@ -64,7 +64,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
   proof: {
     cards: [
       { title: "{projects}", text: "Projects delivered" },
-      { title: "{rating} / 5", text: "Average client rating" },
+      { title: "{rating}/5", text: "Average client rating" },
       { title: "{turnaround}", text: "Short-form turnaround" },
       { title: "{coverage}", text: "Editors live in US hours" },
     ],
@@ -79,7 +79,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     galleryLink: "See the full gallery",
   },
   beforeAfter: {
-    eyebrow: "Before / after", heading: "Raw footage in.", highlight: "Scroll-stopper out.",
+    eyebrow: "Before/after", heading: "Raw footage in.", highlight: "Scroll-stopper out.",
     intro: "Same clip, same person. The edit adds a hook in the first second, captions, colour, B-roll and sound, so people keep watching.",
     image: "/samples/youtube.jpg",
     beforeLabel: "Before · raw clip", afterLabel: "After · our edit", afterViews: "410K views",
@@ -106,14 +106,14 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     intro: "Your editor uses the same tools as US editors: Premiere Pro, After Effects, DaVinci Resolve and the latest AI video tools. Only the price changes.",
     columns: ["US freelance editor", "US editing agency", "SparkBeta Videos"],
     rows: [
-      { label: "Hourly cost", a: "$30-50 / hr", b: "$350-995 / mo plans", us: "$6-8 / hr" },
-      { label: "Full-time editor, 40 hrs/wk", a: "$5,200-8,700 / mo", b: "Capped by plan limits", us: "$1,040-1,390 / mo" },
+      { label: "Hourly cost", a: "$30-50/hr", b: "$350-995/mo plans", us: "$6-8/hr" },
+      { label: "Full-time editor, 40 hrs/wk", a: "$5,200-8,700/mo", b: "Capped by plan limits", us: "$1,040-1,390/mo" },
       { label: "Editor online in your hours", a: "Depends on the person", b: "Usually office hours", us: "Up to 16 hrs a day" },
       { label: "Talk to your editor directly", a: "Email and DMs", b: "Through a ticket queue", us: "Your own WhatsApp group" },
       { label: "Try before you pay", a: "Paid test project", b: "Sign up first", us: "First edit free, no card" },
     ],
-    bannerSmall: "Your own full-time editor, 40 hrs a week, in your US hours",
-    bannerBig: "$1,040-1,390 a month",
+    bannerSmall: "Two dedicated editors, 80 hrs a week, in your US hours",
+    bannerBig: "$2,080 to $2,770 a month",
     bannerCta: "See pricing",
     footnote: "US prices are typical published ranges, Dec 2026. Full-time = 40 hrs a week.",
   },

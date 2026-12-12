@@ -25,7 +25,7 @@ export function Metrics({ m }: { m: string[] }) {
 }
 
 const PlayDot = () => (
-  <span className="absolute left-1/2 top-[46%] flex h-[44px] w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 transition-transform duration-300 group-hover:scale-110 group-hover:[animation:pulse-ring_1.6s_ease-out_infinite]"><Icon name="play" size={16} /></span>
+  <span className="absolute left-1/2 top-[46%] flex h-[44px] w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 transition-transform duration-300 group-hover:scale-110"><Icon name="play" size={16} /></span>
 );
 
 export function VerticalCard({ v, sizes = "(max-width: 900px) 50vw, 25vw" }: { v: VideoData; sizes?: string }) {
@@ -55,7 +55,7 @@ export function HorizontalCard({ v }: { v: VideoData }) {
         {v.thumbnailUrl && <img src={v.thumbnailUrl} alt={v.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
         {v.platformTag && <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-[9px] py-[3px] text-xs font-bold text-ink">{v.platformTag}</span>}
         {v.duration && <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[rgba(22,17,43,0.6)] px-2 py-[3px] text-xs font-semibold text-white">{v.duration}</span>}
-        <span className="absolute left-1/2 top-1/2 flex h-[44px] w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 transition-transform duration-300 group-hover:scale-110 group-hover:[animation:pulse-ring_1.6s_ease-out_infinite]"><Icon name="play" size={16} /></span>
+        <span className="absolute left-1/2 top-1/2 flex h-[44px] w-[44px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 transition-transform duration-300 group-hover:scale-110"><Icon name="play" size={16} /></span>
       </PlayLink>
       <figcaption className="flex flex-col gap-1"><div className="text-[15px] font-semibold leading-snug">{v.title}</div><Metrics m={v.metrics} /></figcaption>
     </figure>

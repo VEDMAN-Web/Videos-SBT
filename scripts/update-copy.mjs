@@ -4,6 +4,8 @@
 import mongoose from "mongoose";
 
 const P = [
+  ["comparison", "bannerSmall", ["Your own full-time editor, 40 hrs a week, in your US hours"], "Two dedicated editors, 80 hrs a week, in your US hours"],
+  ["comparison", "bannerBig", ["$1,040-1,390 a month"], "$2,080 to $2,770 a month"],
   ["hero", "audiences.0.start", ["Video Editing that", "Video ads that"], "Video editing that"],
   ["hero", "audiences.0.stopWord", [undefined, ""], "STOPS"],
   ["hero", "audiences.0.highlight", ["win the click."], "wins the click."],

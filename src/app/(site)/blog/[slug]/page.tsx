@@ -26,7 +26,7 @@ export default async function PostPage({ params }: Props) {
       <JsonLd data={crumbsJsonLd([["Home", "/"], ["Blog", "/blog"], [p.title, `/blog/${p.slug}`]])} />
       <article className="px-6 pb-14 pt-10">
         <div className="mx-auto max-w-[760px]">
-          <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted"><Link href="/blog" className="text-violet-d no-underline">Blog</Link> / {p.topic}</nav>
+          <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted"><Link href="/blog" className="text-violet-d no-underline">Blog</Link>/{p.topic}</nav>
           <h1 className="m-0 font-display text-[clamp(32px,4vw,50px)] font-extrabold leading-[1.06] tracking-[-0.035em]">{p.title}</h1>
           <div className="mt-4 flex flex-wrap gap-2.5 text-sm text-muted"><span className="font-bold text-pink-d">{p.topic}</span><span aria-hidden>·</span><span>{fmt(p.publishedAt)}</span><span aria-hidden>·</span><span>{p.readMinutes} min read</span></div>
           {p.coverUrl && <div className="relative mt-7 aspect-[16/9] overflow-hidden rounded-[22px] bg-[#EDE6FF]"><img src={p.coverUrl} alt="" className="absolute inset-0 h-full w-full object-cover" /></div>}
