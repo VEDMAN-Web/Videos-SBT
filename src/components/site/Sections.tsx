@@ -73,7 +73,7 @@ export function BeforeAfter({ c }: { c: C }) {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
           <figure data-reveal className="m-0 flex flex-col gap-2.5">
             <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#E9E6EF]">
-              <img src={c.image} alt="Unedited talking-head clip" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:grayscale(0.7)_contrast(0.85)_brightness(0.95)]" />
+              <img src={c.image} alt="Unedited talking-head clip" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold">{c.beforeLabel}</span>
             </div>
             <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">{(c.beforeNotes as string[]).map((n, i) => <span key={i} className={i === 0 ? "[&>b]:text-[#E11D48]" : ""}>{n}</span>)}</figcaption>

@@ -73,7 +73,7 @@ export default function Hero({ c, wa, booking, rating, projects }: { c: Record<s
             <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-mint text-green"><Icon name="trend" size={16} stroke={2.2} /></span>
             <span className="leading-[1.25]"><span className="block text-xs text-muted">{c.ctrLabel}</span><strong className="font-display text-lg">{c.ctrValue} <span className="font-sans text-xs text-green">{c.ctrDelta}</span></strong></span>
           </div>
-          <div className={`${glass} float bottom-0 left-[22%] hidden min-[900px]:flex`} style={{ ["--d" as string]: "-3s" }}>
+          <div className={`${glass} float -left-2.5 top-[44%] hidden min-[900px]:flex`} style={{ ["--d" as string]: "-3s" }}>
             <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[#FFE1EF] text-pink-d"><Icon name="heart" size={16} /></span>
             <span className="leading-[1.25]"><span className="block text-xs text-muted">{c.engagementLabel}</span><strong className="font-display text-lg">{c.engagementValue} <span className="font-sans text-xs text-green">{c.engagementDelta}</span></strong></span>
           </div>

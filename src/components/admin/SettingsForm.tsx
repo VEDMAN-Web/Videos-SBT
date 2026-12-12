@@ -6,6 +6,7 @@ import { saveSettings } from "@/app/admin/actions";
 type S = Record<string, string | number>;
 const HELP: Record<string, string> = {
   whatsappNumber: "Every WhatsApp button on the site opens a chat with this number.",
+  whatsappMessage: "The message already typed in the chat when a visitor taps any WhatsApp button. They can change it before sending. Leave empty for a blank chat.",
   bookingUrl: "Where the Book a call buttons go. Paste your Calendly link, e.g. https://calendly.com/your-name/15min.",
   alertEmail: "New leads are emailed here (once email alerts are switched on).",
   sheetUrl: "Link to the Google Sheet where leads are copied. Only used as a shortcut for the team.",
@@ -21,7 +22,7 @@ const HELP: Record<string, string> = {
 };
 
 const GROUPS: { title: string; note?: string; fields: [key: string, label: string, hint?: string][] }[] = [
-  { title: "Contact and booking", fields: [["whatsappNumber", "WhatsApp number", "With country code, e.g. +91 81550 70805"], ["bookingUrl", "Booking link", "Your Calendly link"], ["alertEmail", "Lead alert email"], ["sheetUrl", "Google Sheet link", "Opened from the dashboard. Rows are added by the server."]] },
+  { title: "Contact and booking", fields: [["whatsappNumber", "WhatsApp number", "With country code, e.g. +91 81550 70805"], ["whatsappMessage", "WhatsApp pre-written message", "Typed in the chat for the visitor"], ["bookingUrl", "Booking link", "Your Calendly link"], ["alertEmail", "Lead alert email"], ["sheetUrl", "Google Sheet link", "Opened from the dashboard. Rows are added by the server."]] },
   { title: "Numbers shown on the site", note: "These fill {projects}, {rating}, {turnaround} and {coverage} in section text. Use real numbers only.", fields: [["projects", "Projects delivered"], ["rating", "Average rating"], ["turnaround", "Turnaround"], ["coverage", "Hours covered"], ["carouselSeconds", "Carousel speed (seconds per slide)"]] },
   { title: "Home page SEO", fields: [["seoTitle", "SEO title", "Aim for 50-60 characters"], ["seoDescription", "SEO description", "Aim for 140-155 characters"]] },
   { title: "Tracking", fields: [["gaId", "Google Analytics ID", "Starts with G-"], ["pixelId", "Meta Pixel ID", "Numbers only"]] },

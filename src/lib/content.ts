@@ -63,4 +63,4 @@ export async function getPost(slug: string) {
 export function fill(text: string, s: Settings) {
   return text.replace(/\{(\w+)\}/g, (m, k) => (k in s ? String((s as any)[k]) : m));
 }
-export const waLink = (s: Settings) => `https://wa.me/${s.whatsappNumber.replace(/\D/g, "")}`;
+export const waLink = (s: Settings) => `https://wa.me/${s.whatsappNumber.replace(/\D/g, "")}${s.whatsappMessage ? `?text=${encodeURIComponent(s.whatsappMessage)}` : ""}`;
