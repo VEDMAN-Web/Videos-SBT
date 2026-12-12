@@ -9,7 +9,7 @@ export async function middleware(req: NextRequest) {
   if (token && process.env.SESSION_SECRET) {
     try { await jwtVerify(token, new TextEncoder().encode(process.env.SESSION_SECRET)); ok = true; } catch {}
   }
-  if (!ok) return NextResponse.redirect(new URL("/admin/login", req.url));
+  if (!ok) return new NextResponse(null, { status: 307, headers: { Location: "/admin/login" } });
   const res = NextResponse.next();
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
   return res;
