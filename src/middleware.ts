@@ -9,7 +9,12 @@ export async function middleware(req: NextRequest) {
   if (token && process.env.SESSION_SECRET) {
     try { await jwtVerify(token, new TextEncoder().encode(process.env.SESSION_SECRET)); ok = true; } catch {}
   }
-  if (!ok) return NextResponse.redirect(new URL("/admin/login", req.url));
+  if (!ok) {
+    // Behind nginx, req.url carries the internal address, so build the link from the public host.
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host;
+    const proto = req.headers.get("x-forwarded-proto") || "https";
+    return NextResponse.redirect(`${proto}://${host}/admin/login`);
+  }
   const res = NextResponse.next();
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
   return res;
