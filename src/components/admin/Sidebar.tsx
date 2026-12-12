@@ -10,7 +10,7 @@ const NAV = [["dash", "Dashboard", "/admin"], ["layers", "Page sections", "/admi
 export default function Sidebar({ newLeads }: { newLeads: number }) {
   const path = usePathname();
   return (
-    <aside className="flex min-w-0 flex-[1_1_100%] flex-col gap-[18px] border-r border-white/80 bg-white/45 px-3.5 py-5 backdrop-blur-[14px] min-[900px]:max-w-[248px] min-[900px]:flex-[0_0_248px]">
+    <aside className="flex min-w-0 flex-[1_1_100%] flex-col gap-[18px] border-r border-white/80 bg-white/45 px-3.5 py-5 backdrop-blur-[14px] min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-screen min-[900px]:max-w-[248px] min-[900px]:flex-[0_0_248px] min-[900px]:self-start min-[900px]:overflow-y-auto">
       <Link href="/admin" className="flex items-center gap-2.5 px-2 text-ink no-underline"><Image src="/logo.png" alt="" width={28} height={31} /><span className="flex flex-col leading-[1.15]"><span className="font-display text-[17px] font-extrabold tracking-[-0.03em]">SparkBeta Videos</span><span className="text-xs text-muted">Admin</span></span></Link>
       <nav aria-label="Admin" className="flex min-w-0 gap-1 overflow-x-auto min-[900px]:flex-col">
         {NAV.map(([icon, label, href]) => {
