@@ -1,50 +1,33 @@
 "use client";
 import { useRef, useState } from "react";
-import * as tus from "tus-js-client";
 import Icon from "@/components/Icon";
 import AutoForm from "./AutoForm";
 import { Chip, Field, SaveButton, Switch, TopBar } from "./ui";
-import { deleteVideo, reorderVideos, saveVideo, startVideoUpload, uploadImageAction } from "@/app/admin/actions";
+import { deleteVideo, reorderVideos, saveVideo, uploadImageAction } from "@/app/admin/actions";
+import { parseVideoLink } from "@/lib/media";
 
-type V = { _id?: string; slug: string; title: string; format: "vertical" | "horizontal"; categories: string[]; platformTag?: string; duration?: string; caption?: string; highlight?: string; highlightColor?: string; metrics: string[]; thumbnailUrl?: string; bunnyVideoId?: string; onHome: boolean; published?: boolean; seoTitle?: string; seoDescription?: string };
-const blank = (): V => ({ slug: "", title: "", format: "vertical", categories: [], platformTag: "", duration: "", caption: "", highlight: "", highlightColor: "#FDE047", metrics: ["", "", ""], thumbnailUrl: "", bunnyVideoId: "", onHome: true, published: true, seoTitle: "", seoDescription: "" });
+type V = { _id?: string; slug: string; title: string; format: "vertical" | "horizontal"; categories: string[]; platformTag?: string; duration?: string; caption?: string; highlight?: string; highlightColor?: string; metrics: string[]; thumbnailUrl?: string; videoUrl?: string; onHome: boolean; published?: boolean; seoTitle?: string; seoDescription?: string };
+const blank = (): V => ({ slug: "", title: "", format: "vertical", categories: [], platformTag: "", duration: "", caption: "", highlight: "", highlightColor: "#FDE047", metrics: ["", "", ""], thumbnailUrl: "", videoUrl: "", onHome: true, published: true, seoTitle: "", seoDescription: "" });
 
 export default function PortfolioManager({ initial, categories }: { initial: V[]; categories: { id: string; label: string }[] }) {
   const [list, setList] = useState(initial);
   const [filter, setFilter] = useState("all");
   const [edit, setEdit] = useState<V | null>(null);
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  const [progress, setProgress] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
   const thumbRef = useRef<HTMLInputElement>(null);
 
   const shown = list.filter((v) => filter === "all" || (filter === "vertical" || filter === "horizontal" ? v.format === filter : v.categories.includes(filter)));
   const set = <K extends keyof V>(k: K, val: V[K]) => edit && setEdit({ ...edit, [k]: val });
 
-  async function upload(file: File) {
-    if (!edit) return;
-    setMsg(""); setProgress(0);
-    try {
-      const t = await startVideoUpload(edit.title || file.name);
-      await new Promise<void>((resolve, reject) => {
-        new tus.Upload(file, {
-          endpoint: t.endpoint, retryDelays: [0, 3000, 5000, 10000],
-          headers: { AuthorizationSignature: t.signature, AuthorizationExpire: String(t.expires), VideoId: t.videoId, LibraryId: String(t.libraryId) },
-          metadata: { filetype: file.type, title: edit.title || file.name },
-          onProgress: (a, b) => setProgress(Math.round((a / b) * 100)), onError: reject, onSuccess: () => resolve(),
-        }).start();
-      });
-      setEdit((e) => e && { ...e, bunnyVideoId: t.videoId, thumbnailUrl: e.thumbnailUrl || "" });
-      setMsg("Video uploaded. Bunny takes a few minutes to process it. Press Save to keep it.");
-    } catch (e) { setMsg(`Upload failed: ${(e as Error).message}`); }
-    setProgress(null);
-  }
   async function save() {
     if (!edit?.title.trim()) { setMsg("Give the video a title first."); return; }
-    setState("saving");
+    if (edit.videoUrl && !parseVideoLink(edit.videoUrl)) { setMsg("That link isn't supported. Paste a YouTube, Vimeo or Google Drive link."); return; }
+    setState("saving"); setMsg("");
     try {
-      const saved = await saveVideo(edit._id || null, { ...edit, metrics: edit.metrics.filter(Boolean) });
+      const r = await saveVideo(edit._id || null, { ...edit, metrics: edit.metrics.filter(Boolean) });
+      if (!r.video) { setMsg(r.error || "Could not save"); setState("error"); return; }
+      const saved = r.video;
       setList((l) => (edit._id ? l.map((x) => (x._id === edit._id ? saved : x)) : [...l, saved]));
       setEdit(null); setState("saved");
     } catch { setState("error"); }
@@ -59,8 +42,8 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
     await reorderVideos(b.map((x) => x._id!).filter(Boolean));
   }
   async function toggleHome(v: V) {
-    const saved = await saveVideo(v._id!, { ...v, onHome: !v.onHome });
-    setList((l) => l.map((x) => (x._id === v._id ? saved : x)));
+    const r = await saveVideo(v._id!, { ...v, onHome: !v.onHome });
+    if (r.video) setList((l) => l.map((x) => (x._id === v._id ? r.video : x)));
   }
 
   const tabs = [["all", "All"], ["vertical", "Vertical"], ["horizontal", "Horizontal"], ...categories.map((c) => [c.id, c.label])];
@@ -99,23 +82,19 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
           </section>
           <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-[18px]">
             <section className="card flex flex-col gap-3 p-5">
-              <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Video file</h2>
-              <input ref={fileRef} type="file" accept="video/*" hidden onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
-              <button type="button" onClick={() => fileRef.current?.click()} disabled={progress !== null} className="flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#C9BDF0] bg-[#FBF9FF] p-4 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[linear-gradient(135deg,#EDE4FF,#FFE1EF)] text-violet-d"><Icon name="upload" /></span>
-                <strong className="text-sm">{progress !== null ? `Uploading… ${progress}%` : edit.bunnyVideoId ? "Replace video file" : "Choose a video file"}</strong>
-                <span className="text-xs text-muted">MP4 or MOV. Big files are fine.</span>
-              </button>
-              {progress !== null && <div className="h-2 overflow-hidden rounded-full bg-[#EFE9F8]"><div className="h-full bg-[linear-gradient(90deg,#8B5CF6,#EC4899)]" style={{ width: `${progress}%` }} /></div>}
-              {edit.bunnyVideoId && <Chip tone="mint">Video file attached</Chip>}
+              <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Video link</h2>
+              <Field label="Paste a YouTube, Vimeo or Google Drive link" id="v-url" hint="Drive files must be shared as 'Anyone with the link'. YouTube can be unlisted.">
+                <input id="v-url" type="url" inputMode="url" value={edit.videoUrl || ""} onChange={(e) => { set("videoUrl", e.target.value); setMsg(""); }} className="field" placeholder="https://youtu.be/..." />
+              </Field>
+              {(() => { const m = parseVideoLink(edit.videoUrl); return edit.videoUrl ? (m ? <Chip tone="mint">{{ youtube: "YouTube", vimeo: "Vimeo", drive: "Google Drive", file: "Video file" }[m.provider]} link looks good</Chip> : <Chip tone="pink">Link not recognised</Chip>) : <span className="text-xs text-muted">No link yet: the card shows the thumbnail only.</span>; })()}
               {msg && <p role="status" className="m-0 text-sm text-body">{msg}</p>}
             </section>
             <section className="card flex flex-col gap-3 p-5">
               <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Thumbnail</h2>
               <div className={`overflow-hidden rounded-xl bg-mist ${edit.format === "vertical" ? "mx-auto aspect-[9/16] w-[150px]" : "aspect-video w-full"}`}>{edit.thumbnailUrl && <img src={edit.thumbnailUrl} alt="" className="h-full w-full object-cover" />}</div>
-              <input ref={thumbRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); try { set("thumbnailUrl", await uploadImageAction(fd)); } catch (err) { setMsg((err as Error).message); } }} />
+              <input ref={thumbRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); const r = await uploadImageAction(fd); if (r.url) set("thumbnailUrl", r.url); else setMsg(r.error || "Upload failed"); }} />
               <button type="button" onClick={() => thumbRef.current?.click()} className="btn btn-soft min-h-11 text-sm"><Icon name="upload" size={16} />Upload thumbnail</button>
-              <span className="text-xs text-muted">Leave empty to use Bunny&apos;s automatic frame.</span>
+              <span className="text-xs text-muted">Leave empty to use the video's own cover (YouTube, Vimeo and Drive).</span>
             </section>
             <section className="card flex flex-col p-3">
               <div className="flex items-center justify-between px-2"><span className="text-sm font-semibold">Show on home page</span><Switch on={edit.onHome} onChange={(v) => set("onHome", v)} label="Show on home page" /></div>
@@ -135,7 +114,7 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
                 <div className="relative aspect-video overflow-hidden bg-mist">{v.thumbnailUrl && <img src={v.thumbnailUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />}<span className="absolute left-2.5 top-2.5"><Chip tone={v.format === "vertical" ? "pink" : "sky"}>{v.format === "vertical" ? "9:16" : "16:9"}</Chip></span>{v.duration && <span className="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-1.5 py-0.5 text-xs font-semibold text-white">{v.duration}</span>}</div>
                 <div className="flex flex-1 flex-col gap-2 p-3.5">
                   <strong className="text-[15px] leading-snug">{v.title}</strong>
-                  <span className="text-xs text-muted">{v.metrics.filter(Boolean).join(" · ") || "No results added"}</span>
+                  <span className="text-xs text-muted">{v.videoUrl ? "▶ Video linked" : "Thumbnail only"} · {v.metrics.filter(Boolean).join(" · ") || "No results added"}</span>
                   <div className="mt-auto flex items-center gap-1 pt-1">
                     <button type="button" onClick={() => { setEdit({ ...blank(), ...v, metrics: [...v.metrics, "", "", ""].slice(0, Math.max(3, v.metrics.length)) }); setState("idle"); setMsg(""); }} className="btn btn-soft min-h-10 flex-1 rounded-xl text-sm"><Icon name="pen" size={15} />Edit</button>
                     <button type="button" aria-label="Move earlier" disabled={filter !== "all" || i === 0} onClick={() => move(i, -1)} className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line-2 bg-white disabled:opacity-35"><Icon name="chevL" size={16} stroke={2.4} /></button>

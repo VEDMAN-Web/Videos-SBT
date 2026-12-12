@@ -77,7 +77,7 @@ export default function PostEditor({ initial, topics, site }: { initial: P; topi
           <section className="card flex flex-col gap-3 p-5">
             <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Cover image</h2>
             <div className="aspect-video overflow-hidden rounded-xl bg-mist">{p.coverUrl && <img src={p.coverUrl} alt="" className="h-full w-full object-cover" />}</div>
-            <input ref={coverRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); try { set("coverUrl", await uploadImageAction(fd)); } catch (x) { setErr((x as Error).message); } }} />
+            <input ref={coverRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); const r = await uploadImageAction(fd); if (r.url) set("coverUrl", r.url); else setErr(r.error || "Upload failed"); }} />
             <button type="button" onClick={() => coverRef.current?.click()} className="btn btn-soft min-h-11 text-sm"><Icon name="upload" size={16} />Upload cover</button>
           </section>
           <section className="card flex flex-col gap-3.5 p-5">

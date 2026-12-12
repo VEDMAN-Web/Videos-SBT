@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import { parseVideoLink } from "@/lib/media";
 
 type Aud = { label: string; start: string; middle: string; highlight: string; sub: string };
 
@@ -9,6 +10,8 @@ export default function Hero({ c, wa, booking, rating, projects }: { c: Record<s
   const auds = (c.audiences as Aud[]) || [];
   const [i, setI] = useState(0);
   const a = auds[i] || auds[0];
+  const reel = parseVideoLink(c.showreelVideoUrl);
+  const [playing, setPlaying] = useState(false);
   const glass = "absolute flex items-center gap-2.5 rounded-[14px] border border-white bg-white/90 px-3.5 py-2.5 shadow-[0_12px_30px_rgba(76,52,140,0.16)] backdrop-blur-md";
   return (
     <section id="top" className="px-6 pb-8 pt-11" style={{ background: "radial-gradient(60% 70% at 88% 8%, #FFE3F1 0%, rgba(255,227,241,0) 60%), radial-gradient(50% 60% at 4% 0%, #EDE4FF 0%, rgba(237,228,255,0) 65%), #FFFBF7" }}>
@@ -41,6 +44,7 @@ export default function Hero({ c, wa, booking, rating, projects }: { c: Record<s
         </div>
         <div className="relative min-w-0 flex-[1_1_480px] pb-[30px] pt-[18px]">
           <div className="relative aspect-[16/10] w-[86%] overflow-hidden rounded-[22px] shadow-[0_24px_60px_rgba(76,52,140,0.18)]">
+            {reel && playing ? <iframe src={reel.embed} title={c.showreelLabel} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen className="absolute inset-0 z-10 h-full w-full border-0 bg-black" /> : reel && <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${c.showreelLabel}`} className="absolute inset-0 z-[5]" />}
             <img src={c.showreelImage} alt="Creator filming herself with a phone and ring light" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,17,43,0.25)_0%,rgba(22,17,43,0)_30%,rgba(22,17,43,0)_60%,rgba(22,17,43,0.6)_100%)]" />
             <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-[11px] py-[5px] text-[13px] font-bold"><Icon name="play" size={11} style={{ color: "#EC4899" }} />{c.showreelViews}</span>

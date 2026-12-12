@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metrics, VerticalCard, HorizontalCard } from "@/components/site/parts";
+import { Screen } from "@/components/site/Player";
 import { getVideo, getVideos } from "@/lib/content";
 import { JsonLd, crumbsJsonLd, videoJsonLd } from "@/lib/seo";
 
@@ -21,7 +22,6 @@ export default async function WorkPage({ params }: Props) {
   const v = await getVideo((await params).slug);
   if (!v) notFound();
   const more = (await getVideos()).filter((x) => x.slug !== v.slug && x.format === v.format).slice(0, v.format === "vertical" ? 4 : 3);
-  const lib = process.env.BUNNY_STREAM_LIBRARY_ID;
   const vertical = v.format === "vertical";
   return (
     <>
@@ -32,11 +32,7 @@ export default async function WorkPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted"><Link href="/gallery" className="text-violet-d no-underline">Gallery</Link> / {v.title}</nav>
           <div className="flex flex-wrap items-start gap-x-12 gap-y-8">
             <div className={`relative min-w-0 overflow-hidden rounded-[22px] bg-[#EDE6FF] shadow-[0_24px_60px_rgba(76,52,140,0.18)] ${vertical ? "aspect-[9/16] w-full max-w-[380px] flex-[0_1_380px]" : "aspect-video flex-[999_1_640px]"}`}>
-              {v.bunnyVideoId && lib ? (
-                <iframe src={`https://iframe.mediadelivery.net/embed/${lib}/${v.bunnyVideoId}?autoplay=false&preload=true&responsive=true`} title={v.title} loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full border-0" />
-              ) : (
-                v.thumbnailUrl && <img src={v.thumbnailUrl} alt={v.title} className="absolute inset-0 h-full w-full object-cover" />
-              )}
+              <Screen v={v} />
             </div>
             <div className="flex min-w-0 flex-[1_1_320px] flex-col items-start gap-3.5">
               <span className="eyebrow">{v.platformTag} · {v.duration}</span>

@@ -37,7 +37,7 @@ export default function SettingsForm({ initial }: { initial: S }) {
         ))}
         <section className="card flex flex-col gap-2 p-5 min-[1000px]:col-span-2">
           <h2 className="m-0 font-display font-extrabold text-lg tracking-[-0.02em]">Keys and passwords</h2>
-          <p className="m-0 text-sm text-body">API keys (Bunny, Resend, CallMeBot, Google) and the admin password live in the server&apos;s .env file, not here, so they never show in the browser.</p>
+          <p className="m-0 text-sm text-body">API keys (Resend, CallMeBot, Google) and the admin password live in the server&apos;s .env file, not here, so they never show in the browser.</p>
         </section>
       </div>
     </form>

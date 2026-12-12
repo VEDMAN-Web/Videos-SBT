@@ -44,7 +44,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     callCta: "Book a call",
     trustFree: "First edit free, no card",
     showreelImage: "/samples/showreel.jpg",
-    showreelVideoId: "",
+    showreelVideoUrl: "",
     showreelViews: "1.2M views",
     showreelLabel: "Watch the 2026 showreel · 1:12",
     phoneImage: "/samples/ugc.jpg",

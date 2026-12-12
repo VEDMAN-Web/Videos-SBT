@@ -1,3 +1,4 @@
+import { parseVideoLink } from "@/lib/media";
 import type { Settings } from "./defaults";
 import type { PostData, VideoData } from "./content";
 import { createElement } from "react";
@@ -30,7 +31,7 @@ export const videoJsonLd = (v: VideoData) => ({
   "@context": "https://schema.org", "@type": "VideoObject", name: v.title, description: v.seoDescription || `${v.title}, edited by SparkBeta Videos.`,
   thumbnailUrl: v.thumbnailUrl?.startsWith("http") ? v.thumbnailUrl : `${SITE()}${v.thumbnailUrl}`, uploadDate: v.updatedAt || "2026-12-01",
   duration: v.duration ? iso(v.duration) : undefined,
-  embedUrl: v.bunnyVideoId ? `https://iframe.mediadelivery.net/embed/${process.env.BUNNY_STREAM_LIBRARY_ID}/${v.bunnyVideoId}` : undefined,
+  embedUrl: parseVideoLink(v.videoUrl)?.embed.replace(/[?&]autoplay=1/, ""),
 });
 
 export const postJsonLd = (p: PostData) => ({

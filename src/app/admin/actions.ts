@@ -7,7 +7,8 @@ import { createSession, destroySession, requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Lead, Post, Section, Setting, Video } from "@/lib/models";
 import { DEFAULT_ORDER, DEFAULT_POSTS, DEFAULT_SECTIONS, DEFAULT_SETTINGS, DEFAULT_VIDEOS } from "@/lib/defaults";
-import { createStreamUpload, streamThumb, uploadImage } from "@/lib/bunny";
+import { parseVideoLink } from "@/lib/media";
+import { saveImage } from "@/lib/storage";
 
 // ---------- auth ----------
 const tries = new Map<string, number[]>();
@@ -52,28 +53,34 @@ export async function saveSettings(values: Record<string, unknown>) {
 
 // ---------- videos ----------
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || `video-${Date.now()}`;
-export async function startVideoUpload(title: string) {
-  await requireAdmin();
-  return createStreamUpload(title);
+async function vimeoThumb(url: string) {
+  try {
+    const r = await fetch(`https://vimeo.com/api/oembed.json?width=1280&url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(6000) });
+    return r.ok ? String(((await r.json()) as { thumbnail_url?: string }).thumbnail_url || "") : "";
+  } catch { return ""; }
 }
-export async function saveVideo(id: string | null, data: Record<string, any>) {
+export async function saveVideo(id: string | null, data: Record<string, any>): Promise<{ video?: any; error?: string }> {
   await requireAdmin(); await db();
-  const doc: Record<string, any> = { ...data, slug: slugify(data.slug || data.title) };
-  if (doc.bunnyVideoId && !doc.thumbnailUrl) doc.thumbnailUrl = streamThumb(doc.bunnyVideoId);
+  const doc: Record<string, any> = { ...data, slug: slugify(data.slug || data.title), videoUrl: String(data.videoUrl || "").trim() };
+  if (doc.videoUrl) {
+    const m = parseVideoLink(doc.videoUrl);
+    if (!m) return { error: "That video link isn't supported. Paste a YouTube, Vimeo or Google Drive link." };
+    if (!doc.thumbnailUrl) doc.thumbnailUrl = m.thumb || (m.provider === "vimeo" ? await vimeoThumb(doc.videoUrl) : "");
+  }
+  if ((await Video.countDocuments({ slug: doc.slug, _id: { $ne: id } })) > 0) doc.slug = `${doc.slug}-${Date.now().toString(36)}`;
   const saved = id ? await Video.findByIdAndUpdate(id, doc, { new: true }) : await Video.create({ ...doc, order: (await Video.countDocuments()) + 1 });
   live();
-  return JSON.parse(JSON.stringify(saved));
+  return { video: JSON.parse(JSON.stringify(saved)) };
 }
 export async function deleteVideo(id: string) { await requireAdmin(); await db(); await Video.findByIdAndDelete(id); live(); return { ok: true }; }
 export async function reorderVideos(ids: string[]) { await requireAdmin(); await db(); await Promise.all(ids.map((id, order) => Video.updateOne({ _id: id }, { order }))); live(); return { ok: true }; }
 
 // ---------- images ----------
-export async function uploadImageAction(form: FormData) {
+export async function uploadImageAction(form: FormData): Promise<{ url?: string; error?: string }> {
   await requireAdmin();
-  const f = form.get("file") as File | null;
-  if (!f || !f.type.startsWith("image/") || f.size > 8 * 1024 * 1024) throw new Error("Pick an image under 8 MB");
-  const ext = f.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-  return uploadImage(`images/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`, Buffer.from(await f.arrayBuffer()), f.type);
+  const f = form.get("file");
+  if (!(f instanceof File)) return { error: "Pick an image first" };
+  try { return { url: await saveImage(f) }; } catch (e) { return { error: (e as Error).message }; }
 }
 
 // ---------- posts ----------

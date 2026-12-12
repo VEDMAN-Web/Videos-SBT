@@ -13,7 +13,7 @@ const VideoSchema = new Schema(
     categories: { type: [String], default: [] },
     platformTag: String, duration: String, caption: String, highlight: String, highlightColor: { type: String, default: "#FDE047" },
     metrics: { type: [String], default: [] },
-    thumbnailUrl: String, bunnyVideoId: String,
+    thumbnailUrl: String, videoUrl: String,
     onHome: { type: Boolean, default: true }, published: { type: Boolean, default: true }, order: { type: Number, default: 0 },
     seoTitle: String, seoDescription: String,
   },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import type { VideoData } from "@/lib/content";
+import { PlayLink } from "./Player";
 
 export function SectionHead({ eyebrow, heading, highlight, intro, as = "h2" }: { eyebrow?: string; heading?: string; highlight?: string; intro?: string; as?: "h1" | "h2" }) {
   const H = as;
@@ -30,7 +31,7 @@ const PlayDot = () => (
 export function VerticalCard({ v, sizes = "(max-width: 900px) 50vw, 25vw" }: { v: VideoData; sizes?: string }) {
   return (
     <figure className="m-0 flex flex-col gap-2.5">
-      <Link href={`/work/${v.slug}`} className="relative block aspect-[9/16] overflow-hidden rounded-2xl bg-[#EDE6FF]" aria-label={`Watch ${v.title}`}>
+      <PlayLink slug={v.slug} className="relative block aspect-[9/16] overflow-hidden rounded-2xl bg-[#EDE6FF]" label={`Watch ${v.title}`}>
         {v.thumbnailUrl && <img src={v.thumbnailUrl} alt={v.title} loading="lazy" decoding="async" sizes={sizes} className="absolute inset-0 h-full w-full object-cover" />}
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,17,43,0)_55%,rgba(22,17,43,0.55)_100%)]" />
         {v.platformTag && <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-[9px] py-[3px] text-xs font-bold text-ink">{v.platformTag}</span>}
@@ -41,7 +42,7 @@ export function VerticalCard({ v, sizes = "(max-width: 900px) 50vw, 25vw" }: { v
             {v.caption} {v.highlight && <span className="px-1 text-ink [text-shadow:none]" style={{ background: v.highlightColor || "#FDE047" }}>{v.highlight}</span>}
           </span>
         )}
-      </Link>
+      </PlayLink>
       <figcaption className="flex flex-col gap-1"><div className="text-[15px] font-semibold">{v.title}</div><Metrics m={v.metrics} /></figcaption>
     </figure>
   );
@@ -50,12 +51,12 @@ export function VerticalCard({ v, sizes = "(max-width: 900px) 50vw, 25vw" }: { v
 export function HorizontalCard({ v }: { v: VideoData }) {
   return (
     <figure className="m-0 flex flex-col gap-2.5">
-      <Link href={`/work/${v.slug}`} className="relative block aspect-video overflow-hidden rounded-2xl bg-[#EDE6FF]" aria-label={`Watch ${v.title}`}>
+      <PlayLink slug={v.slug} className="relative block aspect-video overflow-hidden rounded-2xl bg-[#EDE6FF]" label={`Watch ${v.title}`}>
         {v.thumbnailUrl && <img src={v.thumbnailUrl} alt={v.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
         {v.platformTag && <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-[9px] py-[3px] text-xs font-bold text-ink">{v.platformTag}</span>}
         {v.duration && <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[rgba(22,17,43,0.6)] px-2 py-[3px] text-xs font-semibold text-white">{v.duration}</span>}
         <span className="absolute left-1/2 top-1/2 flex h-[46px] w-[46px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90"><Icon name="play" size={17} /></span>
-      </Link>
+      </PlayLink>
       <figcaption className="flex flex-col gap-1"><div className="text-[15px] font-semibold">{v.title}</div><Metrics m={v.metrics} /></figcaption>
     </figure>
   );

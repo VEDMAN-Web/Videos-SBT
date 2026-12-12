@@ -3,8 +3,8 @@
 Landing site and admin panel for videos.sparkbetatech.com.
 
 - Site: home, gallery, video watch pages (`/work/...`), blog.
-- Admin (`/admin`): page sections (reorder, hide, edit text), portfolio uploads, blog editor with SEO checks, leads inbox, settings.
-- Stack: Next.js 15, Tailwind 4, MongoDB Atlas, Bunny Stream (videos) and Bunny Storage (images). Lead alerts by email (Resend), WhatsApp (CallMeBot) and Google Sheets.
+- Admin (`/admin`): page sections (reorder, hide, edit text), portfolio (video links), blog editor with SEO checks, leads inbox, settings.
+- Stack: Next.js 15, Tailwind 4, MongoDB Atlas. Videos are YouTube, Vimeo or Google Drive links played in the site's own player; uploaded images are saved on the server (UPLOAD_DIR). Lead alerts by email (Resend), WhatsApp (CallMeBot) and Google Sheets.
 
 ## Run it
 

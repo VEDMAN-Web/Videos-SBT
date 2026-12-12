@@ -37,8 +37,8 @@ Site: videos.sparkbetatech.com · Designs: the "SparkBeta Videos landing page" c
 | App (site + admin + API in one) | Next.js 15 (App Router), TypeScript, Tailwind | - |
 | Server | DigitalOcean droplet, 2 GB | $12-18 |
 | Database | MongoDB Atlas (free tier) + Mongoose | $0 |
-| Videos | Bunny Stream: upload straight from admin, free encoding, fast player | ~$1-5 (Bunny bill) |
-| Images (thumbnails, blog covers) | Bunny Storage + CDN | ~$1 (Bunny bill) |
+| Videos | Pasted YouTube / Vimeo / Google Drive links, played in our own pop-up player | $0 |
+| Images (thumbnails, blog covers) | Saved on our own server disk | $0 |
 | Email alerts | Resend (free up to 3,000 emails/mo) | $0 |
 | Google Sheet sync | Google service account, append a row per lead | $0 |
 | **DigitalOcean total** | | **$12-33** (under $48) |
@@ -58,7 +58,7 @@ Site: videos.sparkbetatech.com · Designs: the "SparkBeta Videos landing page" c
 ## 4. Data model (MongoDB collections)
 
 - `Section` (key, order, visible, content JSON)
-- `Video` (slug, title, format, category, platformTag, duration, caption, highlight, metrics JSON, bunnyVideoId, thumbnailUrl, onHome, order, seoTitle, seoDescription)
+- `Video` (slug, title, format, category, platformTag, duration, caption, highlight, metrics JSON, videoUrl, thumbnailUrl, onHome, order, seoTitle, seoDescription)
 - `Post` (slug, title, excerpt, content JSON + HTML, coverUrl, topic, tags, status, publishAt, featured, seoTitle, seoDescription, focusKeyword)
 - `Lead` (name, email, whatsapp, need, footageLink, source, status, notes, events JSON)
 - `Setting` (key, value)
@@ -67,7 +67,7 @@ Site: videos.sparkbetatech.com · Designs: the "SparkBeta Videos landing page" c
 
 1. **Repo + base app**: Next.js, Tailwind tokens from the design (colours, Bricolage Grotesque + Inter, spacing), MongoDB, shared admin login. → check: login works, wrong password is rate-limited.
 2. **Public site, pixel-matched**: Home (all sections + carousels), Gallery, Blog list, Blog post, Video watch page. Content from the database with seed data. → check: screenshots at 1440 / 768 / 390 px side by side with the canvas.
-3. **Admin**: Dashboard, Page sections, Portfolio (Bunny upload), Blog editor, Leads, Settings. Saving updates the live page instantly. → check: reorder/hide a section, upload a video, publish a post, and see each on the site.
+3. **Admin**: Dashboard, Page sections, Portfolio (video links), Blog editor, Leads, Settings. Saving updates the live page instantly. → check: reorder/hide a section, upload a video, publish a post, and see each on the site.
 4. **Lead pipeline**: form → database → email + WhatsApp + Google Sheet. → check: one test lead reaches all four.
 5. **SEO**: metadata per page, JSON-LD, sitemap.xml + video sitemap, robots.txt, OG images, redirects. → check: Google Rich Results test passes, Lighthouse mobile ≥ 90.
 6. **Deploy**: droplet, Nginx, SSL, `videos.sparkbetatech.com`. → check: live, HTTPS, Search Console sitemap submitted.
@@ -77,7 +77,6 @@ Screens not designed yet (I'll build them in the same style): blog post page, vi
 ## 6. What I need from you
 
 - Where the code goes (new repo under VEDMAN-Web is my suggestion).
-- A Bunny.net account (Stream + Storage) and its API keys, set as server environment values (never shared in chat).
 - DNS access for sparkbetatech.com to point the `videos` subdomain.
 - Your choices on the 4 questions asked in chat.
 

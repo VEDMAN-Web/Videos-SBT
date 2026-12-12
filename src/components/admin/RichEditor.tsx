@@ -21,7 +21,7 @@ export default function RichEditor({ html, onChange }: { html: string; onChange:
   const c = () => editor.chain().focus();
   async function addImage() {
     const input = document.createElement("input"); input.type = "file"; input.accept = "image/*";
-    input.onchange = async () => { const f = input.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); try { const src = await uploadImageAction(fd); const alt = prompt("Describe the image (for Google and screen readers)") || ""; c().setImage({ src, alt }).run(); } catch (e) { alert((e as Error).message); } };
+    input.onchange = async () => { const f = input.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); const r = await uploadImageAction(fd); if (!r.url) { alert(r.error || "Upload failed"); return; } const alt = prompt("Describe the image (for Google and screen readers)") || ""; c().setImage({ src: r.url, alt }).run(); };
     input.click();
   }
   function addLink() {

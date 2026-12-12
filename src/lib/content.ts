@@ -4,7 +4,7 @@ import { Section, Video, Post, Setting } from "./models";
 import { DEFAULT_ORDER, DEFAULT_POSTS, DEFAULT_SECTIONS, DEFAULT_SETTINGS, DEFAULT_VIDEOS, type SectionKey, type Settings } from "./defaults";
 
 export type SectionData = { key: SectionKey; order: number; visible: boolean; content: Record<string, any> };
-export type VideoData = { slug: string; title: string; format: "vertical" | "horizontal"; categories: string[]; platformTag?: string; duration?: string; caption?: string; highlight?: string; highlightColor?: string; metrics: string[]; thumbnailUrl?: string; bunnyVideoId?: string; onHome: boolean; order: number; seoTitle?: string; seoDescription?: string; updatedAt?: string };
+export type VideoData = { slug: string; title: string; format: "vertical" | "horizontal"; categories: string[]; platformTag?: string; duration?: string; caption?: string; highlight?: string; highlightColor?: string; metrics: string[]; thumbnailUrl?: string; videoUrl?: string; onHome: boolean; order: number; seoTitle?: string; seoDescription?: string; updatedAt?: string };
 export type PostData = { slug: string; title: string; excerpt?: string; coverUrl?: string; topic?: string; tags: string[]; html: string; readMinutes: number; publishedAt?: string; featured: boolean; seoTitle?: string; seoDescription?: string; focusKeyword?: string; updatedAt?: string };
 
 const plain = <T,>(x: unknown) => JSON.parse(JSON.stringify(x)) as T;

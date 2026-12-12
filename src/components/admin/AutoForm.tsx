@@ -5,7 +5,7 @@ import { Switch } from "./ui";
 import { uploadImageAction } from "@/app/admin/actions";
 
 const human = (k: string) => k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()).replace(/\bCta\b/, "button").replace(/\bSeo\b/, "SEO");
-const isImg = (k: string) => /image$|url$/i.test(k);
+const isImg = (k: string) => /image$/i.test(k) || (/url$/i.test(k) && !/video/i.test(k));
 const blankLike = (v: unknown): unknown => (typeof v === "string" ? "" : typeof v === "number" ? 0 : typeof v === "boolean" ? false : Array.isArray(v) ? v.map(blankLike) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blankLike(x)])) : v);
 
 function ImageInput({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
@@ -14,7 +14,7 @@ function ImageInput({ id, value, onChange }: { id: string; value: string; onChan
     <div className="flex items-center gap-2">
       {value && <img src={value} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" />}
       <input id={id} value={value} onChange={(e) => onChange(e.target.value)} className="field" />
-      <input ref={ref} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); try { onChange(await uploadImageAction(fd)); } catch (err) { alert((err as Error).message); } }} />
+      <input ref={ref} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); const r = await uploadImageAction(fd); if (r.url) onChange(r.url); else alert(r.error || "Upload failed"); }} />
       <button type="button" onClick={() => ref.current?.click()} className="btn btn-soft min-h-[42px] shrink-0 rounded-[11px] px-3 text-sm"><Icon name="upload" size={15} />Upload</button>
     </div>
   );
