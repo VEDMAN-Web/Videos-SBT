@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!v) return {};
   const title = v.seoTitle || `${v.title} | Video editing by SparkBeta Videos`;
   const description = v.seoDescription || `${v.title}: ${v.platformTag} edited by SparkBeta Videos. ${v.metrics.join(", ")}.`;
-  return { title, description, alternates: { canonical: `/work/${v.slug}` }, openGraph: { title, description, images: v.thumbnailUrl ? [v.thumbnailUrl] : [], type: "video.other" } };
+  return { title, description, alternates: { canonical: `/work/${v.slug}` }, openGraph: { title, description, images: v.thumbnailUrl ? [v.thumbnailUrl] : ["/samples/showreel.jpg"], type: "video.other" } };
 }
 
 export default async function WorkPage({ params }: Props) {

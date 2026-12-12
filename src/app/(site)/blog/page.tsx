@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Video Editing Blog: Hooks, Captions, Ads & Growth | SparkBeta Videos",
   description: "Playbooks for more views and clicks: video hooks, captions, Meta ad creatives, YouTube retention and short-form growth, from our editors.",
   alternates: { canonical: "/blog" },
+  openGraph: { images: ["/samples/showreel.jpg"] },
 };
 
 const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }) : "");

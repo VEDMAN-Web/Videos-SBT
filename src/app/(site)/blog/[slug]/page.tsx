@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return {};
   const title = p.seoTitle || p.title, description = p.seoDescription || p.excerpt;
-  return { title, description, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { title, description, type: "article", publishedTime: p.publishedAt, images: p.coverUrl ? [p.coverUrl] : [] } };
+  return { title, description, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { title, description, type: "article", publishedTime: p.publishedAt, images: p.coverUrl ? [p.coverUrl] : ["/samples/showreel.jpg"] } };
 }
 
 export default async function PostPage({ params }: Props) {

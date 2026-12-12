@@ -178,7 +178,7 @@ export function Pricing({ c }: { c: C }) {
             <div key={i} data-reveal className={`lift relative flex flex-col gap-3.5 ${pl.featured ? "ring-anim rounded-[22px] px-6 py-[26px] shadow-[0_28px_60px_rgba(124,58,237,0.2)]" : "rounded-[20px] border border-line bg-white p-6"}`} style={{ ...delay(i), ...(pl.featured ? { ["--ring-bg" as string]: "linear-gradient(160deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" } : {}) }}>
               {pl.badge && <span className="absolute -top-[13px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3.5 py-[5px] text-xs font-bold text-white">{pl.badge}</span>}
               <div className="flex flex-col gap-1"><span className="text-[15px] font-bold" style={{ color: pl.color }}>{pl.name}</span><span className={`text-[13px] ${pl.featured ? "text-body" : "text-muted"}`}>Best for: {pl.bestFor}</span></div>
-              <div className="font-display text-[38px] font-extrabold leading-none tracking-[-0.03em]">{pl.price}<span className={`font-sans text-[15px] font-medium tracking-normal ${pl.featured ? "text-body" : "text-muted"}`}> {pl.unit}</span></div>
+              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 font-display text-[34px] font-extrabold leading-none tracking-[-0.03em]">{pl.price}<span className={`whitespace-nowrap font-sans text-[15px] font-medium tracking-normal ${pl.featured ? "text-body" : "text-muted"}`}>{pl.unit}</span></div>
               <ul className={`m-0 flex flex-grow list-none flex-col gap-[9px] border-t p-0 pt-3.5 text-sm text-body ${pl.featured ? "border-[rgba(124,58,237,0.2)]" : "border-line-3"}`}>
                 {(pl.rows as string[][]).map(([l, r], k, arr) => pl.featured || l.includes("·") ? (
                   <li key={k} className={`flex flex-col gap-px ${k === arr.length - 1 ? "border-b border-dashed pb-[9px] " + (pl.featured ? "border-[rgba(124,58,237,0.25)]" : "border-[#E5DCF7]") : ""}`}><span className="font-semibold text-ink">{l}</span><PriceText t={r} /></li>
@@ -256,7 +256,7 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
           <span className="eyebrow eyebrow-line">{c.eyebrow}</span>
           <h2 className="h2 m-0">{c.heading} <span className="hl">{c.highlight}</span></h2>
           <p className="desc m-0 text-base text-body">{c.intro} Ask on WhatsApp and an editor replies.</p>
-          <a href={wa} className="btn btn-mint mt-1 min-h-11 px-[18px] text-[15px]"><Icon name="wa" size={16} />Ask on WhatsApp</a>
+          <a href={wa} target="_blank" rel="noopener" className="btn btn-mint mt-1 min-h-11 px-[18px] text-[15px]"><Icon name="wa" size={16} />Ask on WhatsApp</a>
         </div>
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-2">
           {(c.items as C[]).map((f, i) => (
@@ -283,7 +283,7 @@ export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
           <p className="desc m-0 max-w-[460px] text-base text-body">{c.intro}</p>
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-body">{(c.points as string[]).map((p) => <li key={p} className="flex gap-2"><Check size={18} />{p}</li>)}</ul>
           <div className="mt-1 flex flex-wrap gap-2.5">
-            <a href={wa} className="btn btn-mint min-h-12 px-[18px] text-[15px]"><Icon name="wa" size={16} />WhatsApp us</a>
+            <a href={wa} target="_blank" rel="noopener" className="btn btn-mint min-h-12 px-[18px] text-[15px]"><Icon name="wa" size={16} />WhatsApp us</a>
             <a href={booking} {...(booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="btn btn-soft min-h-12 px-[18px] text-[15px]"><Icon name="cal" size={16} stroke={2} style={{ color: "#7C3AED" }} />Book a 15-min call</a>
           </div>
         </div>

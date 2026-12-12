@@ -7,7 +7,7 @@ export default function Footer({ s, wa }: { s: Settings; wa: string }) {
   const col = (title: string, links: [string, string][]) => (
     <div className="flex flex-col gap-2 text-sm">
       <span className="eyebrow !text-lav">{title}</span>
-      {links.map(([t, h]) => <Link key={t} href={h} className="text-[#CFC8E8] no-underline hover:text-white">{t}</Link>)}
+      {links.map(([t, h]) => <Link key={t} href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="text-[#CFC8E8] no-underline hover:text-white">{t}</Link>)}
     </div>
   );
   return (
