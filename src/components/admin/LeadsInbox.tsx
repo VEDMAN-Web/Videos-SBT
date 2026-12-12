@@ -64,8 +64,8 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
               {open.email && <a href={`mailto:${open.email}`} className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="mail" size={16} />Email</a>}
               {open.footageLink && <a href={open.footageLink} target="_blank" rel="noopener noreferrer" className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="ext" size={16} />Open footage</a>}
             </div>
-            <dl className="m-0 grid gap-x-4 gap-y-3 rounded-2xl bg-mist p-4 text-sm min-[560px]:grid-cols-[140px_1fr]">
-              {([["Email", open.email], ["WhatsApp", open.whatsapp], ["Needs", open.need], ["Footage link", open.footageLink]] as const).map(([k, v]) => <div key={k} className="contents"><dt className="font-semibold text-muted">{k}</dt><dd className="m-0 break-words">{v || "-"}</dd></div>)}
+            <dl className="m-0 grid grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-3 rounded-2xl bg-mist p-4 text-sm min-[560px]:grid-cols-[140px_minmax(0,1fr)]">
+              {([["Email", open.email], ["WhatsApp", open.whatsapp], ["Needs", open.need], ["Footage link", open.footageLink]] as const).map(([k, v]) => <div key={k} className="contents"><dt className="font-semibold text-muted">{k}</dt><dd className="m-0 [overflow-wrap:anywhere]">{v || "-"}</dd></div>)}
             </dl>
             <div className="flex flex-col gap-1.5"><label htmlFor="lead-notes" className="label">Notes</label><textarea id="lead-notes" rows={4} defaultValue={open.notes} key={open._id} onBlur={(e) => e.target.value !== open.notes && change(open, { notes: e.target.value })} className="field" placeholder="What did they say? What's next?" /><span className="text-xs text-muted">Saves when you click outside the box.</span></div>
             {open.events.length > 0 && <div><h3 className="m-0 mb-2 text-sm font-bold">History</h3><ol className="m-0 flex list-none flex-col gap-1.5 p-0">{open.events.slice().reverse().map((e, i) => <li key={i} className="flex gap-3 text-[13px]"><span suppressHydrationWarning className="w-[110px] shrink-0 text-faint">{when(e.at)}</span><span>{e.text}</span></li>)}</ol></div>}
