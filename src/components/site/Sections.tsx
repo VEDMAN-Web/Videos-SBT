@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import Carousel from "./Carousel";
 import LeadForm from "./LeadForm";
+import CompareSlider from "./CompareSlider";
 import { Check, HorizontalCard, SectionHead, SubHead, VerticalCard } from "./parts";
 import { fill, type VideoData } from "@/lib/content";
 import type { Settings } from "@/lib/defaults";
@@ -25,9 +26,17 @@ export function Proof({ c, s }: { c: C; s: Settings }) {
           </div>
         ))}
       </div>
-      <div data-reveal className="wrap mt-5 flex flex-wrap items-center justify-start gap-x-5 gap-y-2.5 border-t border-line pt-[18px] text-[15px] font-semibold text-body min-[900px]:justify-between">
-        <span className="eyebrow basis-full min-[900px]:basis-auto">{c.platformsLabel}</span>
-        {(c.platforms as string[]).map((p) => <span key={p}>{p}</span>)}
+      <div data-reveal className="wrap mt-5 flex flex-col gap-3 border-t border-line pt-[18px] min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-6">
+        <span className="eyebrow shrink-0">{c.platformsLabel}</span>
+        <div className="marquee min-w-0 flex-1 overflow-hidden">
+          <div className="marquee-track gap-0 text-[15px] font-semibold text-body">
+            {[0, 1].map((k) => (
+              <div key={k} aria-hidden={k === 1} className="flex shrink-0 items-center">
+                {(c.platforms as string[]).map((p) => <span key={p} className="flex items-center gap-5 pr-5 whitespace-nowrap">{p}<span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[linear-gradient(135deg,#c4b5fd,#f9a8d4)]" /></span>)}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -62,25 +71,7 @@ export function BeforeAfter({ c }: { c: C }) {
     <section className="bg-mist px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
-          <figure data-reveal className="m-0 flex flex-col gap-2.5">
-            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#E9E6EF]">
-              <img src={c.image} alt="Unedited talking-head clip" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:grayscale(0.7)_contrast(0.85)_brightness(0.95)]" />
-              <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold">{c.beforeLabel}</span>
-            </div>
-            <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">{(c.beforeNotes as string[]).map((n, i) => <span key={i} className={i === 0 ? "[&>b]:text-[#E11D48]" : ""}>{n}</span>)}</figcaption>
-          </figure>
-          <figure data-reveal style={delay(2)} className="m-0 flex flex-col gap-2.5">
-            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#EDE6FF] shadow-[0_20px_50px_rgba(76,52,140,0.18)]">
-              <img src={c.image} alt="Same clip, edited with captions and colour" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:saturate(1.15)_contrast(1.05)]" />
-              <span className="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[13px] font-bold text-white">{c.afterLabel}</span>
-              <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold"><Icon name="play" size={10} style={{ color: "#EC4899" }} />{c.afterViews}</span>
-              <span className="absolute inset-x-4 bottom-6 text-center text-[clamp(16px,2vw,22px)] font-extrabold leading-[1.2] text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">{c.caption} <span className="bg-[#FDE047] px-[5px] text-ink [text-shadow:none]">{c.captionHighlight}</span></span>
-              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/35"><span className="block h-full w-[38%] bg-[linear-gradient(90deg,#C4B5FD,#F9A8D4)]" /></span>
-            </div>
-            <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-body">{(c.afterNotes as string[]).map((n, i) => <span key={i}>{n}</span>)}</figcaption>
-          </figure>
-        </div>
+        <div data-reveal><CompareSlider c={c} /></div>
       </div>
     </section>
   );
@@ -93,8 +84,8 @@ export function Services({ c }: { c: C }) {
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3">
           {(c.items as C[]).map((it, i) => (
-            <div key={i} data-reveal style={delay(i)} className="lift flex flex-col items-start gap-3 rounded-2xl border border-line bg-white p-[18px]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px]" style={{ background: ICON_BG[i % 5][0], color: ICON_BG[i % 5][1] }}><Icon name={it.icon} size={20} stroke={1.8} /></span>
+            <div key={i} data-reveal style={delay(i)} className="lift group flex flex-col items-start gap-3 rounded-2xl border border-line bg-white p-[18px]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" style={{ background: ICON_BG[i % 5][0], color: ICON_BG[i % 5][1] }}><Icon name={it.icon} size={20} stroke={1.8} /></span>
               <div className="min-w-0"><h3 className="m-0 mb-1 text-base font-semibold leading-snug">{it.title}</h3><p className="desc m-0 text-sm text-muted">{it.text}</p></div>
             </div>
           ))}
@@ -163,11 +154,11 @@ export function Pricing({ c }: { c: C }) {
             <span className="flex items-baseline gap-2.5"><span className="font-display text-[34px] font-extrabold leading-none tracking-[-0.03em] text-mint-d">$0</span><strong className="text-[17px]">{c.freeTitle}</strong></span>
             <span className="flex flex-wrap gap-x-3.5 gap-y-1 text-[13px] text-mint-d">{(c.freePoints as string[]).map((p) => <span key={p}>✓ {p}</span>)}</span>
           </div>
-          <Link href="/#start" className="btn btn-dark min-h-12 px-[22px] text-[15px]">{c.freeCta}</Link>
+          <Link href="/#start" className="sheen btn btn-dark min-h-12 px-[22px] text-[15px]">{c.freeCta}</Link>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] items-stretch gap-4">
           {(c.plans as C[]).map((pl, i) => (
-            <div key={i} data-reveal className={`lift relative flex flex-col gap-3.5 ${pl.featured ? "rounded-[22px] border-2 border-lav px-6 py-[26px] shadow-[0_28px_60px_rgba(124,58,237,0.2)]" : "rounded-[20px] border border-line bg-white p-6"}`} style={{ ...delay(i), ...(pl.featured ? { background: "linear-gradient(160deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" } : {}) }}>
+            <div key={i} data-reveal className={`lift relative flex flex-col gap-3.5 ${pl.featured ? "ring-anim rounded-[22px] px-6 py-[26px] shadow-[0_28px_60px_rgba(124,58,237,0.2)]" : "rounded-[20px] border border-line bg-white p-6"}`} style={{ ...delay(i), ...(pl.featured ? { ["--ring-bg" as string]: "linear-gradient(160deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" } : {}) }}>
               {pl.badge && <span className="absolute -top-[13px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3.5 py-[5px] text-xs font-bold text-white">{pl.badge}</span>}
               <div className="flex flex-col gap-1"><span className="text-[15px] font-bold" style={{ color: pl.color }}>{pl.name}</span><span className={`text-[13px] ${pl.featured ? "text-body" : "text-muted"}`}>Best for: {pl.bestFor}</span></div>
               <div className="font-display text-[38px] font-extrabold leading-none tracking-[-0.03em]">{pl.price}<span className={`font-sans text-[15px] font-medium tracking-normal ${pl.featured ? "text-body" : "text-muted"}`}> {pl.unit}</span></div>
@@ -180,7 +171,7 @@ export function Pricing({ c }: { c: C }) {
                 {(pl.points as string[]).map((pt) => <li key={pt} className="flex gap-2"><Check c={pl.featured ? "#7C3AED" : "#059669"} />{pt}</li>)}
               </ul>
               <div className={`flex justify-between gap-2 rounded-xl px-3 py-2.5 text-[13px] text-body ${pl.featured ? "bg-white/75" : "bg-mist"}`}><span>{pl.metaLabel}</span><strong className="text-ink">{pl.metaValue}</strong></div>
-              <Link href="/#start" className={`btn ${pl.featured ? "btn-dark min-h-[52px] text-base" : "btn-soft min-h-12 text-[15px]"}`}>{pl.cta}</Link>
+              <Link href="/#start" className={`btn ${pl.featured ? "sheen btn-dark min-h-[52px] text-base" : "btn-soft min-h-12 text-[15px]"}`}>{pl.cta}</Link>
             </div>
           ))}
         </div>
@@ -229,7 +220,7 @@ export function Reviews({ c }: { c: C }) {
         <div className="grid grid-cols-1 gap-3.5 min-[860px]:grid-cols-3">
           {(c.items as C[]).map((r, i) => (
             <figure key={i} data-reveal style={delay(i)} className="lift m-0 flex flex-col gap-3 rounded-[18px] border border-line bg-white p-[22px]">
-              <div className="flex items-center justify-between"><span role="img" aria-label="5 out of 5 stars" className="text-[15px] tracking-[2px] text-[#F59E0B]">★★★★★</span><span aria-hidden className="font-display text-[44px] leading-[0.6] text-lav">”</span></div>
+              <div className="flex items-center justify-between"><span role="img" aria-label="5 out of 5 stars" className="text-[15px] tracking-[2px] text-[#F59E0B]">{[0, 1, 2, 3, 4].map((k) => <span key={k} className="star" style={{ ["--i" as string]: k }}>★</span>)}</span><span aria-hidden className="font-display text-[44px] leading-[0.6] text-lav">”</span></div>
               <blockquote className="desc m-0 flex-grow text-base font-medium leading-relaxed">“{r.quote.replace(/^“|”$/g, "")}”</blockquote>
               <figcaption className="mt-1 flex items-center gap-2.5 border-t border-line-3 pt-3.5 text-[13px] text-muted"><span className="flex h-8 w-8 items-center justify-center rounded-full font-bold" style={{ background: av[i % 3][0], color: av[i % 3][1] }}>{r.who[0]}</span><span><strong className="block text-ink">{r.who}</strong>{r.what}</span></figcaption>
             </figure>
@@ -245,7 +236,7 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
     <section id="faq" className="bg-mist px-6 py-12">
       <div className="wrap flex flex-wrap items-start gap-x-12 gap-y-6">
         <div data-reveal className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-2.5 min-[900px]:sticky min-[900px]:top-24 min-[900px]:max-w-[360px]">
-          <span className="eyebrow">{c.eyebrow}</span>
+          <span className="eyebrow eyebrow-line">{c.eyebrow}</span>
           <h2 className="h2 m-0">{c.heading} <span className="hl">{c.highlight}</span></h2>
           <p className="desc m-0 text-base text-body">{c.intro} Ask on WhatsApp and an editor replies.</p>
           <a href={wa} className="btn btn-mint mt-1 min-h-11 px-[18px] text-[15px]"><Icon name="wa" size={16} />Ask on WhatsApp</a>
@@ -265,10 +256,12 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
 
 export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
   return (
-    <section id="start" className="px-6 py-12" style={{ background: "radial-gradient(50% 80% at 0% 100%, #FFE1EF 0%, rgba(255,225,239,0) 70%), radial-gradient(50% 80% at 100% 0%, #E9DFFF 0%, rgba(233,223,255,0) 70%), #FFFBF7" }}>
-      <div className="wrap flex flex-wrap items-center gap-x-14 gap-y-7">
+    <section id="start" className="relative overflow-hidden px-6 py-12" style={{ background: "radial-gradient(50% 80% at 0% 100%, #FFE1EF 0%, rgba(255,225,239,0) 70%), radial-gradient(50% 80% at 100% 0%, #E9DFFF 0%, rgba(233,223,255,0) 70%), #FFFBF7" }}>
+      <span aria-hidden className="blob -left-24 bottom-[-60px] h-[300px] w-[300px] bg-[#FFD1E6]" />
+      <span aria-hidden className="blob right-[-80px] top-[-40px] h-[260px] w-[260px] bg-[#E4D7FF]" style={{ animationDelay: "-8s" }} />
+      <div className="wrap relative flex flex-wrap items-center gap-x-14 gap-y-7">
         <div data-reveal className="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-3.5">
-          <span className="eyebrow">{c.eyebrow}</span>
+          <span className="eyebrow eyebrow-line">{c.eyebrow}</span>
           <h2 className="m-0 font-display text-[clamp(32px,3.6vw,46px)] font-extrabold leading-[1.04] tracking-[-0.035em]">{c.heading} <span className="hl">{c.highlight}</span></h2>
           <p className="desc m-0 max-w-[460px] text-base text-body">{c.intro}</p>
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-body">{(c.points as string[]).map((p) => <li key={p} className="flex gap-2"><Check size={18} />{p}</li>)}</ul>

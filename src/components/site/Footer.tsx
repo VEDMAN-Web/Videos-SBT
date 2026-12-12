@@ -16,7 +16,7 @@ export default function Footer({ s, wa }: { s: Settings; wa: string }) {
         <div className="wrap flex flex-col gap-7">
           <div className="flex flex-wrap justify-between gap-x-12 gap-y-7">
             <div className="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3">
-              <span className="flex items-center gap-2.5"><Image src="/logo.png" alt="" width={30} height={33} className="h-[33px] w-[30px] object-contain" /><span className="font-display text-[20px] font-extrabold tracking-[-0.03em] text-white">SparkBeta Videos</span></span>
+              <span className="group flex items-center gap-2.5"><Image src="/logo.png" alt="" width={30} height={33} className="h-[33px] w-[30px] object-contain transition-transform duration-700 group-hover:rotate-[360deg]" /><span className="font-display text-[20px] font-extrabold tracking-[-0.03em] text-white">SparkBeta Videos</span></span>
               <p className="desc m-0 text-sm leading-[1.6]">Dedicated video editors for brands, creators and businesses. Edited for views, watch time and clicks.</p>
             </div>
             <div className="flex flex-wrap gap-x-14 gap-y-7">

@@ -26,7 +26,23 @@ export default function Reveal() {
       });
     });
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
+
+    // Gentle 3D tilt on [data-tilt] elements, mouse only
+    let last: HTMLElement | null = null;
+    const reset = (el: HTMLElement | null) => { if (el) el.style.transform = ""; };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const el = (e.target as Element)?.closest?.("[data-tilt]") as HTMLElement | null;
+      if (el !== last) { reset(last); last = el; }
+      if (!el) return;
+      const r = el.getBoundingClientRect(), max = Number(el.dataset.tilt) || 6;
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
+    };
+    const onLeave = () => { reset(last); last = null; };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => { io.disconnect(); mo.disconnect(); document.removeEventListener("pointermove", onMove); document.documentElement.removeEventListener("pointerleave", onLeave); };
   }, []);
   return null;
 }

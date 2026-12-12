@@ -3,6 +3,7 @@ import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import { PlayerProvider } from "@/components/site/Player";
 import Reveal from "@/components/site/Reveal";
+import ScrollProgress from "@/components/site/ScrollProgress";
 import { getSettings, getVideos, waLink } from "@/lib/content";
 import { orgJsonLd, JsonLd } from "@/lib/seo";
 
@@ -27,6 +28,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Nav wa={wa} />
       <PlayerProvider videos={videos}><main className="overflow-x-clip">{children}</main></PlayerProvider>
       <Reveal />
+      <ScrollProgress />
       <Footer s={s} wa={wa} />
     </>
   );

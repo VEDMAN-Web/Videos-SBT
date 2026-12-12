@@ -71,8 +71,8 @@ export function PlayerProvider({ videos, children }: { videos: VideoData[]; chil
     <PlayerCtx.Provider value={{ open }}>
       {children}
       {v && (
-        <div role="dialog" aria-modal="true" aria-label={v.title} className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(14,10,30,0.88)] p-3 backdrop-blur-sm min-[700px]:p-6" onClick={(e) => e.target === e.currentTarget && close()}>
-          <div className={`flex w-full flex-col gap-3 ${vertical ? "max-w-[min(420px,calc((100dvh-170px)*9/16))]" : "max-w-[min(1100px,calc((100dvh-170px)*16/9))]"}`}>
+        <div role="dialog" aria-modal="true" aria-label={v.title} className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-[rgba(14,10,30,0.88)] p-3 backdrop-blur-sm min-[700px]:p-6" onClick={(e) => e.target === e.currentTarget && close()}>
+          <div key={v.slug} className={`modal-in flex w-full flex-col gap-3 ${vertical ? "max-w-[min(420px,calc((100dvh-170px)*9/16))]" : "max-w-[min(1100px,calc((100dvh-170px)*16/9))]"}`}>
             <div className="flex items-center justify-between gap-3 text-white">
               <div className="min-w-0"><div className="truncate font-display text-lg font-bold">{v.title}</div><div className="truncate text-[13px] text-white/70">{[v.platformTag, ...v.metrics].filter(Boolean).join(" · ")}</div></div>
               <button ref={closeRef} type="button" onClick={close} aria-label="Close video" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/12 hover:bg-white/22"><Icon name="x" size={20} stroke={2.4} /></button>
@@ -92,10 +92,10 @@ export function PlayerProvider({ videos, children }: { videos: VideoData[]; chil
 }
 
 /** A link to the video's own page that opens the player pop-up instead (ctrl/cmd-click still opens the page). */
-export function PlayLink({ slug, className, label, children }: { slug: string; className?: string; label: string; children: React.ReactNode }) {
+export function PlayLink({ slug, className, label, tilt, children }: { slug: string; className?: string; label: string; tilt?: number; children: React.ReactNode }) {
   const { open } = useContext(PlayerCtx);
   return (
-    <a href={`/work/${slug}`} aria-label={label} className={className} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; if (open(slug)) e.preventDefault(); }}>
+    <a href={`/work/${slug}`} aria-label={label} className={className} data-tilt={tilt} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; if (open(slug)) e.preventDefault(); }}>
       {children}
     </a>
   );
