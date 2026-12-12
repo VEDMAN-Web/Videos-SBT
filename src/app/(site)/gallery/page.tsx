@@ -32,7 +32,7 @@ export default async function GalleryPage() {
       </section>
       <section className="bg-white px-6 pb-14">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[22px] border border-[#E5DCF7] p-7" style={{ background: "linear-gradient(120deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" }}>
-          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5"><h2 className="h2 m-0">Want your video <span className="hl">in this gallery?</span></h2><p className="m-0 text-base text-body">Send one clip. We edit it free and send it back in {s.turnaround}.</p></div>
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5"><h2 className="h2 m-0">Want your video <span className="hl">in this gallery?</span></h2><p className="desc m-0 text-base text-body">Send one clip. We edit it free and send it back in {s.turnaround}.</p></div>
           <div className="flex flex-wrap gap-2.5"><Link href="/#start" className="btn btn-dark min-h-[52px] px-[22px] text-base">Get my free edit</Link><a href={waLink(s)} className="btn btn-mint min-h-[52px] px-5 text-base"><Icon name="wa" size={16} stroke={2} />WhatsApp us</a></div>
         </div>
       </section>

@@ -38,7 +38,7 @@ export default async function WorkPage({ params }: Props) {
               <span className="eyebrow">{v.platformTag} · {v.duration}</span>
               <h1 className="m-0 font-display text-[clamp(32px,3.6vw,46px)] font-extrabold leading-[1.06] tracking-[-0.03em]">{v.title}</h1>
               <Metrics m={v.metrics} />
-              {v.seoDescription && <p className="m-0 text-[17px] text-body">{v.seoDescription}</p>}
+              {v.seoDescription && <p className="desc m-0 text-[17px] text-body">{v.seoDescription}</p>}
               <Link href="/#start" className="btn btn-dark mt-2 min-h-[52px] px-[22px] text-base">Get one like this free</Link>
             </div>
           </div>

@@ -34,7 +34,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
   hero: {
     badge: "Editors working your US hours",
     audiences: [
-      { label: "Brands", start: "Video ads that", middle: "the scroll and", highlight: "win the click.", sub: "Hook-tested UGC ads, VSLs and Meta & TikTok creatives, edited overnight by your own team. Built for watch time, clicks and cheaper results." },
+      { label: "Brands", start: "Video editing that", stopWord: "STOPS", middle: "the scroll and", highlight: "wins the click.", sub: "Hook-tested UGC ads, VSLs and Meta & TikTok creatives, edited overnight by your own team. Built for watch time, clicks and lower ad costs." },
       { label: "Creators", start: "Edits that", middle: "the scroll and", highlight: "stack the views.", sub: "Reels, Shorts, TikToks and YouTube videos cut for retention, captioned and back on your phone by morning. Your style, every time." },
       { label: "Businesses", start: "Videos that", middle: "the scroll and", highlight: "fill your inbox.", sub: "Promos, product demos and explainers that turn viewers into calls and sales, edited by a team that works your US hours." },
     ],
@@ -59,19 +59,19 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
   },
   proof: {
     cards: [
-      { title: "{projects} projects", text: "Ads, Reels, podcasts and demos shipped" },
-      { title: "{rating} rating", text: "Average score from our clients" },
-      { title: "{turnaround}", text: "Short-form, footage to final cut" },
-      { title: "{coverage}", text: "Live editors across US time zones" },
+      { title: "{projects}", text: "Projects delivered" },
+      { title: "{rating} / 5", text: "Average client rating" },
+      { title: "{turnaround}", text: "Short-form turnaround" },
+      { title: "{coverage}", text: "Editors live in US hours" },
     ],
     platformsLabel: "Edited for every feed",
     platforms: ["Instagram Reels", "TikTok", "YouTube", "YouTube Shorts", "Facebook", "Meta Ads", "LinkedIn", "X", "Snapchat", "Pinterest"],
   },
   work: {
     eyebrow: "The work", heading: "Thumb-stopping edits,", highlight: "measured in views.",
-    intro: "We cut every video around three numbers: views, watch time and clicks. These play on a loop, or use the arrows.",
-    verticalTitle: "Vertical", verticalNote: "Reels, TikToks, Shorts and ads",
-    horizontalTitle: "Horizontal", horizontalNote: "YouTube, podcasts, demos and tours",
+    intro: "Every video is cut around three numbers: views, watch time and clicks. Tap any video to play it.",
+    verticalTitle: "Reels, TikToks & ads", verticalNote: "Vertical 9:16, built for the scroll",
+    horizontalTitle: "YouTube, podcasts & demos", horizontalNote: "Widescreen 16:9, built for watch time",
     galleryLink: "See the full gallery",
   },
   beforeAfter: {
@@ -81,7 +81,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     beforeLabel: "Before · raw clip", afterLabel: "After · our edit", afterViews: "410K views",
     caption: "This one change", captionHighlight: "doubled my views",
     beforeNotes: ["Viewers leave at 0:03", "No captions", "Flat colour and sound"],
-    afterNotes: ["Viewers stay to 0:21", "Hook in second one", "Captions, colour, B-roll, music"],
+    afterNotes: ["Viewers stay to 0:21", "Hook in the first second", "Captions, colour, B-roll and music"],
   },
   services: {
     eyebrow: "What we edit", heading: "Every format", highlight: "your feed needs.",
@@ -89,7 +89,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     items: [
       { icon: "user", title: "AI UGC & spokesperson ads", text: "Realistic AI creators that sell, with no shoot or talent fees." },
       { icon: "megaphone", title: "Meta & TikTok ad creatives", text: "Several hook versions per ad, so you find the winner fast." },
-      { icon: "trend", title: "VSLs", text: "Sales videos paced to hold attention all the way to the offer." },
+      { icon: "trend", title: "VSLs (video sales letters)", text: "Sales videos paced to hold attention all the way to the offer." },
       { icon: "phone", title: "Reels, Shorts & TikToks", text: "Cuts, captions and hooks built for watch time and shares." },
       { icon: "youtube", title: "YouTube & podcasts", text: "Full episodes plus clips that pull new viewers in." },
       { icon: "monitor", title: "SaaS & product demos", text: "Walkthroughs that turn website visitors into sign-ups." },
@@ -99,7 +99,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
   },
   comparison: {
     eyebrow: "The math", heading: "Pay for great editing,", highlight: "not a US zip code.",
-    intro: "Your editor uses the same tools US editors use: Premiere Pro, After Effects, DaVinci Resolve and the latest AI video tools. Here is what changes.",
+    intro: "Your editor uses the same tools as US editors: Premiere Pro, After Effects, DaVinci Resolve and the latest AI video tools. Only the price changes.",
     columns: ["US freelance editor", "US editing agency", "SparkBeta Videos"],
     rows: [
       { label: "Hourly cost", a: "$30-50 / hr", b: "$350-995 / mo plans", us: "$6-8 / hr" },
@@ -108,9 +108,9 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
       { label: "Talk to your editor directly", a: "Email and DMs", b: "Through a ticket queue", us: "Your own WhatsApp group" },
       { label: "Try before you pay", a: "Paid test project", b: "Sign up first", us: "First edit free, no card" },
     ],
-    bannerSmall: "Swap a full-time US freelancer for a SparkBeta editor",
-    bannerBig: "Keep $3,800-7,600 a month",
-    bannerCta: "Hire my editor",
+    bannerSmall: "Your own full-time editor, 40 hrs a week, in your US hours",
+    bannerBig: "$1,040-1,390 a month",
+    bannerCta: "See pricing",
     footnote: "US prices are typical published ranges, Dec 2026. Full-time = 40 hrs a week.",
   },
   pricing: {
@@ -120,13 +120,13 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     freePoints: ["One video, up to 60 seconds", "Back in 24-48 hrs", "No card, no contract", "Keep it either way"],
     freeCta: "Claim my free edit",
     plans: [
-      { name: "Pay per video", bestFor: "launches and one-off videos", price: "$15", unit: "and up, per video", featured: false, color: "#0369A1",
+      { name: "Pay per video", bestFor: "launches and one-off videos", price: "$15-150", unit: "per video", featured: false, color: "#0369A1",
         rows: [["Reel, Short or TikTok", "$15-35"], ["AI UGC ad", "$40-90"], ["YouTube or podcast", "$60-150"]],
         points: ["Revisions included", "Every size: 9:16, 1:1 and 16:9", "No commitment"], metaLabel: "Turnaround", metaValue: "24-48 hrs short-form", cta: "Order a video" },
       { name: "Dedicated editor", bestFor: "daily content, brands and agencies", price: "$6-8", unit: "per hour", featured: true, color: "#6D28D9", badge: "Most popular · Best value",
         rows: [["1 editor · 40 hrs a week", "$1,040-1,390 per month"], ["2 editors · 80 hrs a week", "$2,080-2,770 per month, 16 hrs/day"]],
         points: ["Works your US hours", "Same editor on every video", "WhatsApp group, daily updates"], metaLabel: "Cancel", metaValue: "Any month", cta: "Hire my editor" },
-      { name: "Monthly plan", bestFor: "posting every week", price: "$249", unit: "and up, per month", featured: false, color: "#C2410C",
+      { name: "Monthly plan", bestFor: "posting every week", price: "$249-899", unit: "per month", featured: false, color: "#C2410C",
         rows: [["Starter · $249-399", "About 12-20 short videos a month"], ["Growth · $599-899", "Priority queue, thumbnails, long-to-short repurposing"]],
         points: ["Your own style guide", "Cancel anytime"], metaLabel: "Billing", metaValue: "Monthly, in USD", cta: "Book a plan call" },
     ],
@@ -135,7 +135,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
   },
   how: {
     eyebrow: "How it works", heading: "Send it tonight.", highlight: "Post it tomorrow.",
-    intro: "Your editor works India night shifts, which is your US daytime. You sleep, we cut.",
+    intro: "Your editor works night shifts in India, which is daytime in the US. You sleep, we edit.",
     steps: [
       { title: "Drop your footage", text: "Share a Drive, Dropbox or WeTransfer link and one video you love." },
       { title: "We cut for views", text: "Hook first, then captions, music, B-roll and motion." },
@@ -164,13 +164,13 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
       { q: "How do you make videos get more views?", a: "We open with a hook in the first second, add captions for silent viewers, cut dead air and end on a clear call to action. Share your analytics and we adjust each new edit." },
       { q: "How do I send my footage?", a: "Share a Google Drive, Dropbox or WeTransfer link. Large files are fine." },
       { q: "What does \"dedicated editor\" mean?", a: "One editor works only on your videos for 40 hours a week, or two editors for 80. They learn your style and join your WhatsApp group." },
-      { q: "How do I pay?", a: "We invoice in USD before work starts. [PAYMENT METHODS]" },
+      { q: "How do I pay?", a: "We invoice in USD before work starts. Message us on WhatsApp for the payment options that suit you." },
       { q: "Can I cancel anytime?", a: "Yes. Monthly plans and dedicated editors can be cancelled before your next billing month." },
     ],
   },
   cta: {
     eyebrow: "Your free edit", heading: "Send one clip.", highlight: "Judge us on the edit.",
-    intro: "Tell us what you post and where. A real editor replies on WhatsApp or email within a few hours of your US workday.",
+    intro: "Tell us what you post and where. A real editor replies on WhatsApp or email within a few hours, during your US workday.",
     points: ["Back in 24-48 hours", "Cut for views, watch time and clicks", "Yours to keep, even if you don't hire us"],
     needs: ["Reels, Shorts or TikToks", "Video ads (UGC, Meta, TikTok)", "YouTube or podcast", "A dedicated editor", "Something else"],
     button: "Get my free edit",

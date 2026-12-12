@@ -8,20 +8,24 @@ import type { Settings } from "@/lib/defaults";
 
 type C = Record<string, any>;
 const ICON_BG: [string, string][] = [["#EDE4FF", "#6D28D9"], ["#FFE1EF", "#BE185D"], ["#FFE8D6", "#C2410C"], ["#DCF8EA", "#047857"], ["#E0F2FE", "#0369A1"]];
-const PROOF_ICONS = ["film", "star", "clock", "wa"];
+const PROOF_ICONS = ["film", "star", "clock", "user"];
+const delay = (i: number) => ({ ["--d" as string]: `${Math.min(i, 7) * 70}ms` }) as React.CSSProperties;
 
 export function Proof({ c, s }: { c: C; s: Settings }) {
   return (
-    <section className="bg-cream px-6 pb-7">
-      <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3">
+    <section className="bg-cream px-6 pb-8">
+      <div className="wrap grid grid-cols-2 gap-3 min-[900px]:grid-cols-4">
         {(c.cards as C[]).map((card, i) => (
-          <div key={i} className="flex items-center gap-3.5 rounded-[18px] border border-line bg-white px-[18px] py-4">
-            <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[13px]" style={{ background: `linear-gradient(135deg, ${ICON_BG[i % 5][0]}, #FFE1EF)`, color: ICON_BG[i % 5][1] }}><Icon name={PROOF_ICONS[i] || "star"} size={22} stroke={1.8} /></span>
-            <div><div className="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.03em]">{fill(card.title, s)}</div><div className="text-sm text-muted">{card.text}</div></div>
+          <div key={i} data-reveal style={delay(i)} className="lift flex flex-col items-start gap-2.5 rounded-[18px] border border-line bg-white p-3.5 min-[560px]:flex-row min-[560px]:gap-3 min-[560px]:p-4 min-[560px]:items-center min-[900px]:px-5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] min-[560px]:h-11 min-[560px]:w-11 min-[560px]:rounded-[13px]" style={{ background: `linear-gradient(135deg, ${ICON_BG[i % 5][0]}, #FFE1EF)`, color: ICON_BG[i % 5][1] }}><Icon name={PROOF_ICONS[i] || "star"} size={19} stroke={1.8} /></span>
+            <div className="min-w-0">
+              <div data-count className="whitespace-nowrap font-display text-[21px] font-extrabold leading-none tracking-[-0.03em] min-[900px]:text-[25px]">{fill(card.title, s)}</div>
+              <div className="mt-1.5 text-[12px] font-medium leading-snug text-muted min-[560px]:text-[13px]">{card.text}</div>
+            </div>
           </div>
         ))}
       </div>
-      <div className="wrap mt-5 flex flex-wrap items-center justify-start gap-x-5 gap-y-2.5 border-t min-[900px]:justify-between border-line pt-[18px] text-[15px] font-semibold text-body">
+      <div data-reveal className="wrap mt-5 flex flex-wrap items-center justify-start gap-x-5 gap-y-2.5 border-t border-line pt-[18px] text-[15px] font-semibold text-body min-[900px]:justify-between">
         <span className="eyebrow basis-full min-[900px]:basis-auto">{c.platformsLabel}</span>
         {(c.platforms as string[]).map((p) => <span key={p}>{p}</span>)}
       </div>
@@ -33,19 +37,19 @@ export function Work({ c, videos, seconds }: { c: C; videos: VideoData[]; second
   const v = videos.filter((x) => x.format === "vertical");
   const h = videos.filter((x) => x.format === "horizontal");
   return (
-    <section id="work" className="border-t border-line-3 bg-white px-6 py-14">
+    <section id="work" className="border-t border-line-3 bg-white px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
         {v.length > 0 && (
           <div className="mb-9">
             <SubHead title={c.verticalTitle} note={c.verticalNote} link={c.galleryLink} href="/gallery" />
-            <Carousel label="vertical videos" seconds={seconds} kDesktop={4} kMobile={2}>{v.map((x) => <VerticalCard key={x.slug} v={x} />)}</Carousel>
+            <div data-reveal><Carousel label="vertical videos" seconds={seconds} kDesktop={5} kMobile={2}>{v.map((x) => <VerticalCard key={x.slug} v={x} />)}</Carousel></div>
           </div>
         )}
         {h.length > 0 && (
           <div>
             <SubHead title={c.horizontalTitle} note={c.horizontalNote} link={c.galleryLink} href="/gallery" />
-            <Carousel label="horizontal videos" seconds={seconds} kDesktop={3} kMobile={1} arrowTop="32%">{h.map((x) => <HorizontalCard key={x.slug} v={x} />)}</Carousel>
+            <div data-reveal><Carousel label="horizontal videos" seconds={seconds} kDesktop={3} kMobile={1} arrowTop="32%">{h.map((x) => <HorizontalCard key={x.slug} v={x} />)}</Carousel></div>
           </div>
         )}
       </div>
@@ -55,19 +59,19 @@ export function Work({ c, videos, seconds }: { c: C; videos: VideoData[]; second
 
 export function BeforeAfter({ c }: { c: C }) {
   return (
-    <section className="bg-mist px-6 py-14">
+    <section className="bg-mist px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
-          <figure className="m-0 flex flex-col gap-2.5">
-            <div className="relative aspect-video overflow-hidden rounded-[18px] bg-[#E9E6EF]">
+          <figure data-reveal className="m-0 flex flex-col gap-2.5">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#E9E6EF]">
               <img src={c.image} alt="Unedited talking-head clip" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:grayscale(0.7)_contrast(0.85)_brightness(0.95)]" />
               <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold">{c.beforeLabel}</span>
             </div>
             <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">{(c.beforeNotes as string[]).map((n, i) => <span key={i} className={i === 0 ? "[&>b]:text-[#E11D48]" : ""}>{n}</span>)}</figcaption>
           </figure>
-          <figure className="m-0 flex flex-col gap-2.5">
-            <div className="relative aspect-video overflow-hidden rounded-[18px] bg-[#EDE6FF] shadow-[0_20px_50px_rgba(76,52,140,0.18)]">
+          <figure data-reveal style={delay(2)} className="m-0 flex flex-col gap-2.5">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#EDE6FF] shadow-[0_20px_50px_rgba(76,52,140,0.18)]">
               <img src={c.image} alt="Same clip, edited with captions and colour" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:saturate(1.15)_contrast(1.05)]" />
               <span className="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[13px] font-bold text-white">{c.afterLabel}</span>
               <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold"><Icon name="play" size={10} style={{ color: "#EC4899" }} />{c.afterViews}</span>
@@ -84,14 +88,14 @@ export function BeforeAfter({ c }: { c: C }) {
 
 export function Services({ c }: { c: C }) {
   return (
-    <section className="px-6 py-14">
+    <section className="px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3">
           {(c.items as C[]).map((it, i) => (
-            <div key={i} className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-[18px]">
+            <div key={i} data-reveal style={delay(i)} className="lift flex flex-col items-start gap-3 rounded-2xl border border-line bg-white p-[18px]">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px]" style={{ background: ICON_BG[i % 5][0], color: ICON_BG[i % 5][1] }}><Icon name={it.icon} size={20} stroke={1.8} /></span>
-              <div><h3 className="m-0 mb-0.5 text-base font-semibold">{it.title}</h3><p className="m-0 text-sm text-muted">{it.text}</p></div>
+              <div className="min-w-0"><h3 className="m-0 mb-1 text-base font-semibold leading-snug">{it.title}</h3><p className="desc m-0 text-sm text-muted">{it.text}</p></div>
             </div>
           ))}
         </div>
@@ -104,10 +108,10 @@ export function Comparison({ c }: { c: C }) {
   const [a, b, us] = c.columns as string[];
   const strike = "text-[#8A84A0] line-through decoration-[#F43F5E] decoration-2";
   return (
-    <section className="px-6 py-14" style={{ background: "linear-gradient(180deg, #F7F3FF 0%, #FFF1F7 100%)" }}>
+    <section className="px-6 py-12" style={{ background: "linear-gradient(180deg, #F7F3FF 0%, #FFF1F7 100%)" }}>
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div className="grad-pastel rounded-[22px] p-[2px] shadow-[0_24px_60px_rgba(124,58,237,0.14)]">
+        <div data-reveal className="grad-pastel rounded-[22px] p-[2px] shadow-[0_24px_60px_rgba(124,58,237,0.14)]">
           <div className="overflow-x-auto rounded-[20px] bg-white">
             <table className="w-full min-w-[760px] border-separate border-spacing-0 text-[15px]">
               <thead>
@@ -134,9 +138,9 @@ export function Comparison({ c }: { c: C }) {
             </table>
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[18px] bg-ink px-6 py-5 text-white">
-          <div className="flex flex-col gap-0.5"><span className="text-[13px] font-semibold text-lav">{c.bannerSmall}</span><span className="font-display text-[26px] font-extrabold tracking-[-0.02em]">{c.bannerBig}</span></div>
-          <Link href="/#start" className="btn btn-grad min-h-12 px-5 text-[15px]">{c.bannerCta}</Link>
+        <div data-reveal className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[18px] bg-ink px-6 py-5 text-white">
+          <div className="flex flex-col gap-0.5"><span className="text-[13px] font-semibold text-lav">{c.bannerSmall}</span><span className="font-display text-[24px] font-extrabold tracking-[-0.02em]">{c.bannerBig}</span></div>
+          <Link href="/#pricing" className="btn btn-grad min-h-12 px-5 text-[15px]">{c.bannerCta}</Link>
         </div>
         <p className="m-0 mt-2.5 text-[13px] text-muted">{c.footnote}</p>
       </div>
@@ -151,22 +155,22 @@ function PriceText({ t }: { t: string }) {
 
 export function Pricing({ c }: { c: C }) {
   return (
-    <section id="pricing" className="px-6 py-14">
+    <section id="pricing" className="px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3.5 rounded-[18px] border border-[#BDEBD5] px-[22px] py-[18px]" style={{ background: "linear-gradient(90deg, #E7FAF1, #F1FBF6)" }}>
-          <div className="flex flex-wrap items-center gap-x-[22px] gap-y-2.5">
+        <div data-reveal className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5 rounded-[18px] border border-[#BDEBD5] px-[22px] py-[18px]" style={{ background: "linear-gradient(90deg, #E7FAF1, #F1FBF6)" }}>
+          <div className="flex min-w-0 flex-[1_1_480px] flex-wrap items-center gap-x-5 gap-y-2">
             <span className="flex items-baseline gap-2.5"><span className="font-display text-[34px] font-extrabold leading-none tracking-[-0.03em] text-mint-d">$0</span><strong className="text-[17px]">{c.freeTitle}</strong></span>
-            <span className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-mint-d">{(c.freePoints as string[]).map((p) => <span key={p}>✓ {p}</span>)}</span>
+            <span className="flex flex-wrap gap-x-3.5 gap-y-1 text-[13px] text-mint-d">{(c.freePoints as string[]).map((p) => <span key={p}>✓ {p}</span>)}</span>
           </div>
           <Link href="/#start" className="btn btn-dark min-h-12 px-[22px] text-[15px]">{c.freeCta}</Link>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] items-stretch gap-4">
           {(c.plans as C[]).map((pl, i) => (
-            <div key={i} className={`relative flex flex-col gap-3.5 ${pl.featured ? "rounded-[22px] border-2 border-lav px-6 py-[26px] shadow-[0_28px_60px_rgba(124,58,237,0.2)]" : "rounded-[20px] border border-line bg-white p-6"}`} style={pl.featured ? { background: "linear-gradient(160deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" } : undefined}>
+            <div key={i} data-reveal className={`lift relative flex flex-col gap-3.5 ${pl.featured ? "rounded-[22px] border-2 border-lav px-6 py-[26px] shadow-[0_28px_60px_rgba(124,58,237,0.2)]" : "rounded-[20px] border border-line bg-white p-6"}`} style={{ ...delay(i), ...(pl.featured ? { background: "linear-gradient(160deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" } : {}) }}>
               {pl.badge && <span className="absolute -top-[13px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3.5 py-[5px] text-xs font-bold text-white">{pl.badge}</span>}
               <div className="flex flex-col gap-1"><span className="text-[15px] font-bold" style={{ color: pl.color }}>{pl.name}</span><span className={`text-[13px] ${pl.featured ? "text-body" : "text-muted"}`}>Best for: {pl.bestFor}</span></div>
-              <div className="font-display text-[42px] font-extrabold leading-none tracking-[-0.03em]">{pl.price}<span className={`font-sans text-[15px] font-medium tracking-normal ${pl.featured ? "text-body" : "text-muted"}`}> {pl.unit}</span></div>
+              <div className="font-display text-[38px] font-extrabold leading-none tracking-[-0.03em]">{pl.price}<span className={`font-sans text-[15px] font-medium tracking-normal ${pl.featured ? "text-body" : "text-muted"}`}> {pl.unit}</span></div>
               <ul className={`m-0 flex flex-grow list-none flex-col gap-[9px] border-t p-0 pt-3.5 text-sm text-body ${pl.featured ? "border-[rgba(124,58,237,0.2)]" : "border-line-3"}`}>
                 {(pl.rows as string[][]).map(([l, r], k, arr) => pl.featured || l.includes("·") ? (
                   <li key={k} className={`flex flex-col gap-px ${k === arr.length - 1 ? "border-b border-dashed pb-[9px] " + (pl.featured ? "border-[rgba(124,58,237,0.25)]" : "border-[#E5DCF7]") : ""}`}><span className="font-semibold text-ink">{l}</span><PriceText t={r} /></li>
@@ -180,7 +184,7 @@ export function Pricing({ c }: { c: C }) {
             </div>
           ))}
         </div>
-        <div className="mt-3.5 flex flex-wrap items-center gap-x-[22px] gap-y-2.5 rounded-[14px] bg-mist px-[18px] py-3.5 text-sm text-body">
+        <div data-reveal className="mt-3.5 flex flex-wrap items-center gap-x-[22px] gap-y-2.5 rounded-[14px] bg-mist px-[18px] py-3.5 text-sm text-body">
           <span className="font-bold text-ink">{c.includesLabel}</span>
           {(c.includes as string[]).map((x) => <span key={x}>{x}</span>)}
         </div>
@@ -191,22 +195,25 @@ export function Pricing({ c }: { c: C }) {
 
 export function How({ c }: { c: C }) {
   return (
-    <section id="how" className="bg-mist px-6 py-14">
+    <section id="how" className="bg-mist px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div className="flex flex-wrap gap-3.5">
-          <ol className="m-0 grid min-w-0 flex-[999_1_560px] list-none grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3 p-0">
-            {(c.steps as C[]).map((st, i) => (
-              <li key={i} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-white p-5"><span className="font-display text-sm font-extrabold text-violet">{String(i + 1).padStart(2, "0")}</span><h3 className="m-0 text-base font-semibold">{st.title}</h3><p className="m-0 text-sm text-muted">{st.text}</p></li>
-            ))}
-          </ol>
-          <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3 rounded-2xl bg-ink p-5 text-white">
-            <span className="eyebrow !text-lav">{c.shiftLabel}</span>
-            {(c.shifts as C[]).map((sh, i) => (
-              <div key={i} className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2.5"><span className="text-sm text-[#CFC8E8]">{sh.city}</span><span className="font-display text-[19px] font-bold text-pink">{sh.india}</span></div>
-            ))}
-            <p className="m-0 text-sm text-[#CFC8E8]">{c.shiftNote}</p>
-          </div>
+        <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[760px]:grid-cols-2">
+          {(c.steps as C[]).map((st, i) => (
+            <li key={i} data-reveal style={delay(i)} className="lift flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#EDE4FF,#FFE1EF)] font-display text-sm font-extrabold text-violet-d">{String(i + 1).padStart(2, "0")}</span>
+              <div className="min-w-0 flex-1">
+                <h3 className="m-0 mb-1 text-base font-semibold leading-snug">{st.title}</h3>
+                <p className="desc m-0 text-sm text-muted">{st.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div data-reveal className="mt-3 grid gap-x-6 gap-y-3 rounded-2xl bg-ink px-6 py-4 text-white min-[800px]:grid-cols-[1.3fr_1fr_1fr] min-[800px]:items-center">
+          <div><span className="eyebrow !text-lav">{c.shiftLabel}</span><p className="m-0 mt-1 text-[13px] text-[#CFC8E8]">{c.shiftNote}</p></div>
+          {(c.shifts as C[]).map((sh, i) => (
+            <div key={i} className="flex flex-wrap items-baseline gap-x-2 text-sm text-[#CFC8E8]">{sh.city}<span aria-hidden className="text-white/40">→</span><strong className="font-display text-[17px] text-pink">{sh.india}</strong></div>
+          ))}
         </div>
       </div>
     </section>
@@ -216,15 +223,15 @@ export function How({ c }: { c: C }) {
 export function Reviews({ c }: { c: C }) {
   const av: [string, string][] = [["linear-gradient(135deg,#EDE4FF,#FFE1EF)", "#6D28D9"], ["linear-gradient(135deg,#DCF8EA,#E0F2FE)", "#047857"], ["linear-gradient(135deg,#FFE8D6,#FFE1EF)", "#C2410C"]];
   return (
-    <section className="px-6 py-14">
+    <section className="px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3.5">
+        <div className="grid grid-cols-1 gap-3.5 min-[860px]:grid-cols-3">
           {(c.items as C[]).map((r, i) => (
-            <figure key={i} className="m-0 flex flex-col gap-3.5 rounded-[18px] border border-line bg-white p-[22px]">
-              <span role="img" aria-label="5 out of 5 stars" className="text-[15px] tracking-[2px] text-[#F59E0B]">★★★★★</span>
-              <blockquote className="m-0 flex-grow text-[17px] font-medium leading-normal">“{r.quote.replace(/^“|”$/g, "")}”</blockquote>
-              <figcaption className="flex items-center gap-2.5 text-[13px] text-muted"><span className="flex h-8 w-8 items-center justify-center rounded-full font-bold" style={{ background: av[i % 3][0], color: av[i % 3][1] }}>{r.who[0]}</span><span><strong className="block text-ink">{r.who}</strong>{r.what}</span></figcaption>
+            <figure key={i} data-reveal style={delay(i)} className="lift m-0 flex flex-col gap-3 rounded-[18px] border border-line bg-white p-[22px]">
+              <div className="flex items-center justify-between"><span role="img" aria-label="5 out of 5 stars" className="text-[15px] tracking-[2px] text-[#F59E0B]">★★★★★</span><span aria-hidden className="font-display text-[44px] leading-[0.6] text-lav">”</span></div>
+              <blockquote className="desc m-0 flex-grow text-base font-medium leading-relaxed">“{r.quote.replace(/^“|”$/g, "")}”</blockquote>
+              <figcaption className="mt-1 flex items-center gap-2.5 border-t border-line-3 pt-3.5 text-[13px] text-muted"><span className="flex h-8 w-8 items-center justify-center rounded-full font-bold" style={{ background: av[i % 3][0], color: av[i % 3][1] }}>{r.who[0]}</span><span><strong className="block text-ink">{r.who}</strong>{r.what}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -235,18 +242,19 @@ export function Reviews({ c }: { c: C }) {
 
 export function Faq({ c, wa }: { c: C; wa: string }) {
   return (
-    <section id="faq" className="bg-mist px-6 py-14">
-      <div className="wrap">
-        <div className="mb-[22px] flex flex-col items-start gap-2">
+    <section id="faq" className="bg-mist px-6 py-12">
+      <div className="wrap flex flex-wrap items-start gap-x-12 gap-y-6">
+        <div data-reveal className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-2.5 min-[900px]:sticky min-[900px]:top-24 min-[900px]:max-w-[360px]">
           <span className="eyebrow">{c.eyebrow}</span>
           <h2 className="h2 m-0">{c.heading} <span className="hl">{c.highlight}</span></h2>
-          <p className="lead m-0">{c.intro} <a href={wa} className="font-semibold text-green">Ask on WhatsApp</a> and an editor replies.</p>
+          <p className="desc m-0 text-base text-body">{c.intro} Ask on WhatsApp and an editor replies.</p>
+          <a href={wa} className="btn btn-mint mt-1 min-h-11 px-[18px] text-[15px]"><Icon name="wa" size={16} />Ask on WhatsApp</a>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-2">
+        <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-2">
           {(c.items as C[]).map((f, i) => (
-            <details key={i} open={i === 0} className="group rounded-[14px] border border-line bg-white">
-              <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-[18px] py-3.5 text-base font-semibold [&::-webkit-details-marker]:hidden">{f.q}<Icon name="chevD" size={18} stroke={2.2} className="shrink-0 text-violet transition-transform group-open:rotate-180" /></summary>
-              <p className="m-0 px-[18px] pb-4 text-[15px] leading-[1.6] text-body">{f.a}</p>
+            <details key={i} data-reveal style={delay(i)} className="faq group rounded-[14px] border border-line bg-white transition-shadow open:shadow-[0_10px_30px_rgba(76,52,140,0.08)]">
+              <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-[18px] py-3.5 text-base font-semibold [&::-webkit-details-marker]:hidden">{f.q}<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mist text-violet transition-transform duration-300 group-open:rotate-180"><Icon name="chevD" size={16} stroke={2.4} /></span></summary>
+              <p className="desc m-0 px-[18px] pb-4 text-[15px] leading-[1.6] text-body">{f.a}</p>
             </details>
           ))}
         </div>
@@ -257,19 +265,19 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
 
 export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
   return (
-    <section id="start" className="px-6 py-14" style={{ background: "radial-gradient(50% 80% at 0% 100%, #FFE1EF 0%, rgba(255,225,239,0) 70%), radial-gradient(50% 80% at 100% 0%, #E9DFFF 0%, rgba(233,223,255,0) 70%), #FFFBF7" }}>
+    <section id="start" className="px-6 py-12" style={{ background: "radial-gradient(50% 80% at 0% 100%, #FFE1EF 0%, rgba(255,225,239,0) 70%), radial-gradient(50% 80% at 100% 0%, #E9DFFF 0%, rgba(233,223,255,0) 70%), #FFFBF7" }}>
       <div className="wrap flex flex-wrap items-center gap-x-14 gap-y-7">
-        <div className="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-3.5">
+        <div data-reveal className="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-3.5">
           <span className="eyebrow">{c.eyebrow}</span>
-          <h2 className="m-0 font-display text-[clamp(34px,4vw,52px)] font-extrabold leading-[1.04] tracking-[-0.035em]">{c.heading} <span className="hl">{c.highlight}</span></h2>
-          <p className="m-0 max-w-[460px] text-[17px] text-body">{c.intro}</p>
+          <h2 className="m-0 font-display text-[clamp(32px,3.6vw,46px)] font-extrabold leading-[1.04] tracking-[-0.035em]">{c.heading} <span className="hl">{c.highlight}</span></h2>
+          <p className="desc m-0 max-w-[460px] text-base text-body">{c.intro}</p>
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-body">{(c.points as string[]).map((p) => <li key={p} className="flex gap-2"><Check size={18} />{p}</li>)}</ul>
           <div className="mt-1 flex flex-wrap gap-2.5">
-            <a href={wa} className="btn btn-mint min-h-12 px-[18px] text-[15px]"><Icon name="wa" size={16} stroke={2} />WhatsApp us</a>
+            <a href={wa} className="btn btn-mint min-h-12 px-[18px] text-[15px]"><Icon name="wa" size={16} />WhatsApp us</a>
             <a href={booking} className="btn btn-soft min-h-12 px-[18px] text-[15px]"><Icon name="cal" size={16} stroke={2} style={{ color: "#7C3AED" }} />Book a 15-min call</a>
           </div>
         </div>
-        <LeadForm needs={c.needs} button={c.button} note={c.note} />
+        <div data-reveal style={delay(2)} className="flex min-w-0 flex-[1_1_420px]"><LeadForm needs={c.needs} button={c.button} note={c.note} /></div>
       </div>
     </section>
   );

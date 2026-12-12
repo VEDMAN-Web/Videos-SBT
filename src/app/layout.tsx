@@ -14,7 +14,11 @@ export const viewport: Viewport = { themeColor: "#FFFBF7", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Turns on scroll animations; if the animation script never starts, content is shown anyway after 4s */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.dataset.animReady)document.documentElement.classList.remove('js')},4000)" }} />
+      </head>
       <body>{children}</body>
     </html>
   );

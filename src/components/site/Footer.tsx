@@ -17,7 +17,7 @@ export default function Footer({ s, wa }: { s: Settings; wa: string }) {
           <div className="flex flex-wrap justify-between gap-x-12 gap-y-7">
             <div className="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3">
               <span className="flex items-center gap-2.5"><Image src="/logo.png" alt="" width={30} height={33} className="h-[33px] w-[30px] object-contain" /><span className="font-display text-[20px] font-extrabold tracking-[-0.03em] text-white">SparkBeta Videos</span></span>
-              <p className="m-0 text-sm leading-[1.6]">Dedicated video editors for brands, creators and businesses. Edited for views, watch time and clicks.</p>
+              <p className="desc m-0 text-sm leading-[1.6]">Dedicated video editors for brands, creators and businesses. Edited for views, watch time and clicks.</p>
             </div>
             <div className="flex flex-wrap gap-x-14 gap-y-7">
               {col("Services", [["Video ads", "/#work"], ["Reels & Shorts", "/#work"], ["YouTube & podcasts", "/#work"], ["Dedicated editor", "/#pricing"]])}
@@ -31,7 +31,10 @@ export default function Footer({ s, wa }: { s: Settings; wa: string }) {
           </div>
         </div>
       </footer>
-      <a href={wa} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_rgba(37,211,102,0.35)]"><Icon name="wa" size={26} stroke={2} /></a>
+      <a href={wa} target="_blank" rel="noopener" aria-label="Chat with an editor on WhatsApp" className="wa-fab group fixed bottom-5 right-5 z-40 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_rgba(37,211,102,0.45)] transition-transform hover:scale-105">
+        <Icon name="wa" size={30} />
+        <span className="pointer-events-none absolute right-[70px] top-1/2 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[13px] font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 min-[700px]:block">Chat with an editor</span>
+      </a>
     </>
   );
 }

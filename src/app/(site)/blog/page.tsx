@@ -33,7 +33,7 @@ export default async function BlogPage() {
               <div className="flex min-w-0 flex-[1_1_380px] flex-col items-start gap-3 px-2 py-1.5">
                 <div className="flex gap-2.5 text-[13px] text-muted"><span className="font-bold text-pink-d">{featured.topic}</span><span aria-hidden>·</span><span>{fmt(featured.publishedAt)}</span><span aria-hidden>·</span><span>{featured.readMinutes} min read</span></div>
                 <h2 className="m-0 font-display text-[clamp(28px,3vw,38px)] font-extrabold leading-[1.1] tracking-[-0.03em]"><Link href={`/blog/${featured.slug}`} className="text-ink no-underline">{featured.title}</Link></h2>
-                <p className="m-0 text-base text-body">{featured.excerpt}</p>
+                <p className="desc m-0 text-base text-body">{featured.excerpt}</p>
                 <Link href={`/blog/${featured.slug}`} className="btn btn-dark min-h-12 px-5 text-[15px]">Read the post</Link>
               </div>
             </article>
