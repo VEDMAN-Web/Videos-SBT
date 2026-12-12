@@ -40,7 +40,7 @@ export default function Hero({ c, wa, booking, rating, projects }: { c: Record<s
           <div className="anim-rise flex flex-wrap gap-2.5" style={{ ["--d" as string]: "240ms" }}>
             <Link href="/#start" className="sheen group btn btn-dark min-h-[50px] gap-2.5 py-0 pl-[22px] pr-2 text-base">{c.primaryCta}<span className="grad-pastel flex h-9 w-9 items-center justify-center rounded-full text-ink transition-transform group-hover:translate-x-1"><Icon name="arrowR" size={16} stroke={2.4} /></span></Link>
             <a href={wa} className="btn btn-mint min-h-[50px] px-5 text-base"><Icon name="wa" size={18} />{c.whatsappCta}</a>
-            <a href={booking} className="btn btn-soft min-h-[50px] px-5 text-base">{c.callCta}</a>
+            <a href={booking} {...(booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="btn btn-soft min-h-[50px] px-5 text-base">{c.callCta}</a>
           </div>
           <div className="anim-rise flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-body" style={{ ["--d" as string]: "320ms" }}>
             <span className="inline-flex items-center gap-1.5"><span role="img" aria-label="5 out of 5 stars" className="tracking-[1px] text-[#F59E0B]">★★★★★</span><strong className="text-ink">{rating} client rating</strong></span>

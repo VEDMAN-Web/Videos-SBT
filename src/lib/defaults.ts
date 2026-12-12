@@ -16,7 +16,7 @@ export const DEFAULT_ORDER: SectionKey[] = ["hero", "proof", "work", "beforeAfte
 export const DEFAULT_SETTINGS = {
   whatsappNumber: "+91 81550 70805",
   whatsappMessage: "Hi SparkBeta Videos! I saw your site and I'd like my first video edit free. Here's what I need edited:",
-  bookingUrl: "#start",
+  bookingUrl: "https://calendly.com/myofficework3696/30min",
   alertEmail: "hfzshk8155@gmail.com",
   sheetUrl: "",
   projects: "7,369+",

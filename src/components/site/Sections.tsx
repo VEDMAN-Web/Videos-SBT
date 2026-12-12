@@ -284,7 +284,7 @@ export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-body">{(c.points as string[]).map((p) => <li key={p} className="flex gap-2"><Check size={18} />{p}</li>)}</ul>
           <div className="mt-1 flex flex-wrap gap-2.5">
             <a href={wa} className="btn btn-mint min-h-12 px-[18px] text-[15px]"><Icon name="wa" size={16} />WhatsApp us</a>
-            <a href={booking} className="btn btn-soft min-h-12 px-[18px] text-[15px]"><Icon name="cal" size={16} stroke={2} style={{ color: "#7C3AED" }} />Book a 15-min call</a>
+            <a href={booking} {...(booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="btn btn-soft min-h-12 px-[18px] text-[15px]"><Icon name="cal" size={16} stroke={2} style={{ color: "#7C3AED" }} />Book a 15-min call</a>
           </div>
         </div>
         <div data-reveal style={delay(2)} className="flex min-w-0 flex-[1_1_420px]"><LeadForm needs={c.needs} button={c.button} note={c.note} /></div>
