@@ -51,7 +51,7 @@ export default function PostEditor({ initial, topics, site }: { initial: P; topi
 
   return (
     <>
-      <TopBar title={p._id ? "Edit post" : "New post"} crumb={<><a href="/admin/blog" className="text-muted no-underline hover:text-ink">Blog</a> / {p.title || "Untitled"}</>}>
+      <TopBar title={p._id ? "Edit post" : "New post"} crumb={<><a href="/admin/blog" className="text-muted no-underline hover:text-ink">Blog</a>/{p.title || "Untitled"}</>}>
         {p.status === "published" && p._id && <a href={`/blog/${slug}`} target="_blank" className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="eye" size={16} />View</a>}
         {p.status === "draft" ? <><SaveButton state={state} onClick={() => save("draft")} label="Save draft" /><button type="button" onClick={() => save("published")} className="btn btn-grad min-h-11 px-[18px] text-sm">Publish</button></>
           : <SaveButton state={state} onClick={() => save()} label="Update post" />}

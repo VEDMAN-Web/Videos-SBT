@@ -147,6 +147,7 @@ export async function savePost(id: string | null, data: Record<string, any>) {
 export async function deletePost(id: string) { await requireAdmin(); await db(); await Post.findByIdAndDelete(id); live(); redirect("/admin/blog"); }
 
 // ---------- leads ----------
+export async function deleteLead(id: string) { await requireAdmin(); await db(); await Lead.findByIdAndDelete(id); return { ok: true }; }
 export async function updateLead(id: string, data: { status?: string; notes?: string }) {
   await requireAdmin(); await db();
   const lead = await Lead.findById(id);

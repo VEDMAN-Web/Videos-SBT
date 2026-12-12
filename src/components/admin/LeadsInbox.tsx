@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Icon from "@/components/Icon";
 import { Chip, STATUS_TONE, TopBar } from "./ui";
-import { updateLead } from "@/app/admin/actions";
+import { deleteLead, updateLead } from "@/app/admin/actions";
 
 type L = { _id: string; name: string; email?: string; whatsapp?: string; need?: string; footageLink?: string; source?: string; status: string; notes: string; events: { at: string; text: string }[]; createdAt: string };
 const STATUSES = ["New", "Contacted", "Booked", "Won", "Lost"];
@@ -28,7 +28,7 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
 
   return (
     <>
-      <TopBar title="Leads" crumb="Leads" sub="Everyone who sent the free edit form or a message from the site." help={<>Every free-edit form ends up here. Click a name to see the details.<br /><b>Status</b>: move the lead along: New, Contacted, Booked, then Won or Lost.<br /><b>Notes</b>: write what was said; it saves when you click outside the box.<br /><b>WhatsApp / Email</b> buttons open a chat with the lead.<br /><b>Export CSV</b> downloads every lead for Excel or Google Sheets.</>}>
+      <TopBar title="Leads" crumb="Leads" sub="Everyone who sent the free edit form or a message from the site." help={<>Every free-edit form ends up here. Click a name to see the details.<br /><b>Status</b>: move the lead along: New, Contacted, Booked, then Won or Lost.<br /><b>Notes</b>: write what was said; it saves when you click outside the box.<br /><b>WhatsApp/Email</b> buttons open a chat with the lead.<br /><b>Delete lead</b> removes spam or test entries for good.<br /><b>Export CSV</b> downloads every lead for Excel or Google Sheets.</>}>
         <a href="/admin/leads.csv" className="btn btn-soft min-h-11 px-4 text-sm"><Icon name="download" size={16} />Export CSV</a>
       </TopBar>
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -68,6 +68,7 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
               {([["Email", open.email], ["WhatsApp", open.whatsapp], ["Needs", open.need], ["Footage link", open.footageLink]] as const).map(([k, v]) => <div key={k} className="contents"><dt className="font-semibold text-muted">{k}</dt><dd className="m-0 [overflow-wrap:anywhere]">{v || "-"}</dd></div>)}
             </dl>
             <div className="flex flex-col gap-1.5"><label htmlFor="lead-notes" className="label">Notes</label><textarea id="lead-notes" rows={4} defaultValue={open.notes} key={open._id} onBlur={(e) => e.target.value !== open.notes && change(open, { notes: e.target.value })} className="field" placeholder="What did they say? What's next?" /><span className="text-xs text-muted">Saves when you click outside the box.</span></div>
+            <button type="button" onClick={async () => { if (!confirm(`Delete the lead from ${open.name}? This cannot be undone.`)) return; await deleteLead(open._id); const rest = leads.filter((x) => x._id !== open._id); setLeads(rest); setOpenId(rest[0]?._id ?? null); }} className="flex min-h-10 items-center gap-2 self-start rounded-xl px-3 text-sm font-semibold text-pink-d hover:bg-[#FFE1EF]"><Icon name="trash" size={16} />Delete lead</button>
             {open.events.length > 0 && <div><h3 className="m-0 mb-2 text-sm font-bold">History</h3><ol className="m-0 flex list-none flex-col gap-1.5 p-0">{open.events.slice().reverse().map((e, i) => <li key={i} className="flex gap-3 text-[13px]"><span suppressHydrationWarning className="w-[110px] shrink-0 text-faint">{when(e.at)}</span><span>{e.text}</span></li>)}</ol></div>}
           </section>
         )}
