@@ -5,7 +5,7 @@ import { getPost, getPosts } from "@/lib/content";
 import { JsonLd, crumbsJsonLd, postJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
-const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "");
+const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }) : "");
 
 export async function generateStaticParams() { return (await getPosts()).map((p) => ({ slug: p.slug })); }
 

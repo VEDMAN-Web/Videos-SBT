@@ -45,7 +45,7 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
               <button type="button" onClick={() => setOpenId(l._id)} aria-current={openId === l._id} className={`flex w-full items-center gap-3 rounded-xl p-3 text-left ${openId === l._id ? "bg-[#F5F0FF]" : "hover:bg-mist"}`}>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#EDE4FF,#FFE1EF)] font-display font-bold text-violet-d">{(l.name || "?").slice(0, 1).toUpperCase()}</span>
                 <span className="flex min-w-0 flex-1 flex-col"><strong className="truncate text-sm">{l.name}</strong><span className="truncate text-xs text-muted">{l.need || l.source}</span></span>
-                <span className="flex flex-col items-end gap-1"><Chip tone={STATUS_TONE[l.status]}>{l.status}</Chip><span className="whitespace-nowrap text-[11px] text-faint">{when(l.createdAt)}</span></span>
+                <span className="flex flex-col items-end gap-1"><Chip tone={STATUS_TONE[l.status]}>{l.status}</Chip><span suppressHydrationWarning className="whitespace-nowrap text-[11px] text-faint">{when(l.createdAt)}</span></span>
               </button>
             </li>
           ))}
@@ -53,7 +53,7 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
         {open && (
           <section className="card flex min-w-0 flex-[999_1_420px] flex-col gap-4 p-5" aria-label={`Lead ${open.name}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div><h2 className="m-0 font-display font-extrabold text-2xl tracking-[-0.02em]">{open.name}</h2><span className="text-sm text-muted">{open.source} · {when(open.createdAt)}</span></div>
+              <div><h2 className="m-0 font-display font-extrabold text-2xl tracking-[-0.02em]">{open.name}</h2><span suppressHydrationWarning className="text-sm text-muted">{open.source} · {when(open.createdAt)}</span></div>
               <div className="flex items-center gap-2">{saved && <span role="status" className="text-sm font-semibold text-green">{saved}</span>}
                 <label className="sr-only" htmlFor="lead-status">Status</label>
                 <select id="lead-status" value={open.status} onChange={(e) => change(open, { status: e.target.value })} className="field w-auto">{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
@@ -68,7 +68,7 @@ export default function LeadsInbox({ initial }: { initial: L[] }) {
               {([["Email", open.email], ["WhatsApp", open.whatsapp], ["Needs", open.need], ["Footage link", open.footageLink]] as const).map(([k, v]) => <div key={k} className="contents"><dt className="font-semibold text-muted">{k}</dt><dd className="m-0 break-words">{v || "-"}</dd></div>)}
             </dl>
             <div className="flex flex-col gap-1.5"><label htmlFor="lead-notes" className="label">Notes</label><textarea id="lead-notes" rows={4} defaultValue={open.notes} key={open._id} onBlur={(e) => e.target.value !== open.notes && change(open, { notes: e.target.value })} className="field" placeholder="What did they say? What's next?" /><span className="text-xs text-muted">Saves when you click outside the box.</span></div>
-            {open.events.length > 0 && <div><h3 className="m-0 mb-2 text-sm font-bold">History</h3><ol className="m-0 flex list-none flex-col gap-1.5 p-0">{open.events.slice().reverse().map((e, i) => <li key={i} className="flex gap-3 text-[13px]"><span className="w-[110px] shrink-0 text-faint">{when(e.at)}</span><span>{e.text}</span></li>)}</ol></div>}
+            {open.events.length > 0 && <div><h3 className="m-0 mb-2 text-sm font-bold">History</h3><ol className="m-0 flex list-none flex-col gap-1.5 p-0">{open.events.slice().reverse().map((e, i) => <li key={i} className="flex gap-3 text-[13px]"><span suppressHydrationWarning className="w-[110px] shrink-0 text-faint">{when(e.at)}</span><span>{e.text}</span></li>)}</ol></div>}
           </section>
         )}
       </div>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { PostData } from "@/lib/content";
 
-const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
+const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }) : "");
 
 export default function BlogList({ posts, topics }: { posts: PostData[]; topics: string[] }) {
   const [t, setT] = useState("All");
