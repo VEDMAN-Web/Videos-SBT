@@ -1,11 +1,12 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Icon from "@/components/Icon";
 import AutoForm from "./AutoForm";
 import { Chip, Field, Help, SaveButton, Switch, TopBar } from "./ui";
 import BulkAdd from "./BulkAdd";
 import CategoryManager from "./CategoryManager";
-import { deleteVideo, reorderVideos, saveVideo, uploadImageAction } from "@/app/admin/actions";
+import ThumbnailPicker from "./ThumbnailPicker";
+import { deleteVideo, reorderVideos, saveVideo } from "@/app/admin/actions";
 import { parseVideoLink } from "@/lib/media";
 
 type V = { _id?: string; slug: string; title: string; format: "vertical" | "horizontal"; categories: string[]; platformTag?: string; duration?: string; caption?: string; highlight?: string; highlightColor?: string; metrics: string[]; thumbnailUrl?: string; videoUrl?: string; onHome: boolean; published?: boolean; seoTitle?: string; seoDescription?: string };
@@ -20,7 +21,6 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
   const [edit, setEdit] = useState<V | null>(null);
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [msg, setMsg] = useState("");
-  const thumbRef = useRef<HTMLInputElement>(null);
 
   const shown = list.filter((v) => filter === "all" || (filter === "vertical" || filter === "horizontal" ? v.format === filter : v.categories.includes(filter)));
   const set = <K extends keyof V>(k: K, val: V[K]) => edit && setEdit({ ...edit, [k]: val });
@@ -99,13 +99,7 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
               {(() => { const m = parseVideoLink(edit.videoUrl); return edit.videoUrl ? (m ? <Chip tone="mint">{{ youtube: "YouTube", vimeo: "Vimeo", drive: "Google Drive", file: "Video file" }[m.provider]} link looks good</Chip> : <Chip tone="pink">Link not recognised</Chip>) : <span className="text-xs text-muted">No link yet: the card shows the thumbnail only.</span>; })()}
               {msg && <p role="status" className="m-0 text-sm text-body">{msg}</p>}
             </section>
-            <section className="card flex flex-col gap-3 p-5">
-              <h2 className="m-0 flex items-center gap-2 font-display font-extrabold text-lg tracking-[-0.02em]">Thumbnail <Help title="Thumbnail" side="left">The picture people see before they press play. Leave it empty and we use the video&apos;s own cover from YouTube, Vimeo or Drive. Upload your own (JPG or PNG, under 8 MB) for a better-looking card.</Help></h2>
-              <div className={`overflow-hidden rounded-xl bg-mist ${edit.format === "vertical" ? "mx-auto aspect-[9/16] w-[150px]" : "aspect-video w-full"}`}>{edit.thumbnailUrl && <img src={edit.thumbnailUrl} alt="" className="h-full w-full object-cover" />}</div>
-              <input ref={thumbRef} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const fd = new FormData(); fd.append("file", f); const r = await uploadImageAction(fd); if (r.url) set("thumbnailUrl", r.url); else setMsg(r.error || "Upload failed"); }} />
-              <button type="button" onClick={() => thumbRef.current?.click()} className="btn btn-soft min-h-11 text-sm"><Icon name="upload" size={16} />Upload thumbnail</button>
-              <span className="text-xs text-muted">Leave empty to use the video's own cover (YouTube, Vimeo and Drive).</span>
-            </section>
+            <ThumbnailPicker videoUrl={edit.videoUrl} format={edit.format} value={edit.thumbnailUrl} onChange={(u) => set("thumbnailUrl", u)} />
             <section className="card flex flex-col p-3">
               <div className="flex items-center justify-between px-2"><span className="flex items-center gap-1.5 text-sm font-semibold">Show on home page <Help title="Show on home page" side="left">On: the video appears in the carousels on the home page. Off: it only shows in the Gallery.</Help></span><Switch on={edit.onHome} onChange={(v) => set("onHome", v)} label="Show on home page" /></div>
               <div className="flex items-center justify-between px-2"><span className="flex items-center gap-1.5 text-sm font-semibold">Show in gallery <Help title="Show in gallery" side="left">Off hides the video everywhere on the site, without deleting it.</Help></span><Switch on={edit.published !== false} onChange={(v) => set("published", v)} label="Show in gallery" /></div>
