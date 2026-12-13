@@ -22,10 +22,10 @@ export default function Nav({ wa }: { wa: string }) {
   const active = (href: string) => (href === "/gallery" || href === "/blog") && path.startsWith(href);
   return (
     <header className={`sticky top-0 z-30 border-b border-[#EFE9F8] bg-[rgba(255,251,247,0.96)] transition-shadow duration-300 ${scrolled ? "shadow-[0_8px_24px_rgba(76,52,140,0.08)]" : ""}`}>
-      <div className="wrap flex items-center justify-between gap-3 px-4 py-3 min-[480px]:gap-6 min-[480px]:px-6">
+      <div className="wrap flex items-center justify-between gap-2 px-3 py-3 min-[360px]:gap-3 min-[360px]:px-4 min-[480px]:gap-6 min-[480px]:px-6">
         <Link href="/" className="group flex items-center gap-2.5 text-ink no-underline">
           <Image src="/logo.png" alt="" width={30} height={33} className="h-[33px] w-[30px] object-contain transition-transform duration-700 group-hover:rotate-[360deg]" priority />
-          <span className="whitespace-nowrap font-display text-[17px] font-extrabold min-[480px]:text-[20px] tracking-[-0.03em]">SparkBeta Videos</span>
+          <span className="whitespace-nowrap font-display text-[15px] font-extrabold min-[360px]:text-[17px] min-[480px]:text-[20px] tracking-[-0.03em]">SparkBeta Videos</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-6 whitespace-nowrap text-[15px] min-[1180px]:flex min-[1320px]:gap-7">
           {LINKS.map((l) => (

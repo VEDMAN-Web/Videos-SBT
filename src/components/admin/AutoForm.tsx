@@ -13,6 +13,7 @@ const FIELD_HELP: Record<string, string> = {
   adStart: "Ad visitors only: first part of the big headline. Shown instead of the normal headline to people who come from Meta ads (links with utm_source=meta or a Facebook click ID).",
   adStopWord: "Ad visitors only: the one word in the animated pink box, like STOPS on the normal headline. Leave empty for no box.",
   adMiddle: "Ad visitors only: the words between the pink box and the highlighted end.",
+  adBeforePrice: "Ad visitors only: small word(s) at the start of the second line, before the highlighted price, e.g. at.",
   adHighlight: "Ad visitors only: the highlighted end of the headline, e.g. the price.",
   adSub: "Ad visitors only: the line under the headline.",
   callCta: "Not shown any more. Booking calls was removed to keep two buttons: free edit form and WhatsApp.",

@@ -50,7 +50,7 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
     primaryCta: "Get my free edit",
     whatsappCta: "WhatsApp us",
     callCta: "Book a call",
-    adStart: "Hire a", adStopWord: "PRO", adMiddle: "video editor at", adHighlight: "$6 to $8 an hour.", adSub: "Send a clip tonight, wake up to the finished edit. First edit free.",
+    adStart: "Hire a", adStopWord: "PRO", adMiddle: "video editor", adBeforePrice: "at", adHighlight: "$6 to $8 an hour.", adSub: "Send a clip tonight, wake up to the finished edit. First edit free.",
     trustFree: "First edit free, no card",
     showreelImage: "/samples/showreel.jpg",
     showreelVideoUrl: "",
