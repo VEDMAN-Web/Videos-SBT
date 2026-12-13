@@ -8,7 +8,7 @@ const SECTION_HELP: Record<string, string> = {
   hero: "The first thing visitors see. Each audience (Brands, Creators, Businesses) has its own headline: start text, the sticker word, middle text and the highlighted end. 'Sub' is the paragraph under the headline.",
   proof: "The four stat cards under the hero and the row of platform names. Words in curly brackets like {projects} are filled from Settings.",
   work: "The video carousels. The videos themselves are managed on the Portfolio page; here you only change the titles and text.",
-  beforeAfter: "Raw clip vs edited clip, shown as two cards. Add a pair, then give Before and After each a video link or a picture. The section stays hidden until one pair has both sides.",
+  beforeAfter: "The raw clip vs edited clip comparison. Change the two pictures, labels, the caption on the After picture and the short notes under each.",
   services: "The grid of things you edit. Each item has an icon name, a title and a short description.",
   comparison: "The price comparison table and the dark bar under it. Keep the prices in sync with the Pricing section.",
   pricing: "The free edit card, the two monthly plans, and the smaller Other ways to work with us drop-down. Prices must always be ranges, e.g. $249 to $399.",

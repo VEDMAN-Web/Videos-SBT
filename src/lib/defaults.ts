@@ -83,14 +83,11 @@ export const DEFAULT_SECTIONS: Record<SectionKey, Record<string, unknown>> = {
   beforeAfter: {
     eyebrow: "Before/after", heading: "Raw footage in.", highlight: "Scroll-stopper out.",
     intro: "Same clip, same person. The edit adds a hook in the first second, captions, colour, B-roll and sound, so people keep watching.",
-    pairs: [
-      { caption: "YouTube talking head", shape: "horizontal", beforeLabel: "Before · raw clip", beforeVideoUrl: "", beforeImage: "/samples/ba/youtube-before.jpg", beforeNotes: ["Flat camera colour", "No captions", "Wide, static frame"],
-        afterLabel: "After · our edit", afterVideoUrl: "", afterImage: "/samples/ba/youtube-after.jpg", afterResult: "", afterNotes: ["Punch-in on the face", "Captions that keep people watching", "Colour and sound fixed"] },
-      { caption: "UGC skincare ad for Meta and TikTok", shape: "vertical", beforeLabel: "Before · phone clip", beforeVideoUrl: "", beforeImage: "/samples/ba/ugc-before.jpg", beforeNotes: ["Washed-out phone footage", "No hook", "No captions"],
-        afterLabel: "After · our edit", afterVideoUrl: "", afterImage: "/samples/ba/ugc-after.jpg", afterResult: "", afterNotes: ["Hook in the first second", "Bold captions", "Warm, clean colour"] },
-      { caption: "Podcast episode to short clip", shape: "horizontal", beforeLabel: "Before · 1 hr recording", beforeVideoUrl: "", beforeImage: "/samples/ba/podcast-before.jpg", beforeNotes: ["Hour-long wide shot", "Grey, flat colour"],
-        afterLabel: "After · our edit", afterVideoUrl: "", afterImage: "/samples/ba/podcast-after.jpg", afterResult: "", afterNotes: ["Best 30 seconds pulled out", "Name tag and captions", "Colour graded"] },
-    ],
+    beforeImage: "/samples/ba/youtube-raw.jpg", afterImage: "/samples/youtube.jpg",
+    beforeLabel: "Before · raw clip", afterLabel: "After · our edit", afterViews: "410K views",
+    caption: "This one change", captionHighlight: "doubled my views",
+    beforeNotes: ["Viewers leave at 0:03", "No captions", "Flat colour and sound"],
+    afterNotes: ["Viewers stay to 0:21", "Hook in the first second", "Captions, colour, B-roll and music"],
   },
   services: {
     eyebrow: "What we edit", heading: "Every format", highlight: "your feed needs.",

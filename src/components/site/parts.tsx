@@ -11,7 +11,7 @@ export function SectionHead({ eyebrow, heading, highlight, intro, as = "h2" }: {
       <H className={as === "h1" ? "m-0 font-display text-[clamp(34px,4vw,52px)] font-extrabold leading-[1.06] tracking-[-0.03em]" : "h2 m-0"}>
         {heading} {highlight && <span className="hl">{highlight}</span>}
       </H>
-      {intro && <p className="lead m-0">{intro}</p>}
+      {intro && <p className="lead m-0 max-w-none">{intro}</p>}
     </div>
   );
 }

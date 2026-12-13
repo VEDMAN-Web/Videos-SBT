@@ -66,44 +66,31 @@ export function Work({ c, videos, seconds }: { c: C; videos: VideoData[]; second
   );
 }
 
-type Side = { label: string; videoUrl: string; image: string; notes: string[] };
-const side = (p: C, k: "before" | "after"): Side => ({ label: String(p[`${k}Label`] || ""), videoUrl: String(p[`${k}VideoUrl`] || "").trim(), image: String(p[`${k}Image`] || "").trim(), notes: ((p[`${k}Notes`] as string[]) || []).filter(Boolean) });
-const hasMedia = (x: Side) => !!(x.videoUrl || x.image);
-
-function BaCard({ x, after, vertical, title, result, d }: { x: Side; after: boolean; vertical: boolean; title: string; result?: string; d: number }) {
-  return (
-    <figure data-reveal style={delay(d)} className={`m-0 flex flex-col gap-2.5 ${vertical ? "mx-auto w-full max-w-[340px]" : ""}`}>
-      <div className={`relative overflow-hidden rounded-[18px] ${vertical ? "aspect-[9/16]" : "aspect-video"} ${after ? "bg-[#EDE6FF] shadow-[0_20px_50px_rgba(76,52,140,0.18)]" : "bg-[#E9E6EF]"}`}>
-        {x.videoUrl ? <Screen v={{ slug: `ba-${title}`, title, videoUrl: x.videoUrl, thumbnailUrl: x.image } as unknown as VideoData} /> : <img src={x.image} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
-        <span className={`pointer-events-none absolute left-3 top-3 rounded-full px-3 py-1 text-[13px] font-bold ${after ? "bg-ink text-white" : "bg-white/90"}`}>{x.label || (after ? "After" : "Before")}</span>
-        {after && result && <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold"><Icon name="play" size={10} style={{ color: "#EC4899" }} />{result}</span>}
-      </div>
-      {x.notes.length > 0 && <figcaption className={`flex flex-wrap gap-x-4 gap-y-1.5 text-sm ${after ? "text-body" : "text-muted"}`}>{x.notes.map((n, i) => <span key={i}>{n}</span>)}</figcaption>}
-    </figure>
-  );
-}
-
-/** Before/after pairs. A pair shows only when both sides have a video link or a picture; no complete pair = no section. */
 export function BeforeAfter({ c }: { c: C }) {
-  const pairs = ((c.pairs as C[]) || []).map((p) => ({ p, b: side(p, "before"), a: side(p, "after") })).filter(({ b, a }) => hasMedia(b) && hasMedia(a) && (b.videoUrl || a.videoUrl ? b.videoUrl !== a.videoUrl : b.image !== a.image));
-  if (!pairs.length) return null;
+  const before = String(c.beforeImage || c.image || ""), after = String(c.afterImage || c.image || "");
+  if (!before || !after) return null;
   return (
     <section className="bg-mist px-6 py-12">
       <div className="wrap">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} highlight={c.highlight} intro={c.intro} />
-        <div className="flex flex-col gap-10">
-          {pairs.map(({ p, b, a }, i) => {
-            const vertical = String(p.shape || "").toLowerCase().startsWith("v");
-            return (
-              <div key={i} className="flex flex-col gap-3.5">
-                {p.caption && <h3 data-reveal className="m-0 text-lg font-semibold">{p.caption}</h3>}
-                <div className={`grid w-full gap-3.5 ${vertical ? "grid-cols-2 min-[760px]:mx-auto min-[760px]:max-w-[760px]" : "grid-cols-1 min-[760px]:grid-cols-2"}`}>
-                  <BaCard x={b} after={false} vertical={vertical} title={`${p.caption || "Video"} before editing`} d={0} />
-                  <BaCard x={a} after vertical={vertical} title={`${p.caption || "Video"} after our edit`} result={p.afterResult} d={2} />
-                </div>
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3.5">
+          <figure data-reveal className="m-0 flex flex-col gap-2.5">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#E9E6EF]">
+              <img src={before} alt="Unedited talking-head clip" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold">{c.beforeLabel}</span>
+            </div>
+            <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">{((c.beforeNotes as string[]) || []).map((n, i) => <span key={i}>{n}</span>)}</figcaption>
+          </figure>
+          <figure data-reveal style={delay(2)} className="m-0 flex flex-col gap-2.5">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[18px] bg-[#EDE6FF] shadow-[0_20px_50px_rgba(76,52,140,0.18)]">
+              <img src={after} alt="Same clip, edited with captions and colour" loading="lazy" className="absolute inset-0 h-full w-full object-cover [filter:saturate(1.15)_contrast(1.05)]" />
+              <span className="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[13px] font-bold text-white">{c.afterLabel}</span>
+              {c.afterViews && <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold"><Icon name="play" size={10} style={{ color: "#EC4899" }} />{c.afterViews}</span>}
+              {c.caption && <span className="absolute inset-x-4 bottom-6 text-center text-[clamp(16px,2vw,22px)] font-extrabold leading-[1.2] text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">{c.caption} <span className="bg-[#FDE047] px-[5px] text-ink [text-shadow:none]">{c.captionHighlight}</span></span>}
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/35"><span className="block h-full w-[38%] bg-[linear-gradient(90deg,#C4B5FD,#F9A8D4)]" /></span>
+            </div>
+            <figcaption className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-body">{((c.afterNotes as string[]) || []).map((n, i) => <span key={i}>{n}</span>)}</figcaption>
+          </figure>
         </div>
       </div>
     </section>
