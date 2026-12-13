@@ -8,7 +8,10 @@ export async function middleware(req: NextRequest) {
   if (pathname === "/") {
     const fromAd = AD_SOURCES.test(searchParams.get("utm_source") || "") || searchParams.has("fbclid");
     if (!fromAd && req.cookies.get("sbv_ad")?.value !== "1") return NextResponse.next();
-    const res = NextResponse.rewrite(new URL("/lp/ad", req.url));
+    // clone nextUrl (not req.url): behind nginx req.url carries the public host, which Next would treat as an outside site
+    const target = req.nextUrl.clone();
+    target.pathname = "/lp/ad";
+    const res = NextResponse.rewrite(target);
     if (fromAd) res.cookies.set("sbv_ad", "1", { maxAge: 60 * 60 * 24 * 7, sameSite: "lax", secure: true, path: "/" });
     return res;
   }
