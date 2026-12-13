@@ -33,8 +33,8 @@ export default function Hero({ c, wa, rating, projects, ad = false }: { c: Recor
             </div>}
             <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-green"><span className="h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_0_4px_rgba(16,185,129,0.18)]" />{c.badge}</span>
           </div>
-          <h1 key={i} className="m-0 font-display text-[clamp(36px,4.2vw,56px)] font-extrabold leading-[1.07] tracking-[-0.035em]" style={{ ["--d" as string]: "80ms" }}>
-            {ad ? <><Words text={c.adStart} from={60} />{c.adStopWord && <><span className="stop">{c.adStopWord}</span> </>}<Words text={c.adMiddle} from={380} /><span className="word"><span className="hl" style={{ ["--d" as string]: "560ms" }}>{c.adHighlight}</span></span></> : <><Words text={a?.start} from={60} /><span className="stop">{a?.stopWord || c.stopWord}</span> <Words text={a?.middle} from={380} /><span className="word"><span className="hl" style={{ ["--d" as string]: "560ms" }}>{a?.highlight}</span></span></>}
+          <h1 key={i} className={`m-0 font-display ${ad ? "text-[clamp(32px,3vw,42px)]" : "text-[clamp(36px,4.2vw,56px)]"} font-extrabold leading-[1.07] tracking-[-0.035em]`} style={{ ["--d" as string]: "80ms" }}>
+            {ad ? <><Words text={c.adStart} from={60} />{c.adStopWord && <><span className="stop">{c.adStopWord}</span> <br className="min-[640px]:hidden" /></>}<Words text={c.adMiddle} from={380} /><br /><span className="word"><span className="hl" style={{ ["--d" as string]: "560ms" }}>{c.adHighlight}</span></span></> : <><Words text={a?.start} from={60} /><span className="stop">{a?.stopWord || c.stopWord}</span> <Words text={a?.middle} from={380} /><span className="word"><span className="hl" style={{ ["--d" as string]: "560ms" }}>{a?.highlight}</span></span></>}
           </h1>
           <p className="desc anim-rise m-0 max-w-[520px] text-[17px] text-body" style={{ ["--d" as string]: "160ms" }}>{ad ? c.adSub : a?.sub}</p>
           <div className="anim-rise flex flex-wrap gap-2.5" style={{ ["--d" as string]: "240ms" }}>
