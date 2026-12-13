@@ -25,6 +25,7 @@ export default function ChristmasPopup() {
   const [step, setStep] = useState<Step>("hidden");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [peek, setPeek] = useState(false); // reopen button: just the elf until hovered or tapped
   const dialog = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const open = step === "offer" || step === "form" || step === "done";
@@ -57,6 +58,12 @@ export default function ChristmasPopup() {
     return () => { document.body.style.overflow = prev; document.removeEventListener("keydown", onKey); };
   }, [open, step]);
 
+  useEffect(() => {
+    if (!peek || step !== "closed") return;
+    const t = setTimeout(() => setPeek(false), 4000);
+    return () => clearTimeout(t);
+  }, [peek, step]);
+
   function close() {
     if (step === "offer" || step === "form") track("ChristmasPopupClosed", { content_name: step });
     setStep((s) => { const claimed = s === "done"; remember(claimed ? "claimed" : "closed"); return claimed ? "hidden" : "closed"; });
@@ -75,9 +82,12 @@ export default function ChristmasPopup() {
 
   if (step === "hidden") return null;
   if (step === "closed") return (
-    <button type="button" onClick={() => { setStep("offer"); track("ChristmasPopupReopened"); }} className="xm-cta fixed bottom-[84px] left-3 z-[70] flex h-14 items-center gap-2 rounded-full bg-[linear-gradient(135deg,#f43f5e,#be123c)] py-0 pl-2 pr-5 text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(190,18,60,.4)] min-[760px]:bottom-6 min-[760px]:left-6">
-      <img src="/xmas/elf-face.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full bg-[#fffaf3] object-cover" />
-      Free Christmas edit
+    <button type="button" aria-label="Free Christmas edit"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPeek(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setPeek(false)}
+      onClick={() => { if (!peek) { setPeek(true); return; } setStep("offer"); track("ChristmasPopupReopened"); }}
+      className="xm-cta fixed bottom-[84px] left-3 z-[70] flex h-14 items-center rounded-full bg-[linear-gradient(135deg,#f43f5e,#be123c)] p-1.5 text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(190,18,60,.4)] min-[760px]:bottom-6 min-[760px]:left-6">
+      <img src="/xmas/elf-face.webp" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full bg-[#fffaf3] object-cover" />
+      <span className={`overflow-hidden whitespace-nowrap transition-[max-width,padding,opacity] duration-300 ease-out ${peek ? "max-w-[180px] pl-2 pr-3.5 opacity-100" : "max-w-0 px-0 opacity-0"}`}>Free Christmas edit</span>
     </button>
   );
 
