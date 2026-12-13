@@ -9,7 +9,7 @@ import { Lead, Post, Section, Setting, Video } from "@/lib/models";
 import { DEFAULT_ORDER, DEFAULT_POSTS, DEFAULT_SECTIONS, DEFAULT_SETTINGS, DEFAULT_VIDEOS } from "@/lib/defaults";
 import { parseVideoLink } from "@/lib/media";
 import { saveImage, saveImageFromUrl } from "@/lib/storage";
-import { disconnect as driveDisconnect } from "@/lib/drive";
+import { disconnect as driveDisconnect, ensureLeadsSheet } from "@/lib/drive";
 
 // ---------- auth ----------
 const tries = new Map<string, number[]>();
@@ -200,4 +200,12 @@ export async function updateLead(id: string, data: { status?: string; notes?: st
   Object.assign(lead, data);
   await lead.save();
   return { ok: true };
+}
+
+// ---------- leads Google Sheet ----------
+export async function createLeadsSheet() {
+  await requireAdmin();
+  await db();
+  await ensureLeadsSheet();
+  revalidatePath("/admin");
 }

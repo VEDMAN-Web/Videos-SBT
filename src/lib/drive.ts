@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "./db";
-import { Setting } from "./models";
+import { Lead, Setting } from "./models";
 import { SITE } from "./seo";
 
 /** Google Drive: videos uploaded in the admin go into one folder in the connected Google account. */
@@ -9,7 +9,7 @@ const SCOPE = "https://www.googleapis.com/auth/drive.file openid email";
 export const FOLDER_NAME = "SparkBeta Videos - Portfolio uploads";
 export const REDIRECT = () => `${SITE()}/admin/drive/callback`;
 
-type DriveAuth = { refreshToken?: string; email?: string; folderId?: string };
+type DriveAuth = { refreshToken?: string; email?: string; folderId?: string; sheetId?: string };
 export const driveConfigured = () => !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
 async function load(): Promise<DriveAuth> { await db(); return (((await Setting.findOne({ key: KEY }).lean()) as any)?.value as DriveAuth) || {}; }
@@ -43,7 +43,7 @@ export async function connect(code: string) {
   const refreshToken = j.refresh_token || prev.refreshToken;
   if (!refreshToken) throw new Error("Google did not give a long-term key. Remove the app's access in your Google account and connect again.");
   const sameAccount = prev.email && prev.email === email;
-  await store({ refreshToken, email, folderId: sameAccount ? prev.folderId : undefined });
+  await store({ refreshToken, email, folderId: sameAccount ? prev.folderId : undefined, sheetId: sameAccount ? prev.sheetId : undefined });
   await folder(j.access_token!);
 }
 
@@ -104,4 +104,61 @@ export async function finishUpload(id: string) {
   const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions`, { method: "POST", headers: { authorization: `Bearer ${at}`, "content-type": "application/json" }, body: JSON.stringify({ role: "reader", type: "anyone" }) });
   if (!r.ok) throw new Error("Uploaded, but could not share it. Open Drive and set it to 'Anyone with the link'.");
   return `https://drive.google.com/file/d/${id}/view`;
+}
+
+// ---------- Leads sheet: a Google Sheet in the same account, one row per lead ----------
+const SHEET_NAME = "SparkBeta Videos - Leads";
+const HEAD = ["Date (India time)", "Name", "Email", "WhatsApp", "Needs", "Footage link", "From"];
+type LeadLike = { name?: string; email?: string; whatsapp?: string; need?: string; footageLink?: string; source?: string; createdAt?: Date | string };
+const when = (d?: Date | string) => new Date(d || Date.now()).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const row = (l: LeadLike) => [when(l.createdAt), l.name || "", l.email || "", l.whatsapp || "", l.need || "", l.footageLink || "", l.source || ""];
+export const sheetLink = (id: string) => `https://docs.google.com/spreadsheets/d/${id}/edit`;
+
+async function append(at: string, id: string, values: string[][]) {
+  // RAW: whatever a visitor typed is stored as plain text, never run as a formula
+  return fetch(`https://sheets.googleapis.com/v4/spreadsheets/${id}/values/A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+    method: "POST", headers: { authorization: `Bearer ${at}`, "content-type": "application/json" }, body: JSON.stringify({ values }),
+  });
+}
+
+async function liveSheet(at: string, id?: string) {
+  if (!id) return false;
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=id,trashed`, { headers: { authorization: `Bearer ${at}` } });
+  return r.ok && !((await r.json()) as { trashed?: boolean }).trashed;
+}
+
+/** Make the leads sheet if it doesn't exist yet (filled with every lead so far), and keep its link in Settings. */
+export async function ensureLeadsSheet() {
+  const at = await access();
+  const a = await load();
+  if (await liveSheet(at, a.sheetId)) return a.sheetId!;
+  const r = await fetch("https://sheets.googleapis.com/v4/spreadsheets", {
+    method: "POST", headers: { authorization: `Bearer ${at}`, "content-type": "application/json" },
+    body: JSON.stringify({ properties: { title: SHEET_NAME, timeZone: "Asia/Kolkata" }, sheets: [{ properties: { title: "Leads", gridProperties: { frozenRowCount: 1 } } }] }),
+  });
+  if (!r.ok) throw new Error(`Could not create the Google Sheet (${r.status}). Check that the Google Sheets API is turned on.`);
+  const id = ((await r.json()) as { spreadsheetId: string }).spreadsheetId;
+  const leads = (await Lead.find().sort({ createdAt: 1 }).lean()) as LeadLike[];
+  const w = await append(at, id, [HEAD, ...leads.map(row)]);
+  if (!w.ok) throw new Error(`Could not write to the Google Sheet (${w.status})`);
+  const folderId = await folder(at).catch(() => "");
+  if (folderId) await fetch(`https://www.googleapis.com/drive/v3/files/${id}?addParents=${folderId}&removeParents=root`, { method: "PATCH", headers: { authorization: `Bearer ${at}` } }).catch(() => {});
+  await store({ ...(await load()), sheetId: id });
+  await Setting.updateOne({ key: "sheetUrl" }, { $set: { value: sheetLink(id) } }, { upsert: true });
+  return id;
+}
+
+/** Add one new lead to the sheet. Makes the sheet first if needed. */
+export async function appendLeadRow(l: LeadLike) {
+  if (!driveConfigured() || !(await load()).refreshToken) return "skipped";
+  const id = await ensureLeadsSheet();
+  const r = await append(await access(), id, [row(l)]);
+  if (!r.ok) throw new Error(`Google Sheet ${r.status}`);
+  return "sent";
+}
+
+export async function sheetStatus() {
+  if (!driveConfigured()) return { on: false, url: "" };
+  const a = await load();
+  return { on: !!(a.refreshToken && a.sheetId), url: a.sheetId ? sheetLink(a.sheetId) : "", canCreate: !!a.refreshToken };
 }

@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { GoogleAuth } from "google-auth-library";
+import { appendLeadRow } from "./drive";
 
 export type LeadInput = { name: string; email: string; whatsapp?: string; need?: string; footageLink?: string; source: string };
 
@@ -28,7 +29,7 @@ export async function whatsappAlert(l: LeadInput) {
 
 export async function sheetAppend(l: LeadInput) {
   const id = process.env.GOOGLE_SHEET_ID, email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL, key = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
-  if (!id || !email || !key) return "skipped";
+  if (!id || !email || !key) return appendLeadRow({ ...l, createdAt: new Date() });
   const auth = new GoogleAuth({ credentials: { client_email: email, private_key: key.replace(/\\n/g, "\n") }, scopes: ["https://www.googleapis.com/auth/spreadsheets"] });
   const client = await auth.getClient();
   await client.request({

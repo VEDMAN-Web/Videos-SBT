@@ -3,6 +3,9 @@ import Icon from "@/components/Icon";
 import { Chip, STATUS_TONE, TopBar } from "@/components/admin/ui";
 import { db, hasDb } from "@/lib/db";
 import { Lead, Post, Video } from "@/lib/models";
+import { sheetStatus } from "@/lib/drive";
+import { createLeadsSheet } from "@/app/admin/actions";
+import Help from "@/components/admin/Help";
 
 const ago = (d: Date) => { const m = Math.round((Date.now() - +new Date(d)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} hrs ago` : `${Math.round(m / 1440)} days ago`; };
 
@@ -16,6 +19,7 @@ export default async function Dashboard() {
       Lead.countDocuments({ createdAt: { $gte: d7 }, source: "Free edit form" }), Lead.countDocuments({ status: "Booked" }), Video.countDocuments(), Post.countDocuments({ status: "published" }),
     ]);
   }
+  const sheet = hasDb() ? await sheetStatus().catch(() => ({ on: false, url: "", canCreate: false })) : { on: false, url: "", canCreate: false };
   const delta = prev ? `${week >= prev ? "▲" : "▼"} ${Math.round(Math.abs(week - prev) / prev * 100)}%` : "";
   const stat = (label: string, n: number | string, d: string, icon: string, bg: string, fg: string, note: string) => (
     <div className="card flex flex-col gap-2.5 p-[18px]">
@@ -78,7 +82,15 @@ export default async function Dashboard() {
             <h2 className="m-0 mb-1 font-display font-extrabold text-xl tracking-[-0.02em]">Lead alerts</h2>
             {alert("Email alerts", Boolean(process.env.RESEND_API_KEY), "Sent to the alert inbox")}
             {alert("WhatsApp alerts", Boolean(process.env.CALLMEBOT_API_KEY), "Through CallMeBot")}
-            {alert("Google Sheet sync", Boolean(process.env.GOOGLE_SHEET_ID), "One row per lead")}
+            {alert("Google Sheet sync", Boolean(process.env.GOOGLE_SHEET_ID) || sheet.on, "One row per lead")}
+            <div className="mt-2 flex items-center gap-2">
+              {sheet.url
+                ? <a href={sheet.url} target="_blank" rel="noopener" className="btn btn-soft min-h-11 flex-1 px-4 text-sm"><Icon name="sheet" size={16} />Open leads sheet</a>
+                : "canCreate" in sheet && sheet.canCreate
+                  ? <form action={createLeadsSheet} className="flex-1"><button className="btn btn-soft min-h-11 w-full px-4 text-sm"><Icon name="sheet" size={16} />Create leads sheet</button></form>
+                  : <span className="flex-1 text-xs text-muted">Connect Google Drive in Settings to turn this on.</span>}
+              <Help title="Leads sheet">Every new lead is added as a new row in a Google Sheet called SparkBeta Videos - Leads, in the Google Drive connected in Settings. The sheet is only a copy: changing a lead&apos;s status here does not change the sheet. If someone deletes the sheet, a new one is made with all leads on the next lead.</Help>
+            </div>
           </section>
         </aside>
       </div>
