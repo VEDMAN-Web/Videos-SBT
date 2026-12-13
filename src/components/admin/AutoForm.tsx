@@ -10,6 +10,10 @@ const isImg = (k: string) => /image$/i.test(k) || (/url$/i.test(k) && !/video/i.
 const blankLike = (v: unknown): unknown => (typeof v === "string" ? "" : typeof v === "number" ? 0 : typeof v === "boolean" ? false : Array.isArray(v) ? v.map(blankLike) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blankLike(x)])) : v);
 
 const FIELD_HELP: Record<string, string> = {
+  adStart: "Ad visitors only: first part of the big headline. Shown instead of the normal headline to people who come from Meta ads (links with utm_source=meta or a Facebook click ID).",
+  adHighlight: "Ad visitors only: the highlighted end of the headline, e.g. the price.",
+  adSub: "Ad visitors only: the line under the headline.",
+  callCta: "Not shown any more. Booking calls was removed to keep two buttons: free edit form and WhatsApp.",
   pairs: "Each pair shows the raw clip and the edited clip side by side. A pair only shows on the site when both Before and After have a video link or a picture. If no pair is complete, the whole section hides.",
   shape: "Type horizontal (16:9, YouTube) or vertical (9:16, Reels and TikToks).",
   beforeVideoUrl: "Link to the raw clip: YouTube, Vimeo or Google Drive. Leave empty to use a picture instead.",
@@ -29,7 +33,7 @@ const FIELD_HELP: Record<string, string> = {
   photoImage: "Optional photo of the client. If empty, the logo is used, then their initials.",
   logoImage: "Optional company logo, used when there is no photo.",
   otherPlans: "The smaller plans in the Other ways to work with us drop-down.",
-  plans: "The two main monthly plans. Turn on Featured for the one to highlight. Plan buttons open WhatsApp with the plan name already typed.",
+  plans: "The two main monthly plans. Turn on Featured for the one to highlight. Every plan button opens the free-edit form, and the lead shows which plan they clicked.",
 };
 
 function ImageInput({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {

@@ -1,8 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
+const AD_SOURCES = /^(meta|facebook|fb|ig|instagram)$/i;
+
 export async function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, searchParams } = req.nextUrl;
+  if (pathname === "/") {
+    const fromAd = AD_SOURCES.test(searchParams.get("utm_source") || "") || searchParams.has("fbclid");
+    if (!fromAd && req.cookies.get("sbv_ad")?.value !== "1") return NextResponse.next();
+    const res = NextResponse.rewrite(new URL("/lp/ad", req.url));
+    if (fromAd) res.cookies.set("sbv_ad", "1", { maxAge: 60 * 60 * 24 * 7, sameSite: "lax", secure: true, path: "/" });
+    return res;
+  }
   if (pathname.startsWith("/admin/login")) return NextResponse.next();
   const token = req.cookies.get("sbv_admin")?.value;
   let ok = false;
@@ -20,4 +29,4 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/", "/admin/:path*"] };

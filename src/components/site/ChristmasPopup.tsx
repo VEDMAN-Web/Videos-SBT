@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 type Step = "hidden" | "offer" | "form" | "done" | "closed";
 const KEY = "sbv-xmas";
-const NEEDS = ["Video ads (UGC, Meta, TikTok)", "Reels and TikToks", "YouTube or podcast", "SaaS demo or explainer", "Something else"];
 const FLAKES = [[5, 18, 10, 0, 0.8], [16, 12, 13, -6, 0.6], [28, 22, 11, -3, 0.7], [44, 14, 12, -9, 0.6], [61, 20, 9.5, -1, 0.75], [76, 12, 14, -7, 0.6], [92, 18, 10.5, -4, 0.7]];
 
 const remember = (v: string) => { try { localStorage.setItem(KEY, v); } catch {} };
@@ -34,7 +33,7 @@ export default function ChristmasPopup() {
     const seen = recall();
     if (seen === "claimed") return;
     if (seen === "closed") { setStep("closed"); return; }
-    const t = setTimeout(() => { setStep((s) => (s === "hidden" ? "offer" : s)); track("ChristmasPopupShown"); }, 3000);
+    const t = setTimeout(() => { setStep((s) => (s === "hidden" ? "offer" : s)); track("ChristmasPopupShown"); }, 15000);
     return () => clearTimeout(t);
   }, []);
 
@@ -76,7 +75,7 @@ export default function ChristmasPopup() {
 
   if (step === "hidden") return null;
   if (step === "closed") return (
-    <button type="button" onClick={() => { setStep("offer"); track("ChristmasPopupReopened"); }} className="xm-cta fixed bottom-4 left-4 z-[70] flex h-14 items-center gap-2 rounded-full bg-[linear-gradient(135deg,#f43f5e,#be123c)] py-0 pl-2 pr-5 text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(190,18,60,.4)] min-[760px]:bottom-6 min-[760px]:left-6">
+    <button type="button" onClick={() => { setStep("offer"); track("ChristmasPopupReopened"); }} className="xm-cta fixed bottom-[84px] left-3 z-[70] flex h-14 items-center gap-2 rounded-full bg-[linear-gradient(135deg,#f43f5e,#be123c)] py-0 pl-2 pr-5 text-[15px] font-extrabold text-white shadow-[0_14px_30px_rgba(190,18,60,.4)] min-[760px]:bottom-6 min-[760px]:left-6">
       <img src="/xmas/elf-face.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full bg-[#fffaf3] object-cover" />
       Free Christmas edit
     </button>
@@ -114,7 +113,7 @@ export default function ChristmasPopup() {
                   <h2 id="xm-title" className="m-0 font-display text-[34px] font-extrabold leading-none tracking-[-0.035em] text-[#1f1410] min-[760px]:text-[54px]">Ho ho ho! Your first video edit is <span className="relative whitespace-nowrap text-[#e11d48]">on us<svg aria-hidden viewBox="0 0 150 14" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-2.5 h-3.5 w-full"><path d="M3 9c30-8 60 4 90-2s40-4 54 0" fill="none" stroke="#fbbf24" strokeWidth="5" strokeLinecap="round" /></svg></span></h2>
                   <p className="m-0 max-w-[470px] text-[15px] leading-[1.55] text-[#5b4a42] min-[760px]:text-[17px]">Send us one raw clip. Our elves cut it, caption it and fix the colour and sound, back in 24-48 hours. No card. No contract.</p>
                   <div className="mt-1 flex w-full flex-col items-center gap-1 min-[760px]:mt-2 min-[760px]:w-auto min-[760px]:flex-row min-[760px]:gap-4">
-                    <button type="button" onClick={() => { setStep("form"); track("ChristmasRedeemClick"); }} className="xm-cta flex h-[58px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#f43f5e_0%,#e11d48_50%,#be123c_100%)] px-5 text-base min-[760px]:gap-2.5 min-[760px]:px-[34px] font-extrabold text-white min-[760px]:h-[62px] min-[760px]:w-auto min-[760px]:text-lg">Yes! Redeem my free edit <span aria-hidden>→</span></button>
+                    <button type="button" onClick={() => { setStep("form"); track("ChristmasRedeemClick"); }} className="xm-cta relative flex h-[58px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#f43f5e_0%,#e11d48_50%,#be123c_100%)] px-5 text-base min-[760px]:gap-2.5 min-[760px]:px-[34px] font-extrabold text-white min-[760px]:h-[62px] min-[760px]:w-auto min-[760px]:text-lg">Yes! Redeem my free edit <span aria-hidden>→</span></button>
                     <button type="button" onClick={close} className="h-12 whitespace-nowrap px-2.5 text-[15px] font-semibold text-[#7a6a62] min-[760px]:h-[62px]">Maybe later</button>
                   </div>
                 </div>
@@ -128,13 +127,12 @@ export default function ChristmasPopup() {
                     <label className={label}>Your name<input data-autofocus className="xm-fld" name="name" required maxLength={100} autoComplete="name" placeholder="Your full name" /></label>
                     <label className={label}>Email<input className="xm-fld" type="email" name="email" required maxLength={200} autoComplete="email" placeholder="you@company.com" /></label>
                     <label className={label}>WhatsApp (optional)<input className="xm-fld" type="tel" name="whatsapp" maxLength={40} autoComplete="tel" placeholder="With country code" /></label>
-                    <label className={label}>What should we edit?<select className="xm-fld" name="need" required defaultValue=""><option value="" disabled>Pick one</option>{NEEDS.map((n) => <option key={n}>{n}</option>)}</select></label>
                   </div>
-                  <label className={label}>Link to your footage (optional)<input className="xm-fld" type="url" name="footageLink" maxLength={500} placeholder="Google Drive, Dropbox or WeTransfer link" /></label>
+                  <label className={label}>Footage link (optional)<input className="xm-fld" type="url" name="footageLink" maxLength={500} placeholder="Google Drive, Dropbox or WeTransfer link" /></label>
                   <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                   {error && <p role="alert" className="m-0 rounded-xl bg-[#FFE4E6] px-3 py-2 text-sm text-[#9F1239]">{error}</p>}
                   <div className="mt-1.5 flex flex-col items-stretch gap-1 min-[560px]:flex-row min-[560px]:items-center min-[560px]:gap-3.5">
-                    <button type="submit" disabled={sending} className="xm-cta h-[58px] rounded-full bg-[linear-gradient(135deg,#f43f5e_0%,#e11d48_50%,#be123c_100%)] px-[30px] text-[17px] font-extrabold text-white disabled:opacity-70">{sending ? "Sending..." : "Claim my free edit"}</button>
+                    <button type="submit" disabled={sending} className="xm-cta relative h-[58px] rounded-full bg-[linear-gradient(135deg,#f43f5e_0%,#e11d48_50%,#be123c_100%)] px-[30px] text-[17px] font-extrabold text-white disabled:opacity-70">{sending ? "Sending..." : "Claim my free edit"}</button>
                     <button type="button" onClick={() => setStep("offer")} className="h-12 px-2.5 text-sm font-semibold text-[#7a6a62]">← Back</button>
                   </div>
                   <div className="text-center text-[12.5px] text-[#7a6a62] min-[560px]:text-left">No spam. We only use this to send your edit.</div>

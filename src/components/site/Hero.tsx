@@ -11,7 +11,7 @@ function Words({ text, from }: { text?: string; from: number }) {
 
 type Aud = { label: string; start: string; stopWord?: string; middle: string; highlight: string; sub: string };
 
-export default function Hero({ c, wa, booking, rating, projects }: { c: Record<string, any>; wa: string; booking: string; rating: string; projects: string }) {
+export default function Hero({ c, wa, rating, projects, ad = false }: { c: Record<string, any>; wa: string; rating: string; projects: string; ad?: boolean }) {
   const auds = (c.audiences as Aud[]) || [];
   const [i, setI] = useState(0);
   const a = auds[i] || auds[0];
@@ -26,21 +26,20 @@ export default function Hero({ c, wa, booking, rating, projects }: { c: Record<s
       <div className="wrap relative flex flex-wrap items-center gap-x-14 gap-y-10">
         <div className="flex min-w-0 flex-[1_1_480px] flex-col items-start gap-5">
           <div className="anim-rise flex flex-wrap items-center gap-3">
-            <div role="group" aria-label="Who are you?" className="flex gap-1 rounded-full border border-line bg-white p-1">
+            {!ad && <div role="group" aria-label="Who are you?" className="flex gap-1 rounded-full border border-line bg-white p-1">
               {auds.map((x, k) => (
                 <button key={x.label} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={`min-h-10 rounded-full border px-4 text-sm font-semibold ${k === i ? "border-ink bg-ink text-white" : "border-transparent bg-white text-body"}`}>{x.label}</button>
               ))}
-            </div>
+            </div>}
             <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-green"><span className="h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_0_4px_rgba(16,185,129,0.18)]" />{c.badge}</span>
           </div>
           <h1 key={i} className="m-0 font-display text-[clamp(36px,4.2vw,56px)] font-extrabold leading-[1.07] tracking-[-0.035em]" style={{ ["--d" as string]: "80ms" }}>
-            <Words text={a?.start} from={60} /><span className="stop">{a?.stopWord || c.stopWord}</span> <Words text={a?.middle} from={380} /><span className="word"><span className="hl" style={{ ["--d" as string]: "560ms" }}>{a?.highlight}</span></span>
+            {ad ? <><Words text={c.adStart} from={60} /><span className="word"><span className="hl" style={{ ["--d" as string]: "420ms" }}>{c.adHighlight}</span></span></> : <><Words text={a?.start} from={60} /><span className="stop">{a?.stopWord || c.stopWord}</span> <Words text={a?.middle} from={380} /><span className="word"><span className="hl" style={{ ["--d" as string]: "560ms" }}>{a?.highlight}</span></span></>}
           </h1>
-          <p className="desc anim-rise m-0 max-w-[520px] text-[17px] text-body" style={{ ["--d" as string]: "160ms" }}>{a?.sub}</p>
+          <p className="desc anim-rise m-0 max-w-[520px] text-[17px] text-body" style={{ ["--d" as string]: "160ms" }}>{ad ? c.adSub : a?.sub}</p>
           <div className="anim-rise flex flex-wrap gap-2.5" style={{ ["--d" as string]: "240ms" }}>
-            <Link href="/#start" className="sheen group btn btn-dark min-h-[50px] gap-2.5 py-0 pl-[22px] pr-2 text-base">{c.primaryCta}<span className="grad-pastel flex h-9 w-9 items-center justify-center rounded-full text-ink transition-transform group-hover:translate-x-1"><Icon name="arrowR" size={16} stroke={2.4} /></span></Link>
+            <Link href="/#start" data-source={ad ? "Hero (ad)" : "Hero"} className="sheen group btn btn-dark min-h-[50px] gap-2.5 py-0 pl-[22px] pr-2 text-base">{c.primaryCta}<span className="grad-pastel flex h-9 w-9 items-center justify-center rounded-full text-ink transition-transform group-hover:translate-x-1"><Icon name="arrowR" size={16} stroke={2.4} /></span></Link>
             <a href={wa} target="_blank" rel="noopener" className="btn btn-mint min-h-[50px] px-5 text-base"><Icon name="wa" size={18} />{c.whatsappCta}</a>
-            <a href={booking} {...(booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="btn btn-soft min-h-[50px] px-5 text-base">{c.callCta}</a>
           </div>
           <div className="anim-rise flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-body" style={{ ["--d" as string]: "320ms" }}>
             <span className="inline-flex items-center gap-1.5"><span role="img" aria-label="5 out of 5 stars" className="tracking-[1px] text-[#F59E0B]">★★★★★</span><strong className="text-ink">{rating} client rating</strong></span>

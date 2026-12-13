@@ -20,13 +20,13 @@ export default function GalleryGrid({ videos, cats }: { videos: VideoData[]; cat
       </div>
       {v.length > 0 && (
         <div className="mb-9">
-          <SubHead title="Reels, TikToks & ads" note="Vertical 9:16 for Reels, TikTok, Shorts and Stories" link="Get one like this free" href="/#start" />
+          <SubHead title="Reels, TikToks & ads" note="Vertical 9:16 for Reels, TikTok, Shorts and Stories" link="Get my free edit" href="/#start" />
           <div className="grid grid-cols-2 gap-3.5 min-[900px]:grid-cols-[repeat(auto-fill,minmax(180px,1fr))]">{v.map((x, i) => <div key={x.slug} data-reveal style={{ ["--d" as string]: `${Math.min(i, 7) * 60}ms` }}><VerticalCard v={x} /></div>)}</div>
         </div>
       )}
       {h.length > 0 && (
         <div>
-          <SubHead title="YouTube, podcasts & demos" note="Widescreen 16:9 for YouTube, websites and presentations" link="Get one like this free" href="/#start" />
+          <SubHead title="YouTube, podcasts & demos" note="Widescreen 16:9 for YouTube, websites and presentations" link="Get my free edit" href="/#start" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-3.5">{h.map((x, i) => <div key={x.slug} data-reveal style={{ ["--d" as string]: `${Math.min(i, 7) * 60}ms` }}><HorizontalCard v={x} /></div>)}</div>
         </div>
       )}

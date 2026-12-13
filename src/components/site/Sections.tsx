@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import Carousel from "./Carousel";
-import LeadForm from "./LeadForm";
+import FreeEditForm from "./FreeEditForm";
 import { Screen } from "./Player";
 import { Check, HorizontalCard, SectionHead, SubHead, VerticalCard } from "./parts";
 import { fill, type VideoData } from "@/lib/content";
@@ -164,9 +164,7 @@ function PriceText({ t }: { t: string }) {
   return m ? <span><strong className="text-ink">{m[1]}</strong>{m[2]}</span> : <span>{t}</span>;
 }
 
-const waTo = (num: string, text: string) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
-
-export function Pricing({ c, waNumber }: { c: C; waNumber: string }) {
+export function Pricing({ c }: { c: C }) {
   const plans = (c.plans as C[]) || [], others = (c.otherPlans as C[]) || [];
   return (
     <section id="pricing" className="px-6 py-12">
@@ -179,7 +177,7 @@ export function Pricing({ c, waNumber }: { c: C; waNumber: string }) {
             <ul className="m-0 flex flex-grow list-none flex-col gap-[9px] border-t border-[#BDEBD5] p-0 pt-3.5 text-sm text-body">
               {(c.freePoints as string[]).map((p) => <li key={p} className="flex gap-2"><Check c="#059669" />{p}</li>)}
             </ul>
-            <Link href="/#start" className="sheen btn btn-dark min-h-12 text-[15px]">{c.freeCta}</Link>
+            <Link href="/#start" data-source="Pricing: Free edit" className="sheen btn btn-dark min-h-12 text-[15px]">{c.freeCta}</Link>
           </div>
           {plans.map((pl, i) => (
             <div key={i} data-reveal className={`lift relative flex flex-col gap-3.5 ${pl.featured ? "ring-anim rounded-[22px] px-6 py-[26px] shadow-[0_28px_60px_rgba(124,58,237,0.2)]" : "rounded-[20px] border border-line bg-white p-6"}`} style={{ ...delay(i + 1), ...(pl.featured ? { ["--ring-bg" as string]: "linear-gradient(160deg, #F1E9FF 0%, #FFE6F2 55%, #FFEEDF 100%)" } : {}) }}>
@@ -190,7 +188,7 @@ export function Pricing({ c, waNumber }: { c: C; waNumber: string }) {
                 {((pl.points as string[]) || []).map((pt) => <li key={pt} className="flex gap-2"><Check c={pl.featured ? "#7C3AED" : "#059669"} />{pt}</li>)}
               </ul>
               {pl.metaLabel && <div className={`flex justify-between gap-2 rounded-xl px-3 py-2.5 text-[13px] text-body ${pl.featured ? "bg-white/75" : "bg-mist"}`}><span>{pl.metaLabel}</span><strong className="text-ink">{pl.metaValue}</strong></div>}
-              <a href={waTo(waNumber, `Hi SparkBeta Videos! I'm interested in the ${pl.name} plan (${pl.price} ${pl.unit}). Can we start with my free edit?`)} target="_blank" rel="noopener" className={`btn ${pl.featured ? "sheen btn-dark min-h-[52px] text-base" : "btn-soft min-h-12 text-[15px]"}`}><Icon name="wa" size={16} />{pl.cta}</a>
+              <Link href="/#start" data-source={`Pricing: ${pl.name}`} className={`btn ${pl.featured ? "sheen btn-dark min-h-[52px] text-base" : "btn-soft min-h-12 text-[15px]"}`}>Get my free edit</Link>
             </div>
           ))}
         </div>
@@ -208,7 +206,7 @@ export function Pricing({ c, waNumber }: { c: C; waNumber: string }) {
                   <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-sm text-body">
                     {((o.rows as string[][]) || []).map(([l, r], k) => <li key={k} className="flex flex-wrap justify-between gap-x-2"><span>{l}</span><strong className="text-ink">{r}</strong></li>)}
                   </ul>
-                  <a href={waTo(waNumber, `Hi SparkBeta Videos! I'm interested in ${o.name} (${o.price} ${o.unit}). Can we start with my free edit?`)} target="_blank" rel="noopener" className="btn btn-soft mt-1 min-h-11 self-start bg-white px-4 text-sm"><Icon name="wa" size={15} />{o.cta}</a>
+                  <Link href="/#start" data-source={`Pricing: ${o.name}`} className="btn btn-soft mt-1 min-h-11 self-start bg-white px-4 text-sm">Get my free edit</Link>
                 </div>
               ))}
             </div>
@@ -295,7 +293,7 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
           <span className="eyebrow eyebrow-line">{c.eyebrow}</span>
           <h2 className="h2 m-0">{c.heading} <span className="hl">{c.highlight}</span></h2>
           <p className="desc m-0 text-base text-body">{c.intro} Ask on WhatsApp and an editor replies.</p>
-          <a href={wa} target="_blank" rel="noopener" className="btn btn-mint mt-1 min-h-11 px-[18px] text-[15px]"><Icon name="wa" size={16} />Ask on WhatsApp</a>
+          <a href={wa} target="_blank" rel="noopener" className="btn btn-mint mt-1 min-h-11 px-[18px] text-[15px]"><Icon name="wa" size={16} />WhatsApp us</a>
         </div>
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-2">
           {(c.items as C[]).map((f, i) => (
@@ -310,7 +308,7 @@ export function Faq({ c, wa }: { c: C; wa: string }) {
   );
 }
 
-export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
+export function Cta({ c, wa }: { c: C; wa: string }) {
   return (
     <section id="start" className="relative overflow-hidden px-6 py-12" style={{ background: "radial-gradient(50% 80% at 0% 100%, #FFE1EF 0%, rgba(255,225,239,0) 70%), radial-gradient(50% 80% at 100% 0%, #E9DFFF 0%, rgba(233,223,255,0) 70%), #FFFBF7" }}>
       <span aria-hidden className="blob -left-24 bottom-[-60px] h-[300px] w-[300px]" style={{ ["--c" as string]: "#FFD1E6" }} />
@@ -323,10 +321,9 @@ export function Cta({ c, wa, booking }: { c: C; wa: string; booking: string }) {
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-body">{(c.points as string[]).map((p) => <li key={p} className="flex gap-2"><Check size={18} />{p}</li>)}</ul>
           <div className="mt-1 flex flex-wrap gap-2.5">
             <a href={wa} target="_blank" rel="noopener" className="btn btn-mint min-h-12 px-[18px] text-[15px]"><Icon name="wa" size={16} />WhatsApp us</a>
-            <a href={booking} {...(booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="btn btn-soft min-h-12 px-[18px] text-[15px]"><Icon name="cal" size={16} stroke={2} style={{ color: "#7C3AED" }} />Book a 15-min call</a>
           </div>
         </div>
-        <div data-reveal style={delay(2)} className="flex min-w-0 flex-[1_1_420px]"><LeadForm needs={c.needs} button={c.button} note={c.note} /></div>
+        <div data-reveal style={delay(2)} className="min-w-0 flex-[1_1_420px] rounded-[22px] border border-white bg-white/90 p-6 shadow-[0_24px_60px_rgba(76,52,140,0.14)]"><FreeEditForm source="Free edit form" button={c.button} note={c.note} wa={wa} /></div>
       </div>
     </section>
   );

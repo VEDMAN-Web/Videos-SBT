@@ -22,7 +22,7 @@ export default function Footer({ s, wa }: { s: Settings; wa: string }) {
             <div className="flex flex-wrap gap-x-14 gap-y-7">
               {col("Services", [["Video ads", "/#work"], ["Reels & Shorts", "/#work"], ["YouTube & podcasts", "/#work"], ["Dedicated editor", "/#pricing"]])}
               {col("Explore", [["Gallery", "/gallery"], ["Blog", "/blog"], ["Pricing", "/#pricing"], ["FAQ", "/#faq"]])}
-              {col("Contact", [[`WhatsApp ${s.whatsappNumber}`, wa], ["Book a call", s.bookingUrl || "/#start"], ["Get a free edit", "/#start"]])}
+              {col("Contact", [["Get my free edit", "/#start"], [`WhatsApp ${s.whatsappNumber}`, wa]])}
             </div>
           </div>
           <div className="flex flex-wrap justify-between gap-x-6 gap-y-2.5 border-t border-white/10 pt-[18px] text-[13px]">

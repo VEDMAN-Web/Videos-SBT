@@ -6,6 +6,7 @@ import Reveal from "@/components/site/Reveal";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import ChristmasPopup from "@/components/site/ChristmasPopup";
 import Track from "@/components/site/Track";
+import FreeEditDialog from "@/components/site/FreeEditDialog";
 import { getSettings, getVideos, waLink } from "@/lib/content";
 import { orgJsonLd, JsonLd } from "@/lib/seo";
 
@@ -37,6 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer s={s} wa={wa} />
       {s.xmasPopup !== "off" && <ChristmasPopup />}
       <Track mixpanelToken={mpToken} />
+      <FreeEditDialog wa={wa} />
     </>
   );
 }

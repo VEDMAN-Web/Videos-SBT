@@ -83,7 +83,7 @@ export function PlayerProvider({ videos, children }: { videos: VideoData[]; chil
             <div className="flex items-center justify-between gap-3">
               <button type="button" onClick={() => step(-1)} disabled={same.length < 2} aria-label="Previous video" className={nav}><Icon name="chevL" size={22} stroke={2.4} /></button>
               <span className="text-[13px] font-semibold text-white/70">{pos + 1}/{same.length}</span>
-              <Link href="/#start" onClick={close} className="btn btn-grad min-h-11 px-4 text-sm">Get one like this free</Link>
+              <Link href="/#start" onClick={close} className="btn btn-grad min-h-11 px-4 text-sm">Get my free edit</Link>
               <button type="button" onClick={() => step(1)} disabled={same.length < 2} aria-label="Next video" className={nav}><Icon name="chevR" size={22} stroke={2.4} /></button>
             </div>
           </div>
