@@ -97,7 +97,7 @@ export function BeforeAfter({ c }: { c: C }) {
             return (
               <div key={i} className="flex flex-col gap-3.5">
                 {p.caption && <h3 data-reveal className="m-0 text-lg font-semibold">{p.caption}</h3>}
-                <div className={`grid w-full grid-cols-1 gap-3.5 min-[760px]:grid-cols-2 ${vertical ? "min-[760px]:max-w-[760px] min-[760px]:mx-auto" : ""}`}>
+                <div className={`grid w-full gap-3.5 ${vertical ? "grid-cols-2 min-[760px]:mx-auto min-[760px]:max-w-[760px]" : "grid-cols-1 min-[760px]:grid-cols-2"}`}>
                   <BaCard x={b} after={false} vertical={vertical} title={`${p.caption || "Video"} before editing`} d={0} />
                   <BaCard x={a} after vertical={vertical} title={`${p.caption || "Video"} after our edit`} result={p.afterResult} d={2} />
                 </div>
