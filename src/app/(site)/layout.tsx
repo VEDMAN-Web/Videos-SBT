@@ -14,7 +14,7 @@ export const revalidate = 300;
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [s, videos] = await Promise.all([getSettings(), getVideos()]);
   const wa = waLink(s);
-  const gaId = String(s.gaId || "").replace(/[^\w-]/g, ""), pixelId = String(s.pixelId || "").replace(/\D/g, "");
+  const gaId = String(s.gaId || "").replace(/[^\w-]/g, ""), pixelId = String(s.pixelId || "").replace(/\D/g, ""), clarityId = String(s.clarityId || "").replace(/[^\w]/g, ""), mpToken = String(s.mixpanelToken || "").replace(/[^\w]/g, "");
   return (
     <>
       <JsonLd data={orgJsonLd(s)} />
@@ -23,6 +23,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
           <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}');`}</Script>
         </>
+      )}
+      {clarityId && (
+        <Script id="clarity" strategy="afterInteractive">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");`}</Script>
       )}
       {pixelId && (
         <Script id="pixel" strategy="afterInteractive">{`window.__sbvPixel='${pixelId}';!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`}</Script>
@@ -33,7 +36,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <ScrollProgress />
       <Footer s={s} wa={wa} />
       {s.xmasPopup !== "off" && <ChristmasPopup />}
-      <Track />
+      <Track mixpanelToken={mpToken} />
     </>
   );
 }

@@ -18,7 +18,7 @@ export default function Page() {
         <h2>How we use it</h2>
         <p>We use your details only to reply to you, make your free edit, send quotes and run any project you hire us for. We do not sell your details and we do not add you to mailing lists without asking.</p>
         <h2>Who sees it</h2>
-        <p>Your details are seen by our team and stored with the services we use to run the business: our database host (MongoDB Atlas), email, WhatsApp, Google Sheets for lead tracking and Calendly for bookings. If we turn on Google Analytics or the Meta Pixel, they collect anonymous visit data under their own policies.</p>
+        <p>Your details are seen by our team and stored with the services we use to run the business: our database host (MongoDB Atlas), email, WhatsApp, Google Sheets for lead tracking and Calendly for bookings. To understand how the site is used and to measure our ads, we use the Meta Pixel, Mixpanel and Microsoft Clarity (and Google Analytics if turned on). They record visit data such as pages viewed, clicks, scrolling and the ad or link you came from, under their own policies. When you send a form, your email may be shared with Meta and Mixpanel in a scrambled (hashed) form or linked to your visit so we can match the lead.</p>
         <h2>Your footage</h2>
         <p>Footage you send stays yours. We use it only to edit your video. We will not post it in our portfolio without your written permission.</p>
         <h2>How long we keep it</h2>

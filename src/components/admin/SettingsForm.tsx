@@ -19,6 +19,8 @@ const HELP: Record<string, string> = {
   seoDescription: "The short text Google shows under the home page title.",
   gaId: "Google Analytics measurement ID, starts with G-. Leave empty if you don't use it.",
   pixelId: "Meta (Facebook) Pixel ID, numbers only. Leave empty if you don't use it.",
+  clarityId: "Microsoft Clarity project ID (Clarity > Settings > Overview). Turns on visit recordings and heatmaps. Leave empty to turn off.",
+  mixpanelToken: "Mixpanel project token (Mixpanel > Settings > Project settings). Sends every visit and tap to Mixpanel for funnels and drop-off reports. Leave empty to turn off.",
   xmasPopup: "Turn on to show the Christmas free-edit popup 3 seconds after a visitor lands. People who close it see a small button in the corner instead. Leads from it show in Leads as Christmas popup.",
 };
 
@@ -27,7 +29,7 @@ const GROUPS: { title: string; note?: string; fields: [key: string, label: strin
   { title: "Numbers shown on the site", note: "These fill {projects}, {rating}, {turnaround} and {coverage} in section text. Use real numbers only.", fields: [["projects", "Projects delivered"], ["rating", "Average rating"], ["turnaround", "Turnaround"], ["coverage", "Hours covered"], ["carouselSeconds", "Carousel speed (seconds per slide)"]] },
   { title: "Home page SEO", fields: [["seoTitle", "SEO title", "Aim for 50-60 characters"], ["seoDescription", "SEO description", "Aim for 140-155 characters"]] },
   { title: "Christmas popup", fields: [["xmasPopup", "Show Christmas popup", "On or off"]] },
-  { title: "Tracking", fields: [["gaId", "Google Analytics ID", "Starts with G-"], ["pixelId", "Meta Pixel ID", "Numbers only"]] },
+  { title: "Tracking", fields: [["gaId", "Google Analytics ID", "Starts with G-"], ["pixelId", "Meta Pixel ID", "Numbers only"], ["clarityId", "Microsoft Clarity ID", "Letters and numbers"], ["mixpanelToken", "Mixpanel token", "From Mixpanel project settings"]] },
 ];
 
 export default function SettingsForm({ initial, top }: { initial: S; top?: React.ReactNode }) {

@@ -7,9 +7,17 @@ const label = (a: HTMLElement) => (a.getAttribute("aria-label") || a.textContent
 const where = (a: HTMLElement) => a.closest("section[id],header,footer,[role=dialog]")?.getAttribute("id") || a.closest("header,footer,[role=dialog]")?.tagName.toLowerCase() || "page";
 
 /** Site-wide tracking: page views on every page change, WhatsApp / booking / email clicks, scroll depth, pricing views. */
-export default function Track() {
+export default function Track({ mixpanelToken = "" }: { mixpanelToken?: string }) {
   const path = usePathname();
   const first = useRef(true);
+
+  useEffect(() => {
+    if (!mixpanelToken) return;
+    import("mixpanel-browser").then(({ default: mp }) => {
+      mp.init(mixpanelToken, { autocapture: true, track_pageview: "url-with-path", persistence: "localStorage", record_sessions_percent: 20, ignore_dnt: false });
+      (window as unknown as { __mp?: unknown }).__mp = mp;
+    }).catch(() => {});
+  }, [mixpanelToken]);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; } // the pixel base code already sent the first PageView

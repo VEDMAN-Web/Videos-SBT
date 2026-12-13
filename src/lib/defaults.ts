@@ -29,6 +29,8 @@ export const DEFAULT_SETTINGS = {
   seoDescription: "Hire a dedicated video editor from $6 to $8/hr. Reels, TikToks, YouTube, podcasts and AI UGC ads edited overnight by a 24/7 team. First edit free.",
   gaId: "",
   pixelId: "",
+  clarityId: "",
+  mixpanelToken: "",
   categories: [
     { id: "ads", label: "Video ads" }, { id: "ugc", label: "UGC & AI" }, { id: "reels", label: "Reels & TikToks" },
     { id: "youtube", label: "YouTube & podcasts" }, { id: "saas", label: "SaaS demos" }, { id: "estate", label: "Real estate" },
