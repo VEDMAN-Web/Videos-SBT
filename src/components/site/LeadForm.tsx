@@ -26,7 +26,7 @@ export default function LeadForm({ needs, button, note }: { needs: string[]; but
         </span>
         <span className="pop-in flex h-12 w-12 items-center justify-center rounded-full bg-mint text-2xl text-green">✓</span>
         <h3 className="m-0 font-display text-[26px] font-bold tracking-[-0.02em]">Got it. Your editor is on it.</h3>
-        <p className="m-0 text-body">We'll reply on WhatsApp or email within a few hours of your US workday.</p>
+        <p className="m-0 text-body">We'll reply on WhatsApp or email within a few hours. Our team works 24/7.</p>
       </div>
     );
   }

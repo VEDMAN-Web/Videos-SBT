@@ -160,6 +160,26 @@ html.js [data-reveal].is-in .hl { background-size: 100% 38%; }
 .zoom-img img { transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
 .zoom-img:hover img { transform: scale(1.05); }
 
+/* Christmas popup */
+@keyframes xm-fall { 0% { transform: translate(0, -30px); } 50% { transform: translate(14px, 50vh); } 100% { transform: translate(0, 105vh); } }
+@keyframes xm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes xm-spin { to { transform: rotate(360deg); } }
+@keyframes xm-pop { 0%, 100% { transform: rotate(-12deg) scale(1); } 50% { transform: rotate(-12deg) scale(1.08); } }
+@keyframes xm-pulse { 0% { box-shadow: 0 0 0 0 rgba(225,29,72,.55), 0 14px 30px rgba(190,18,60,.4); } 100% { box-shadow: 0 0 0 22px rgba(225,29,72,0), 0 14px 30px rgba(190,18,60,.4); } }
+@keyframes xm-shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+@keyframes xm-wiggle { 0%, 84%, 100% { transform: rotate(0) scale(1); } 87% { transform: rotate(-2.5deg) scale(1.04); } 90% { transform: rotate(2.5deg) scale(1.04); } 93% { transform: rotate(-1.5deg) scale(1.02); } }
+@keyframes xm-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+.xm-fall { animation: xm-fall 10s linear infinite; }
+.xm-float { animation: xm-float 4.5s ease-in-out infinite; }
+.xm-spin { animation: xm-spin 18s linear infinite; }
+.xm-pop { animation: xm-pop 2.2s ease-in-out infinite; }
+.xm-in { animation: xm-in .45s cubic-bezier(.2,.9,.3,1.2) both; }
+.xm-cta { position: relative; overflow: hidden; animation: xm-pulse 1.8s infinite, xm-wiggle 4.5s infinite; }
+.xm-cta::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent); animation: xm-shine 2.8s infinite; pointer-events: none; }
+.xm-fld { width: 100%; height: 48px; border: 2px solid #eadfd0; border-radius: 14px; padding: 0 14px; font: 500 16px var(--font-sans); color: #16112b; background: #fff; outline: none; }
+.xm-fld:focus { border-color: #e11d48; box-shadow: 0 0 0 4px rgba(225,29,72,.15); }
+.xm-fld::placeholder { color: #a39cb8; font-weight: 400; }
+
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal] { opacity: 1; transform: none; }
   html.js [data-reveal] .hl { background-size: 100% 38%; }

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, SaveButton, TopBar } from "./ui";
+import { Field, SaveButton, Switch, TopBar } from "./ui";
 import { saveSettings } from "@/app/admin/actions";
 
 type S = Record<string, string | number>;
@@ -13,18 +13,20 @@ const HELP: Record<string, string> = {
   projects: "Shown in the hero and the stats row, e.g. 7,369+.",
   rating: "Your average client rating, shown as 5.0/5 etc.",
   turnaround: "How fast short videos come back, e.g. 24-48 hrs.",
-  coverage: "How many hours a day editors are online, e.g. 16 hrs a day.",
+  coverage: "When your team is online, e.g. 24/7.",
   carouselSeconds: "How many seconds each video carousel waits before sliding to the next video. 3 is a good choice.",
   seoTitle: "The home page title Google shows in search results.",
   seoDescription: "The short text Google shows under the home page title.",
   gaId: "Google Analytics measurement ID, starts with G-. Leave empty if you don't use it.",
   pixelId: "Meta (Facebook) Pixel ID, numbers only. Leave empty if you don't use it.",
+  xmasPopup: "Turn on to show the Christmas free-edit popup 3 seconds after a visitor lands. People who close it see a small button in the corner instead. Leads from it show in Leads as Christmas popup.",
 };
 
 const GROUPS: { title: string; note?: string; fields: [key: string, label: string, hint?: string][] }[] = [
   { title: "Contact and booking", fields: [["whatsappNumber", "WhatsApp number", "With country code, e.g. +91 81550 70805"], ["whatsappMessage", "WhatsApp pre-written message", "Typed in the chat for the visitor"], ["bookingUrl", "Booking link", "Your Calendly link"], ["alertEmail", "Lead alert email"], ["sheetUrl", "Google Sheet link", "Opened from the dashboard. Rows are added by the server."]] },
   { title: "Numbers shown on the site", note: "These fill {projects}, {rating}, {turnaround} and {coverage} in section text. Use real numbers only.", fields: [["projects", "Projects delivered"], ["rating", "Average rating"], ["turnaround", "Turnaround"], ["coverage", "Hours covered"], ["carouselSeconds", "Carousel speed (seconds per slide)"]] },
   { title: "Home page SEO", fields: [["seoTitle", "SEO title", "Aim for 50-60 characters"], ["seoDescription", "SEO description", "Aim for 140-155 characters"]] },
+  { title: "Christmas popup", fields: [["xmasPopup", "Show Christmas popup", "On or off"]] },
   { title: "Tracking", fields: [["gaId", "Google Analytics ID", "Starts with G-"], ["pixelId", "Meta Pixel ID", "Numbers only"]] },
 ];
 
@@ -47,7 +49,8 @@ export default function SettingsForm({ initial, top }: { initial: S; top?: React
             {g.note && <p className="m-0 rounded-xl bg-mist px-3 py-2.5 text-[13px] text-body">{g.note}</p>}
             {g.fields.map(([k, label, hint]) => (
               <Field key={k} label={label} id={`s-${k}`} help={HELP[k]} hint={k === "seoTitle" || k === "seoDescription" ? `${hint} · now ${String(v[k] ?? "").length}` : hint}>
-                {k === "seoDescription" ? <textarea id={`s-${k}`} rows={3} value={String(v[k] ?? "")} onChange={(e) => set(k, e.target.value)} className="field" />
+                {k === "xmasPopup" ? <div className="flex items-center justify-between rounded-xl bg-mist px-3 py-1"><span className="text-sm font-semibold">{v[k] === "off" ? "Off" : "On"}</span><Switch on={v[k] !== "off"} onChange={(x) => set(k, x ? "on" : "off")} label="Show Christmas popup" /></div>
+                  : k === "seoDescription" ? <textarea id={`s-${k}`} rows={3} value={String(v[k] ?? "")} onChange={(e) => set(k, e.target.value)} className="field" />
                   : <input id={`s-${k}`} type={k === "carouselSeconds" ? "number" : k === "alertEmail" ? "email" : "text"} min={k === "carouselSeconds" ? 2 : undefined} value={String(v[k] ?? "")} onChange={(e) => set(k, e.target.value)} className="field" />}
               </Field>
             ))}

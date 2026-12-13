@@ -30,7 +30,7 @@ export default async function Home() {
           case "beforeAfter": return <BeforeAfter key={key} c={c} />;
           case "services": return <Services key={key} c={c} />;
           case "comparison": return <Comparison key={key} c={c} />;
-          case "pricing": return <Pricing key={key} c={c} />;
+          case "pricing": return <Pricing key={key} c={c} waNumber={s.whatsappNumber.replace(/\D/g, "")} />;
           case "how": return <How key={key} c={c} />;
           case "reviews": return <Reviews key={key} c={c} />;
           case "faq": return <Faq key={key} c={c} wa={wa} />;
