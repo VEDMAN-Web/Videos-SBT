@@ -28,7 +28,7 @@ const GROUPS: { title: string; note?: string; fields: [key: string, label: strin
   { title: "Tracking", fields: [["gaId", "Google Analytics ID", "Starts with G-"], ["pixelId", "Meta Pixel ID", "Numbers only"]] },
 ];
 
-export default function SettingsForm({ initial }: { initial: S }) {
+export default function SettingsForm({ initial, top }: { initial: S; top?: React.ReactNode }) {
   const [v, setV] = useState(initial);
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const set = (k: string, x: string) => { setV({ ...v, [k]: k === "carouselSeconds" ? Math.max(2, Number(x) || 3) : x }); setState("idle"); };
@@ -39,6 +39,7 @@ export default function SettingsForm({ initial }: { initial: S }) {
   return (
     <form onSubmit={save}>
       <TopBar title="Settings" crumb="Settings" sub="Contact details, numbers and tracking used across the site." help={<>Change a box, then press <b>Save changes</b> at the top. Changes show on the site within a minute.</>}><SaveButton state={state} /></TopBar>
+      {top}
       <div className="grid gap-[18px] min-[1000px]:grid-cols-2">
         {GROUPS.map((g) => (
           <section key={g.title} className="card flex flex-col gap-3.5 p-5">

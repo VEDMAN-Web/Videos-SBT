@@ -4,6 +4,7 @@ import Icon from "@/components/Icon";
 import { Field, Help, Switch } from "./ui";
 import { bulkAddVideos, uploadImageAction, type BulkItem } from "@/app/admin/actions";
 import { parseVideoLink } from "@/lib/media";
+import DriveUpload from "./DriveUpload";
 
 type Cat = { id: string; label: string };
 type Row = BulkItem & { key: string; line?: number; problem?: string; uploading?: boolean };
@@ -67,8 +68,8 @@ function check(r: Row): Row {
   return { ...r, problem: undefined };
 }
 
-export default function BulkAdd({ cats, onDone, onClose }: { cats: Cat[]; onDone: (added: any[]) => void; onClose: () => void }) {
-  const [mode, setMode] = useState<"links" | "csv">("links");
+export default function BulkAdd({ cats, onDone, onClose, driveReady = false }: { cats: Cat[]; onDone: (added: any[]) => void; onClose: () => void; driveReady?: boolean }) {
+  const [mode, setMode] = useState<"links" | "csv" | "files">("links");
   const [text, setText] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
   const [fileName, setFileName] = useState("");
@@ -97,7 +98,7 @@ export default function BulkAdd({ cats, onDone, onClose }: { cats: Cat[]; onDone
     if (mode === "links" && r) setText((t) => t.split(/\s+/).filter((l) => l.trim() && l.trim() !== r.url).join("\n"));
   };
 
-  function switchMode(m: "links" | "csv") { setMode(m); setRows([]); setText(""); setFileName(""); setCsvError(""); setResult(null); }
+  function switchMode(m: "links" | "csv" | "files") { setMode(m); setRows([]); setText(""); setFileName(""); setCsvError(""); setResult(null); }
 
   async function loadCsv(f: File) {
     setResult(null); setFileName(f.name);
@@ -134,14 +135,14 @@ export default function BulkAdd({ cats, onDone, onClose }: { cats: Cat[]; onDone
   return (
     <section className="card mb-5 flex min-w-0 flex-col gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0"><h2 className="m-0 flex items-center gap-2 font-display text-xl font-extrabold tracking-[-0.02em]">Bulk add videos <Help title="Bulk add videos">Two ways:<br /><b>Paste links:</b> one YouTube, Vimeo or Google Drive link per line.<br /><b>Upload CSV:</b> a spreadsheet with one video per row. Download the example, fill it in Excel or Google Sheets, save as CSV and upload it.<br />Every video shows in the list below. Change its title or press <b>Thumbnail</b> to upload its picture, then press <b>Add</b>.</Help></h2>
+        <div className="min-w-0"><h2 className="m-0 flex items-center gap-2 font-display text-xl font-extrabold tracking-[-0.02em]">Bulk add videos <Help title="Bulk add videos">Three ways:<br /><b>Paste links:</b> one YouTube, Vimeo or Google Drive link per line.<br /><b>Upload files:</b> pick video files from your computer. They go to the company Google Drive and their links are filled in for you.<br /><b>Upload CSV:</b> a spreadsheet with one video per row. Download the example, fill it in Excel or Google Sheets, save as CSV and upload it.<br />Every video shows in the list below. Change its title or press <b>Thumbnail</b> to upload its picture, then press <b>Add</b>.</Help></h2>
           <p className="m-0 mt-1 text-sm text-body">Up to {MAX} videos at a time. Titles and covers come from YouTube and Vimeo if you leave them empty.</p></div>
         <button type="button" onClick={onClose} aria-label="Close bulk add" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-2 bg-white"><Icon name="x" size={18} stroke={2.2} /></button>
       </div>
 
       <div role="tablist" aria-label="How to add" className="flex gap-1 self-start rounded-full bg-mist p-1">
-        {(["links", "csv"] as const).map((m) => (
-          <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => switchMode(m)} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${mode === m ? "bg-white text-ink shadow-sm" : "text-body"}`}>{m === "links" ? "Paste links" : "Upload CSV"}</button>
+        {(["links", "csv", "files"] as const).map((m) => (
+          <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => switchMode(m)} className={`min-h-10 rounded-full px-3.5 text-sm font-semibold min-[420px]:px-4 ${mode === m ? "bg-white text-ink shadow-sm" : "text-body"}`}>{m === "links" ? "Paste links" : m === "csv" ? "Upload CSV" : "Upload files"}</button>
         ))}
       </div>
 
@@ -150,6 +151,11 @@ export default function BulkAdd({ cats, onDone, onClose }: { cats: Cat[]; onDone
           help={<>Copy each video link from YouTube, Vimeo or Google Drive and paste them here, one under the other. Google Drive files must be shared as &quot;Anyone with the link&quot;.</>}>
           <textarea id="bulk-links" rows={5} value={text} onChange={(e) => { setText(e.target.value); setResult(null); }} className="field font-mono text-[13px]" placeholder={"https://youtu.be/...\nhttps://vimeo.com/...\nhttps://drive.google.com/file/d/.../view"} />
         </Field>
+      ) : mode === "files" ? (
+        <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-[#D9CEF5] bg-[#FBF9FF] p-4">
+          <p className="m-0 flex items-center gap-1.5 text-sm text-body">Pick one or many video files. Each goes to the company Google Drive folder, then shows in the list below with its title, shape and a thumbnail from its first second. <Help title="Upload files">Files upload one after another. Keep this page open until all say Uploaded. You can still change each title or thumbnail in the list, then press <b>Add</b>. Drive needs a few minutes after upload before a video plays on the site.</Help></p>
+          <DriveUpload ready={driveReady} multiple onUploaded={(u) => setRows((rs) => [...rs, { key: `f-${u.link}`, url: u.link, title: u.title, format: u.vertical === null ? undefined : u.vertical ? "vertical" : "horizontal", thumbnailUrl: u.thumbnailUrl || undefined }])} />
+        </div>
       ) : (
         <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-[#D9CEF5] bg-[#FBF9FF] p-4">
           <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-sm text-body">

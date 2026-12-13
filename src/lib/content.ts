@@ -18,7 +18,7 @@ export async function getSettings(): Promise<Settings> {
   return safe(async () => {
     const rows = await Setting.find().lean();
     const out: Record<string, unknown> = { ...DEFAULT_SETTINGS };
-    for (const r of rows as any[]) out[r.key] = r.value;
+    for (const r of rows as any[]) if (!String(r.key).startsWith("_")) out[r.key] = r.value; // "_" keys are private (e.g. Drive login)
     return out as Settings;
   }, DEFAULT_SETTINGS);
 }

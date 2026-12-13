@@ -6,13 +6,14 @@ import { Chip, Field, Help, SaveButton, Switch, TopBar } from "./ui";
 import BulkAdd from "./BulkAdd";
 import CategoryManager from "./CategoryManager";
 import ThumbnailPicker from "./ThumbnailPicker";
+import DriveUpload from "./DriveUpload";
 import { deleteVideo, reorderVideos, saveVideo } from "@/app/admin/actions";
 import { parseVideoLink } from "@/lib/media";
 
 type V = { _id?: string; slug: string; title: string; format: "vertical" | "horizontal"; categories: string[]; platformTag?: string; duration?: string; caption?: string; highlight?: string; highlightColor?: string; metrics: string[]; thumbnailUrl?: string; videoUrl?: string; onHome: boolean; published?: boolean; seoTitle?: string; seoDescription?: string };
 const blank = (): V => ({ slug: "", title: "", format: "vertical", categories: [], platformTag: "", duration: "", caption: "", highlight: "", highlightColor: "#FDE047", metrics: ["", "", ""], thumbnailUrl: "", videoUrl: "", onHome: true, published: true, seoTitle: "", seoDescription: "" });
 
-export default function PortfolioManager({ initial, categories }: { initial: V[]; categories: { id: string; label: string }[] }) {
+export default function PortfolioManager({ initial, categories, driveReady = false }: { initial: V[]; categories: { id: string; label: string }[]; driveReady?: boolean }) {
   const [list, setList] = useState(initial);
   const [cats, setCats] = useState(categories);
   const [panel, setPanel] = useState<null | "bulk" | "cats">(null);
@@ -97,6 +98,10 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
                 <input id="v-url" type="url" inputMode="url" value={edit.videoUrl || ""} onChange={(e) => { set("videoUrl", e.target.value); setMsg(""); }} className="field" placeholder="https://youtu.be/..." />
               </Field>
               {(() => { const m = parseVideoLink(edit.videoUrl); return edit.videoUrl ? (m ? <Chip tone="mint">{{ youtube: "YouTube", vimeo: "Vimeo", drive: "Google Drive", file: "Video file" }[m.provider]} link looks good</Chip> : <Chip tone="pink">Link not recognised</Chip>) : <span className="text-xs text-muted">No link yet: the card shows the thumbnail only.</span>; })()}
+              <div className="mt-1 flex flex-col gap-2 border-t border-[#EFE9F8] pt-3">
+                <span className="label flex items-center gap-1.5">Or upload the video file <Help title="Upload a video file" side="left">Pick the video from your computer. It goes into the company Google Drive folder, gets shared automatically, and its link is filled in above. We also grab a thumbnail from the first second and set the shape (vertical or horizontal). Big files take a few minutes: keep the page open. Drive needs a few minutes after upload before the video plays.</Help></span>
+                <DriveUpload ready={driveReady} compact onUploaded={(u) => setEdit((e) => e && ({ ...e, videoUrl: u.link, title: e.title || u.title, format: u.vertical === null ? e.format : u.vertical ? "vertical" : "horizontal", thumbnailUrl: e.thumbnailUrl || u.thumbnailUrl }))} />
+              </div>
               {msg && <p role="status" className="m-0 text-sm text-body">{msg}</p>}
             </section>
             <ThumbnailPicker videoUrl={edit.videoUrl} format={edit.format} value={edit.thumbnailUrl} onChange={(u) => set("thumbnailUrl", u)} />
@@ -108,7 +113,7 @@ export default function PortfolioManager({ initial, categories }: { initial: V[]
         </div>
       ) : (
         <>
-          {panel === "bulk" && <BulkAdd cats={cats} onClose={() => setPanel(null)} onDone={(added) => setList((l) => [...l, ...added])} />}
+          {panel === "bulk" && <BulkAdd cats={cats} driveReady={driveReady} onClose={() => setPanel(null)} onDone={(added) => setList((l) => [...l, ...added])} />}
           {panel === "cats" && <CategoryManager cats={cats} counts={counts} onClose={() => setPanel(null)} onSaved={(c) => { setCats(c); setList((l) => l.map((v) => ({ ...v, categories: v.categories.filter((id) => c.some((x) => x.id === id)) }))); if (!c.some((x) => x.id === filter) && !["all", "vertical", "horizontal"].includes(filter)) setFilter("all"); }} />}
           <div role="tablist" aria-label="Filter videos" className="mb-4 flex gap-2 overflow-x-auto pb-1">
             {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={filter === id} type="button" onClick={() => setFilter(id)} className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${filter === id ? "border-ink bg-ink text-white" : "border-line-2 bg-white text-body"}`}>{label}</button>)}

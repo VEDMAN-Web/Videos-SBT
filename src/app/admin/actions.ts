@@ -9,6 +9,7 @@ import { Lead, Post, Section, Setting, Video } from "@/lib/models";
 import { DEFAULT_ORDER, DEFAULT_POSTS, DEFAULT_SECTIONS, DEFAULT_SETTINGS, DEFAULT_VIDEOS } from "@/lib/defaults";
 import { parseVideoLink } from "@/lib/media";
 import { saveImage, saveImageFromUrl } from "@/lib/storage";
+import { disconnect as driveDisconnect } from "@/lib/drive";
 
 // ---------- auth ----------
 const tries = new Map<string, number[]>();
@@ -64,6 +65,8 @@ async function oembed(url: string, provider: string): Promise<{ title?: string; 
   if (!api) return {};
   try { const r = await fetch(api + encodeURIComponent(url), { signal: AbortSignal.timeout(6000) }); return r.ok ? await r.json() : {}; } catch { return {}; }
 }
+
+export async function disconnectDrive() { await requireAdmin(); await driveDisconnect(); return { ok: true }; }
 
 /** Thumbnail choices for a video link: several frames for YouTube, the cover for Vimeo and Drive. */
 export async function videoCovers(url: string): Promise<string[]> {
