@@ -4,6 +4,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { parseVideoLink } from "@/lib/media";
 import type { VideoData } from "@/lib/content";
+import { track } from "@/lib/track";
 
 type Ctx = { open: (slug: string) => boolean };
 const PlayerCtx = createContext<Ctx>({ open: () => false });
@@ -23,7 +24,7 @@ export function Screen({ v, autoPlay = false }: { v: VideoData; autoPlay?: boole
     <>
       {thumb && <img src={thumb} alt={v.title} className="absolute inset-0 h-full w-full object-cover" />}
       {m ? (
-        <button type="button" onClick={() => setOn(true)} aria-label={`Play ${v.title}`} className="absolute inset-0 flex items-center justify-center bg-[rgba(22,17,43,0.18)] transition-colors hover:bg-[rgba(22,17,43,0.08)]">
+        <button type="button" onClick={() => { setOn(true); track("PlayVideo", { content_name: v.title }); }} aria-label={`Play ${v.title}`} className="absolute inset-0 flex items-center justify-center bg-[rgba(22,17,43,0.18)] transition-colors hover:bg-[rgba(22,17,43,0.08)]">
           <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/95 text-ink shadow-[0_10px_30px_rgba(0,0,0,0.25)]"><Icon name="play" size={28} /></span>
         </button>
       ) : (
@@ -44,6 +45,7 @@ export function PlayerProvider({ videos, children }: { videos: VideoData[]; chil
   const open = useCallback((slug: string) => {
     const i = videos.findIndex((x) => x.slug === slug);
     if (i < 0) return false;
+    track("ViewContent", { content_name: videos[i].title, content_type: "video", content_category: videos[i].format });
     lastFocus.current = document.activeElement as HTMLElement;
     setIdx(i);
     return true;

@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { track, trackLead } from "@/lib/track";
+import { useRef, useState } from "react";
 
 const COLORS = ["#8B5CF6", "#EC4899", "#FB923C", "#10B981", "#FDE047", "#60A5FA"];
 const CONFETTI = Array.from({ length: 28 }, (_, k) => {
@@ -10,12 +11,13 @@ const CONFETTI = Array.from({ length: 28 }, (_, k) => {
 export default function LeadForm({ needs, button, note }: { needs: string[]; button: string; note: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const started = useRef(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending"); setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, source: "Free edit form" }) });
-    if (res.ok) { setState("done"); (window as any).fbq?.("track", "Lead"); (window as any).gtag?.("event", "generate_lead"); }
+    if (res.ok) { setState("done"); trackLead("Free edit form", data as Record<string, string>); }
     else { setState("error"); setError((await res.json().catch(() => ({})))?.error || "Something went wrong. Please try WhatsApp instead."); }
   }
   if (state === "done") {
@@ -33,7 +35,7 @@ export default function LeadForm({ needs, button, note }: { needs: string[]; but
   const inp = "min-h-[46px] rounded-xl border border-line-2 bg-white px-3.5 text-ink";
   const lbl = "text-[13px] font-semibold text-body";
   return (
-    <form onSubmit={submit} className="flex min-w-0 flex-[1_1_440px] flex-col gap-3.5 rounded-[22px] border border-white bg-white/90 p-6 shadow-[0_24px_60px_rgba(76,52,140,0.14)]">
+    <form onSubmit={submit} onFocusCapture={() => { if (!started.current) { started.current = true; track("LeadFormStart", { content_name: "Free edit form" }); } }} className="flex min-w-0 flex-[1_1_440px] flex-col gap-3.5 rounded-[22px] border border-white bg-white/90 p-6 shadow-[0_24px_60px_rgba(76,52,140,0.14)]">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
         <div className="flex flex-col gap-1.5"><label htmlFor="f-name" className={lbl}>Your name</label><input id="f-name" name="name" required maxLength={100} autoComplete="name" className={inp} /></div>
         <div className="flex flex-col gap-1.5"><label htmlFor="f-email" className={lbl}>Email</label><input id="f-email" name="email" type="email" required maxLength={200} autoComplete="email" className={inp} /></div>

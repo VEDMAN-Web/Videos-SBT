@@ -5,6 +5,7 @@ import { PlayerProvider } from "@/components/site/Player";
 import Reveal from "@/components/site/Reveal";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import ChristmasPopup from "@/components/site/ChristmasPopup";
+import Track from "@/components/site/Track";
 import { getSettings, getVideos, waLink } from "@/lib/content";
 import { orgJsonLd, JsonLd } from "@/lib/seo";
 
@@ -24,7 +25,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </>
       )}
       {pixelId && (
-        <Script id="pixel" strategy="afterInteractive">{`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`}</Script>
+        <Script id="pixel" strategy="afterInteractive">{`window.__sbvPixel='${pixelId}';!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`}</Script>
       )}
       <Nav wa={wa} />
       <PlayerProvider videos={videos}><main className="overflow-x-clip">{children}</main></PlayerProvider>
@@ -32,6 +33,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <ScrollProgress />
       <Footer s={s} wa={wa} />
       {s.xmasPopup !== "off" && <ChristmasPopup />}
+      <Track />
     </>
   );
 }
