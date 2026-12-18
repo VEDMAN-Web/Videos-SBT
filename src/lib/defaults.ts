@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS = {
   carouselSeconds: 3,
   seoTitle: "SparkBeta Videos | Dedicated Video Editors for Brands and Creators",
   seoDescription: "Hire a dedicated video editor from $6 to $8/hr. Reels, TikToks, YouTube, podcasts and AI UGC ads edited overnight by a 24/7 team. First edit free.",
-  gaId: "",
+  gaId: "G-HGKZ036NYR",
   pixelId: "",
   clarityId: "",
   mixpanelToken: "",

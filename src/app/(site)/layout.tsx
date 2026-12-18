@@ -15,7 +15,8 @@ export const revalidate = 300;
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [s, videos] = await Promise.all([getSettings(), getVideos()]);
   const wa = waLink(s);
-  const gaId = String(s.gaId || "").replace(/[^\w-]/g, ""), pixelId = String(s.pixelId || "").replace(/\D/g, ""), clarityId = String(s.clarityId || "").replace(/[^\w]/g, ""), mpToken = String(s.mixpanelToken || "").replace(/[^\w]/g, "");
+  // Google Analytics: the ID from the admin, else this site's own property (read by the SparkBeta Tech admin).
+  const gaId = String(s.gaId || "G-HGKZ036NYR").replace(/[^\w-]/g, ""), pixelId = String(s.pixelId || "").replace(/\D/g, ""), clarityId = String(s.clarityId || "").replace(/[^\w]/g, ""), mpToken = String(s.mixpanelToken || "").replace(/[^\w]/g, "");
   return (
     <>
       <JsonLd data={orgJsonLd(s)} />
